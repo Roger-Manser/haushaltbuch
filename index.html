@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.51 — Kaufdatum beim Bearbeiten aus preisHistorie neu berechnen (nicht aus Formular überschreiben) -->
+<!-- HAUSHALTBUCH v23.52 — kaufdatum-Migration auch nach GitHub-Sync (verhindert Rückfall durch veraltete GH-Daten) -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.51"/>
+<meta name="app-version" content="23.52"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -560,7 +560,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.51';
+const APP_VERSION='23.52';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -573,6 +573,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.52',d:'29.11.2026',items:['🔧 kaufdatum-Migration jetzt auch nach GitHub-Sync — Gruppen-Datum bleibt korrekt auch nach Synchronisation mit einem anderen Gerät']},
   {v:'23.51',d:'29.11.2026',items:['🔧 Kaufdatum beim Bearbeiten eines Artikels wird neu aus der preisHistorie berechnet — manuelle Datumskorrekturen via Verlauf werden nicht mehr überschrieben']},
   {v:'23.50',d:'28.11.2026',items:['🔧 Artikel ohne Einkaufseintrag und Bestand 0 erscheinen nicht mehr in falschen Datumsgruppen — werden separat unter «Kein Einkauf erfasst» angezeigt']},
   {v:'23.49',d:'28.11.2026',items:['🔧 Migration beim App-Start: kaufdatum wird automatisch aus preisHistorie korrigiert — bestehende Artikel mit falschem Datum werden sofort in die richtige Gruppe verschoben']},
@@ -1905,6 +1906,12 @@ async function loadFromGH(){
         if(!a.packungen)a.packungen=[];
         // 🎯 FIX v22.83: syncMenge aufrufen um menge mit packungen synchron zu machen!
         syncMenge(a);
+        // v23.52: kaufdatum aus preisHistorie neu berechnen (wie in loadL) — verhindert dass
+        // GitHub-Daten mit veraltetem kaufdatum die lokal korrigierten Werte überschreiben
+        if(a.preisHistorie&&a.preisHistorie.length){
+          const neuestesH=a.preisHistorie.filter(h=>(h.typ||'ein')==='ein').map(h=>h.datum).filter(Boolean).sort().pop();
+          if(neuestesH&&neuestesH!==a.kaufdatum)a.kaufdatum=neuestesH;
+        }
       });
       
       // FIX v22.81: Lokale Artikel mergen wenn GitHub sie nicht hat (Sync-Fehler-Schutz)
