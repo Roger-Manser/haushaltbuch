@@ -3642,7 +3642,7 @@
       "kat": "Gewürze & Saucen",
       "lager": "Küche",
       "kaufort": "Coop",
-      "menge": 6,
+      "menge": 5,
       "einheit": "Stk",
       "mindest": 1,
       "barcode": "7610071221063",
@@ -3710,12 +3710,6 @@
         }
       ],
       "packungen": [
-        {
-          "id": 2,
-          "menge": 1,
-          "kaufdatum": "2026-07-18",
-          "ablaufdatum": "2029-04-08"
-        },
         {
           "id": 1,
           "menge": 5,
@@ -15378,7 +15372,7 @@
       "kat": "Diverses",
       "lager": "Kühlschrank oben",
       "kaufort": "Coop",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "7613413452989",
@@ -15393,7 +15387,7 @@
       "packungen": [
         {
           "id": 3,
-          "menge": 2,
+          "menge": 1,
           "kaufdatum": "2026-11-27",
           "ablaufdatum": ""
         }
@@ -15408,6 +15402,15 @@
           "aktion": false,
           "kaufort": "Coop",
           "betrag": 10.6
+        },
+        {
+          "datum": "2026-11-29",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Coop"
         }
       ],
       "quittungAliase": [
@@ -33834,7 +33837,97 @@
       "k": "Gewürze & Saucen",
       "aktion": true,
       "kaufort": "Coop"
+    },
+    {
+      "aid": 14,
+      "d": "2026-11-26",
+      "m": 4,
+      "p": 2.35,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 15,
+      "d": "2026-11-26",
+      "m": 2,
+      "p": 2.8,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Getränke",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 38,
+      "d": "2026-11-26",
+      "m": 2,
+      "p": 6.7,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 207,
+      "d": "2026-11-26",
+      "m": 2,
+      "p": 1.45,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Backwaren & Brot",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 350,
+      "d": "2026-11-26",
+      "m": 2,
+      "p": 5.3,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 351,
+      "d": "2026-11-26",
+      "m": 1,
+      "p": 0,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "t": "aus",
+      "aid": 350,
+      "name": "Filet d'anchois",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-11-29",
+      "zeit": 1795956246402
+    },
+    {
+      "aid": 350,
+      "d": "2026-11-29",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": false,
+      "kaufort": "Coop"
     }
   ],
-  "aktualisiert": "2026-11-29T12:17:39.865Z"
+  "aktualisiert": "2026-11-29T12:44:56.713Z"
 }
