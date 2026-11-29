@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.49 — Migration beim Start: kaufdatum aus preisHistorie neu berechnen (Gruppen-Datum korrekt) -->
+<!-- HAUSHALTBUCH v23.50 — Artikel ohne Eingangs-Einträge und Bestand 0 werden nicht mehr falschen Datumsgruppen zugeordnet -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.49"/>
+<meta name="app-version" content="23.50"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -560,7 +560,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.49';
+const APP_VERSION='23.50';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -573,6 +573,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.50',d:'28.11.2026',items:['🔧 Artikel ohne Einkaufseintrag und Bestand 0 erscheinen nicht mehr in falschen Datumsgruppen — werden separat unter «Kein Einkauf erfasst» angezeigt']},
   {v:'23.49',d:'28.11.2026',items:['🔧 Migration beim App-Start: kaufdatum wird automatisch aus preisHistorie korrigiert — bestehende Artikel mit falschem Datum werden sofort in die richtige Gruppe verschoben']},
   {v:'23.48',d:'28.11.2026',items:['🐛 Gruppen-Summe CHF 0.00: Fallback wenn preisHistorie-Datum vom Kaufdatum abweicht (z.B. nach manueller Korrektur)']},
   {v:'23.47',d:'28.11.2026',items:['🐛 Verlauf-Eintrag löschen: Kaufdatum des Artikels wird neu berechnet (Gruppe verschwindet aus Übersicht wenn leer)','🐛 Verlauf-Eintrag löschen: zugehöriger Log-Eintrag wird ebenfalls gelöscht']},
@@ -2561,7 +2562,11 @@ function renderLager(){
   let rows='';
   if(sortMode==='neu'){
     const gruppen={};
+    // v23.50: Artikel ohne Eingangs-Einträge in preisHistorie und Bestand 0 → separat ans Ende (kein Einkauf)
+    const ohneEinkauf=[];
     fil.forEach(a=>{
+      const hatEingang=(a.preisHistorie||[]).some(h=>(h.typ||'ein')==='ein');
+      if(!hatEingang&&(a.menge||0)===0){ohneEinkauf.push(a);return;}
       const datum=a.kaufdatum||'???';
       const ort=a.kaufort||'unbekannt';
       const key=datum+'|'+ort;
@@ -2600,6 +2605,11 @@ function renderLager(){
         '</div>'+
         g.artikel.map(a=>arRow(a)).join('');
     });
+    // v23.50: Artikel ohne Eingangs-Einträge und Bestand 0 → ganz am Ende ohne Gruppen-Header
+    if(ohneEinkauf.length){
+      rows+='<div style="padding:12px 14px;background:var(--bg2);border-bottom:1px solid var(--bd);font-size:13px;font-weight:600;color:var(--t2)">📦 Kein Einkauf erfasst</div>'+
+        ohneEinkauf.map(a=>arRow(a)).join('');
+    }
   }else{
     rows=fil.map(a=>arRow(a)).join('');
   }
