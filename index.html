@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.56 — Foto-Drehung: CORS-Fix via fetch/Blob -->
+<!-- HAUSHALTBUCH v23.57 — Statistik: Einheiten in Überblick korrekt (Stk/kg/l getrennt), kein Float-Fehler -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.56"/>
+<meta name="app-version" content="23.57"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -562,7 +562,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.56';
+const APP_VERSION='23.57';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -575,6 +575,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.57',d:'05.12.2026',items:['🐛 Statistik Überblick: Einheiten korrekt getrennt (Stk/kg/l), kein Float-Rundungsfehler mehr']},
   {v:'23.56',d:'05.12.2026',items:['🐛 Foto-Drehung: CORS-Fix — externe Fotos (GitHub) konnten nicht gedreht werden']},
   {v:'23.55',d:'05.12.2026',items:['✨ Statistiken: Kategorie-Filter, Einheiten korrekt (kg/g ≠ Stk)']},
   {v:'23.54',d:'05.12.2026',items:['✨ Foto im Editierformular um 90° drehbar — ↻-Button erscheint wenn ein Foto geladen ist']},
@@ -6763,13 +6764,40 @@ function renderStat(){
   const ein=filtered.filter(e=>e.t==='ein');
   const aus=filtered.filter(e=>e.t==='aus');
   const weg=filtered.filter(e=>e.t==='weg');
-  const totalEin=ein.reduce((s,e)=>s+e.menge,0);
-  const totalAus=aus.reduce((s,e)=>s+e.menge,0);
+  // v23.57: Mengen nur innerhalb gleicher Einheit summieren; gemischte Einheiten als Transaktionsanzahl anzeigen
+  function mengenSummary(arr){
+    const STK_EIN=new Set([undefined,null,'','Stk','Stück','stk']);
+    const GEW_EIN=new Set(['kg','g','mg']);
+    const VOL_EIN=new Set(['l','ml','dl','cl']);
+    let stk=0,kg=0,g=0,l=0,ml=0,sonstige=0;
+    arr.forEach(e=>{
+      const ei=e.einheit||'';
+      const m=Number(e.menge)||0;
+      if(STK_EIN.has(ei))stk+=m;
+      else if(ei==='kg')kg+=m;
+      else if(ei==='g')g+=m;
+      else if(ei==='l')l+=m;
+      else if(ei==='ml')ml+=m;
+      else sonstige+=m;
+    });
+    // kg+g zusammenführen → immer in g, dann formatieren
+    const totalG=Math.round((kg*1000+g)*1000)/1000;
+    const totalMl=Math.round((l*1000+ml)*1000)/1000;
+    const parts=[];
+    if(stk)parts.push(Math.round(stk*1000)/1000+' Stk');
+    if(totalG){parts.push(totalG>=1000?(totalG/1000).toFixed(totalG%1000===0?0:2)+' kg':totalG+' g');}
+    if(totalMl){parts.push(totalMl>=1000?(totalMl/1000).toFixed(totalMl%1000===0?0:2)+' l':totalMl+' ml');}
+    if(sonstige)parts.push('+ '+sonstige);
+    return parts.length?parts.join(' / '):'0';
+  }
+  const totalEin=mengenSummary(ein);
+  const totalAus=mengenSummary(aus);
   const totalAusgaben=ein.reduce((s,e)=>s+(e.preis||0)*e.menge,0);
   const aktionen=ein.filter(e=>e.aktion);
   const totalAktion=aktionen.reduce((s,e)=>s+(e.preis||0)*e.menge,0);
   // Foodwaste
-  const totalWeg=weg.reduce((s,e)=>s+e.menge,0);
+  const totalWegStr=mengenSummary(weg);
+  const totalWeg=weg.length; // für Bedingung totalWeg>0
   const totalWegWert=weg.reduce((s,e)=>s+(e.preis||0)*e.menge,0);
   // Aktionen-Ersparnis: Differenz zwischen Normalpreis (a.preis heute) und bezahltem Aktionspreis
   let ersparnis=0;
@@ -6800,7 +6828,7 @@ function renderStat(){
   // Foodwaste + Ersparnis Kacheln
   if(totalWeg>0||ersparnis>0){
     h+='<div class="stg" style="margin-top:8px">'+
-      (totalWeg>0?'<div class="stc"><div class="stl">🗑 Verworfen</div><div class="stn" style="color:var(--wn)">'+totalWeg+' Stk</div><div style="font-size:11px;color:var(--t2);margin-top:2px">≈ CHF '+totalWegWert.toFixed(2)+' Wert</div></div>':'')+
+      (totalWeg>0?'<div class="stc"><div class="stl">🗑 Verworfen</div><div class="stn" style="color:var(--wn)">'+totalWegStr+'</div><div style="font-size:11px;color:var(--t2);margin-top:2px">≈ CHF '+totalWegWert.toFixed(2)+' Wert</div></div>':'')+
       (ersparnis>0?'<div class="stc"><div class="stl">💰 Aktions-Ersparnis</div><div class="stn ok">CHF '+ersparnis.toFixed(2)+'</div><div style="font-size:11px;color:var(--t2);margin-top:2px">'+aktionen.length+' Aktionskäufe</div></div>':'')+
     '</div>';
   }
