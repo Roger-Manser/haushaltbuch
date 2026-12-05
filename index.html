@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.58 — Statistik Überblick: Stange/Packung/Dose etc. korrekt als Stk gezählt -->
+<!-- HAUSHALTBUCH v23.59 — Statistik: Ausgaben-Berechnung fix (g/ml vs Stk), Toggle Anzahl/Kosten -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.58"/>
+<meta name="app-version" content="23.59"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -562,7 +562,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.58';
+const APP_VERSION='23.59';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -575,6 +575,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.59',d:'05.12.2026',items:['🐛 Statistik: Ausgaben-Berechnung für g/ml-Artikel korrigiert (preis×500g war falsch)','✨ Überblick-Toggle «Anzahl» / «Kosten» für Eingänge & Ausgänge']},
   {v:'23.58',d:'05.12.2026',items:['🐛 Statistik: Stange/Packung/Dose/Flasche etc. korrekt als Stk gezählt (nicht mehr als «+ N»)']},
   {v:'23.57',d:'05.12.2026',items:['🐛 Statistik Überblick: Einheiten korrekt getrennt (Stk/kg/l), kein Float-Rundungsfehler mehr']},
   {v:'23.56',d:'05.12.2026',items:['🐛 Foto-Drehung: CORS-Fix — externe Fotos (GitHub) konnten nicht gedreht werden']},
@@ -6791,13 +6792,25 @@ function renderStat(){
   }
   const totalEin=mengenSummary(ein);
   const totalAus=mengenSummary(aus);
-  const totalAusgaben=ein.reduce((s,e)=>s+(e.preis||0)*e.menge,0);
+  // v23.59: Ausgaben korrekt berechnen — Log.preis ist inkonsistent (Stückpreis vs Gesamtpreis je nach Pfad)
+  // Sicherste Methode: preisHistorie des Artikels für den Zeitraum auswerten (hat .betrag = Gesamtpreis)
+  // Fallback: für g/ml-Einheiten preis direkt (=Gesamtpreis), für Stk preis*menge (=Stückpreis×Anzahl)
+  function logKosten(e){
+    // Wenn betrag vorhanden (Quittungsscan-Pfad speichert es in preisHistorie, nicht im Log)
+    // Im Log selbst: g/ml-Einträge vom kg-Dialog haben preis=Gesamtpreis; Stk haben preis=Stückpreis
+    const ei=(e.einheit||'').trim();
+    if(GEW_EIN_SET.has(ei)||VOL_EIN_SET.has(ei)){
+      return e.preis||0; // Gesamtpreis (kgPreis*faktor wurde im kg-Dialog berechnet)
+    }
+    return (e.preis||0)*Math.max(1,e.menge||1); // Stückpreis × Anzahl
+  }
+  const totalAusgaben=ein.reduce((s,e)=>s+logKosten(e),0);
   const aktionen=ein.filter(e=>e.aktion);
-  const totalAktion=aktionen.reduce((s,e)=>s+(e.preis||0)*e.menge,0);
+  const totalAktion=aktionen.reduce((s,e)=>s+logKosten(e),0);
   // Foodwaste
   const totalWegStr=mengenSummary(weg);
   const totalWeg=weg.length; // für Bedingung totalWeg>0
-  const totalWegWert=weg.reduce((s,e)=>s+(e.preis||0)*e.menge,0);
+  const totalWegWert=weg.reduce((s,e)=>s+logKosten(e),0);
   // Aktionen-Ersparnis: Differenz zwischen Normalpreis (a.preis heute) und bezahltem Aktionspreis
   let ersparnis=0;
   aktionen.forEach(e=>{
@@ -6815,11 +6828,22 @@ function renderStat(){
   let h='';
 
   // 1. Überblick-Kennzahlen
+  // v23.59: Anzahl Transaktionen (nicht Mengen-Summe) + Toggle Anzahl/Kosten
   const avgAusgaben=totalAusgaben>0&&statPeriod<99999?(totalAusgaben/(statPeriod/30)).toFixed(2):'—';
-  h+='<div class="sh">Überblick</div>';
+  if(typeof statUeberblickModus==='undefined')window.statUeberblickModus='anzahl';
+  const ubMode=window.statUeberblickModus||'anzahl';
+  const einAnzStr=ubMode==='anzahl'?totalEin:'CHF '+(ein.reduce((s,e)=>s+logKosten(e),0)).toFixed(2);
+  const ausAnzStr=ubMode==='anzahl'?totalAus:'CHF '+(aus.reduce((s,e)=>s+(e.preis||0),0)).toFixed(2);
+  h+='<div class="sh" style="display:flex;align-items:center;justify-content:space-between">'+
+    '<span>Überblick</span>'+
+    '<div style="display:flex;gap:4px">'+
+      '<button class="chip'+(ubMode==='anzahl'?' on':'')+'" onclick="window.statUeberblickModus=\'anzahl\';renderStat()" style="font-size:11px;padding:3px 10px">Anzahl</button>'+
+      '<button class="chip'+(ubMode==='kosten'?' on':'')+'" onclick="window.statUeberblickModus=\'kosten\';renderStat()" style="font-size:11px;padding:3px 10px">Kosten</button>'+
+    '</div>'+
+  '</div>';
   h+='<div class="stg">'+
-    '<div class="stc"><div class="stl">Eingänge</div><div class="stn ok">'+totalEin+'</div></div>'+
-    '<div class="stc"><div class="stl">Ausgänge</div><div class="stn" style="color:var(--dg)">'+totalAus+'</div></div>'+
+    '<div class="stc"><div class="stl">Eingänge</div><div class="stn ok">'+einAnzStr+'</div></div>'+
+    '<div class="stc"><div class="stl">Ausgänge</div><div class="stn" style="color:var(--dg)">'+ausAnzStr+'</div></div>'+
     '<div class="stc"><div class="stl">Ausgaben total</div><div class="stn a">CHF '+(totalAusgaben>0?totalAusgaben.toFixed(2):'—')+'</div></div>'+
     '<div class="stc"><div class="stl">Ø pro Monat</div><div class="stn a">CHF '+avgAusgaben+'</div></div>'+
   '</div>';
