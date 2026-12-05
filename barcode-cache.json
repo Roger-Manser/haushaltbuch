@@ -1,5 +1,22 @@
 {
   "barcodes": {
+    "20199135": {
+      "barcode": "20199135",
+      "name": "Unbekannt",
+      "marke": "",
+      "kategorien": "",
+      "description": "",
+      "image": "",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "",
+        "brands": "",
+        "categories": "",
+        "quantity": "",
+        "generic_name": ""
+      },
+      "addedAt": 1796460658901
+    },
     "20238537": {
       "barcode": "20238537",
       "name": "",
@@ -763,5 +780,5 @@
       "addedAt": 1796460629715
     }
   },
-  "lastUpdated": 1796460629718
+  "lastUpdated": 1796460658902
 }
