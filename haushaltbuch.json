@@ -15461,6 +15461,88 @@
         "GRATIS - Barilla Pesto Rosso Vegan"
       ],
       "letzteEingangHeute": "00:49"
+    },
+    {
+      "id": 352,
+      "name": "Chäsflade",
+      "marke": "",
+      "kat": "Backwaren & Brot",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Schäfli Steinegg",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "",
+      "barcodes": [],
+      "preis": 17,
+      "packMenge": 1,
+      "packEinheit": "Stk",
+      "kaufdatum": "2026-12-05",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796457738123_1000075642.jpg?t=1796457743373",
+      "fotoPath": "1796457738123_1000075642.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 17,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Schäfli Steinegg"
+        }
+      ],
+      "letzteEingangHeute": "08:58",
+      "packungen": [
+        {
+          "id": 1,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 353,
+      "name": "Grittibenz",
+      "marke": "",
+      "kat": "Backwaren & Brot",
+      "lager": "Küche",
+      "kaufort": "Schäfli Steinegg",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "",
+      "barcodes": [],
+      "preis": 4,
+      "packMenge": 1,
+      "packEinheit": "Stk",
+      "kaufdatum": "2026-12-05",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796457610128_1000075638.webp?t=1796457616303",
+      "fotoPath": "1796457610128_1000075638.webp",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 4,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Schäfli Steinegg"
+        }
+      ],
+      "letzteEingangHeute": "08:59",
+      "packungen": [
+        {
+          "id": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ]
     }
   ],
   "lagerorte": [
@@ -33919,7 +34001,33 @@
       "k": "Diverses",
       "aktion": false,
       "kaufort": "Coop"
+    },
+    {
+      "t": "ein",
+      "aid": 352,
+      "name": "Chäsflade",
+      "lager": "Kühlschrank oben",
+      "kat": "Backwaren & Brot",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 17,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796457539867
+    },
+    {
+      "t": "ein",
+      "aid": 353,
+      "name": "Grittibenz",
+      "lager": "Küche",
+      "kat": "Backwaren & Brot",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 4,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796457597193
     }
   ],
-  "aktualisiert": "2026-12-05T07:56:34.180Z"
+  "aktualisiert": "2026-12-05T08:02:32.377Z"
 }
