@@ -35466,7 +35466,29 @@
       "k": "Suchtmittel",
       "aktion": false,
       "kaufort": "Landi"
+    },
+    {
+      "aid": 2,
+      "d": "2026-11-20",
+      "m": 5,
+      "p": 25.2,
+      "t": "ein",
+      "e": "Kiste",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Landi"
+    },
+    {
+      "aid": 11,
+      "d": "2026-11-26",
+      "m": 12,
+      "p": 8.75,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Coop"
     }
   ],
-  "aktualisiert": "2026-12-05T12:26:14.372Z"
+  "aktualisiert": "2026-12-05T13:25:50.125Z"
 }
