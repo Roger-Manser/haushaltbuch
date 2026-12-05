@@ -13072,10 +13072,10 @@
       "id": 298,
       "name": "Weisswein Lemanic",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Schlof",
       "kaufort": "Landi",
-      "menge": 5,
+      "menge": 7,
       "einheit": "Kiste",
       "mindest": 0,
       "barcode": "7611330258981",
@@ -13083,8 +13083,8 @@
       "preis": 27,
       "packMenge": 6,
       "packEinheit": "Flasche",
-      "kaufdatum": "2026-11-20",
-      "ablaufdatum": "2049-09-30",
+      "kaufdatum": "2026-12-05",
+      "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1789810025163_17898100158268291851405590605948.jpg?t=1796467476768",
       "fotoPath": "1789810025163_17898100158268291851405590605948.jpg",
@@ -13135,6 +13135,16 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Landi"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 27,
+          "betrag": 54,
+          "menge": 2,
+          "einheit": "Kiste",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Landi"
         }
       ],
       "letzteEingangHeute": "11:28",
@@ -13156,11 +13166,18 @@
           "menge": 2,
           "kaufdatum": "2026-11-20",
           "ablaufdatum": ""
+        },
+        {
+          "id": 1,
+          "menge": 2,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
         }
       ],
       "alias": [
         "114619 Lemanic Rouge 6 x 75 cl",
-        "25898 Chasselas Lemanic 6x75cl"
+        "25898 Chasselas Lemanic 6x75cl",
+        "25898 Chasselas Lemanic 6x75c"
       ]
     },
     {
@@ -16293,8 +16310,7 @@
     "Getränkemarkt Zil",
     "Breitenmoser",
     "Wellauer",
-    "Schäfli Steinegg",
-    "Suchtmittel"
+    "Schäfli Steinegg"
   ],
   "geschaefteOhneRundung": [
     "Lidl",
@@ -35393,7 +35409,20 @@
       "k": "Suchtmittel",
       "aktion": false,
       "kaufort": "Galaxus"
+    },
+    {
+      "t": "ein",
+      "aid": 298,
+      "name": "Weisswein Lemanic",
+      "lager": "Schlof",
+      "kat": "Genussmittel",
+      "menge": 2,
+      "einheit": "Kiste",
+      "preis": 27,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796470360625
     }
   ],
-  "aktualisiert": "2026-12-05T11:24:59.102Z"
+  "aktualisiert": "2026-12-05T11:33:27.772Z"
 }
