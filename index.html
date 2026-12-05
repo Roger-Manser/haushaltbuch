@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.60 — Statistik: nur definierte Kategorien in Chips; wilde Kategorien → Diverses -->
+<!-- HAUSHALTBUCH v23.61 — Statistik: Anzahl Einträge statt rohe Menge; logKosten() für CHF-Korrektheit -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.60"/>
+<meta name="app-version" content="23.61"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -562,7 +562,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.60';
+const APP_VERSION='23.61';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -575,6 +575,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.61',d:'05.12.2026',items:['🐛 Statistik: Meistverbrauchte/Meistgekaufte = Anzahl Einträge (g ≠ Stk)','🐛 Ausgaben nach Kategorie + Lagerort: logKosten() statt preis×menge','🐛 Letzte Bewegungen: CHF-Anzeige korrigiert (g/ml-Artikel)']},
   {v:'23.60',d:'05.12.2026',items:['🐛 Statistik Kategorie-Chips: nur definierte Kategorien anzeigen','🔧 Startup-Migration: Artikel mit «wilder» Kategorie (z.B. Produktname) → Diverses']},
   {v:'23.59',d:'05.12.2026',items:['🐛 Statistik: Ausgaben-Berechnung für g/ml-Artikel korrigiert (preis×500g war falsch)','✨ Überblick-Toggle «Anzahl» / «Kosten» für Eingänge & Ausgänge']},
   {v:'23.58',d:'05.12.2026',items:['🐛 Statistik: Stange/Packung/Dose/Flasche etc. korrekt als Stk gezählt (nicht mehr als «+ N»)']},
@@ -6931,7 +6932,7 @@ function renderStat(){
     const icon=e.t==='ein'?'<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>':'<svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
     const dt=new Date(e.zeit);
     const ts=fmtDateCH(e.datum)+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
-    const priceStr=e.preis>0?' · CHF '+(e.preis*e.menge).toFixed(2)+(e.aktion?' 🏷️':''):'';
+    const priceStr=e.preis>0?' · CHF '+logKosten(e).toFixed(2)+(e.aktion?' 🏷️':''):'';
     const deletedBadge=e.geloescht?'<span style="font-size:10px;background:var(--b2);color:var(--t2);border-radius:6px;padding:1px 5px;margin-left:4px">gelöscht</span>':'';
     return '<div class="log-entry"><div class="log-icon '+e.t+'">'+icon+'</div><div class="log-info"><div class="log-name">'+esc(e.name)+deletedBadge+'</div><div class="log-meta">'+ts+' · '+esc(e.lager||'')+priceStr+'</div></div><div class="log-amt '+e.t+'">'+(e.t==='ein'?'+':'−')+e.menge+' '+esc(e.einheit||'Stk')+'</div></div>';
   }).join('');
@@ -6962,8 +6963,9 @@ function renderMonthlySpendChart(entries){
 
 function renderLocationSpendChart(entries){
   if(!entries.length)return '';
+  // v23.61: logKosten() statt preis*menge
   const byLager={};
-  entries.forEach(e=>{const l=e.lager||'Unbekannt';byLager[l]=(byLager[l]||0)+(e.preis||0)*e.menge;});
+  entries.forEach(e=>{const l=e.lager||'Unbekannt';byLager[l]=(byLager[l]||0)+logKosten(e);});
   const sorted=Object.entries(byLager).sort((a,b)=>b[1]-a[1]);
   if(!sorted.length)return '';
   const max=sorted[0][1];
@@ -7023,40 +7025,33 @@ function renderWeeklyChart(filtered){
 }
 function renderTopItemsChart(entries,title,cls){
   if(!entries.length)return '';
-  // v23.55: Menge + Einheit korrekt gruppieren (Gewicht/Volumen ≠ Stück)
-  const GEWICHT_EIN=new Set(['kg','g','mg','l','ml','dl','cl']);
+  // v23.61: Anzahl Einträge (Transaktionen) statt rohe Menge — g und Stk sind nicht addierbar
   const byName={};
   entries.forEach(e=>{
     const key=e.name;
-    if(!byName[key])byName[key]={menge:0,einheit:e.einheit||'Stk'};
-    byName[key].menge+=e.menge;
-    if(e.einheit)byName[key].einheit=e.einheit; // letzte Einheit gewinnt
+    if(!byName[key])byName[key]={count:0,kosten:0,summary:[]};
+    byName[key].count++;
+    byName[key].kosten+=logKosten(e);
+    byName[key].summary.push(e);
   });
-  const sorted=Object.entries(byName).sort((a,b)=>b[1].menge-a[1].menge).slice(0,6);
-  const max=sorted[0][1].menge;
-  const rows=sorted.map(([name,{menge,einheit}])=>{
-    const pct=Math.max(8,Math.round(menge/max*100));
-    // Anzeige: bei Gewicht/Volumen mit Einheit, sonst «x Stk» nur wenn nicht Stk
-    const isGewicht=GEWICHT_EIN.has(einheit);
-    let valStr;
-    if(isGewicht){
-      // kg/g sinnvoll formatieren
-      if(einheit==='g'&&menge>=1000)valStr=(menge/1000).toFixed(menge%1000===0?0:1)+' kg';
-      else if(einheit==='ml'&&menge>=1000)valStr=(menge/1000).toFixed(menge%1000===0?0:1)+' l';
-      else valStr=fmtMenge(menge)+' '+einheit;
-    }else{
-      valStr=fmtMenge(menge)+(einheit&&einheit!=='Stk'?' '+einheit:' Stk');
-    }
-    return '<div class="bar-row"><div class="bar-label" title="'+esc(name)+'">'+esc(name)+'</div><div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+pct+'%"><span class="bar-val">'+valStr+'</span></div></div></div>';
+  const sorted=Object.entries(byName).sort((a,b)=>b[1].count-a[1].count).slice(0,6);
+  const max=sorted[0][1].count;
+  const rows=sorted.map(([name,{count,summary}])=>{
+    const pct=Math.max(8,Math.round(count/max*100));
+    const mengeStr=mengenSummary(summary);
+    const valStr=count+' Eintr.'+( mengeStr&&mengeStr!=='0'?' ('+mengeStr+')':'');
+    return '<div class="bar-row"><div class="bar-label" title="'+esc(name)+'">'+esc(name)+'</div><div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+pct+'%"><span class="bar-val">'+esc(valStr)+'</span></div></div></div>';
   }).join('');
   const sub=statKat?'Kategorie: '+esc(statKat):'Im gewählten Zeitraum';
   return '<div class="stat-chart-card"><div class="stat-chart-title">'+title+'</div><div class="stat-chart-sub">'+sub+'</div>'+rows+'</div>';
 }
 function renderCategorySpendChart(entries){
   if(!entries.length)return '';
+  // v23.61: logKosten() statt preis*menge (g/ml-Artikel haben Gesamtpreis gespeichert)
   const byKat={};
-  entries.forEach(e=>{const k=e.kat||'Ohne Kategorie';byKat[k]=(byKat[k]||0)+(e.preis||0)*e.menge;});
+  entries.forEach(e=>{const k=e.kat||'Ohne Kategorie';byKat[k]=(byKat[k]||0)+logKosten(e);});
   const sorted=Object.entries(byKat).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  if(!sorted.length)return '';
   const max=sorted[0][1];
   const rows=sorted.map(([kat,sum])=>{
     const pct=Math.max(8,Math.round(sum/max*100));
