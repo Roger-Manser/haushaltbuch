@@ -12,6 +12,23 @@
       "addedAt": 1792825188576,
       "scannedOnly": true
     },
+    "20283988": {
+      "barcode": "20283988",
+      "name": "Cauliflower & Broccoli Florets",
+      "marke": "Lidl",
+      "kategorien": "Fresh mixed vegetables",
+      "description": "Cauliflower & Broccoli Florets",
+      "image": "https://images.openfoodfacts.org/images/products/000/002/028/3988/front_en.38.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Cauliflower & Broccoli Florets",
+        "brands": "Lidl",
+        "categories": "Fresh mixed vegetables",
+        "quantity": "400 g",
+        "generic_name": "Caulifower & broccoli florets"
+      },
+      "addedAt": 1796460577266
+    },
     "20470142": {
       "barcode": "20470142",
       "name": "Spaghetti di Gragnano IGP",
@@ -712,5 +729,5 @@
       "addedAt": 1796460557202
     }
   },
-  "lastUpdated": 1796460557202
+  "lastUpdated": 1796460577267
 }
