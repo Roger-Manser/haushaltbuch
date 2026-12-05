@@ -12,6 +12,23 @@
       "addedAt": 1792825188576,
       "scannedOnly": true
     },
+    "20241018": {
+      "barcode": "20241018",
+      "name": "Bouchées",
+      "marke": "Deluxe",
+      "kategorien": "Pâte feuilletée cuite, Moules feuilletés pour vol-au-vent ou bouchées la reine",
+      "description": "Bouchées",
+      "image": "https://images.openfoodfacts.org/images/products/000/002/024/1018/front_fr.14.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Bouchées",
+        "brands": "Deluxe, Lidl",
+        "categories": "Pâte feuilletée cuite, Moules feuilletés pour vol-au-vent ou bouchées la reine",
+        "quantity": "100 gram",
+        "generic_name": ""
+      },
+      "addedAt": 1796460599721
+    },
     "20283988": {
       "barcode": "20283988",
       "name": "Cauliflower & Broccoli Florets",
@@ -729,5 +746,5 @@
       "addedAt": 1796460557202
     }
   },
-  "lastUpdated": 1796460577267
+  "lastUpdated": 1796460599722
 }
