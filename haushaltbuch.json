@@ -229,7 +229,7 @@
       "einheit": "Pkg",
       "mindest": 1,
       "barcode": "",
-      "preis": 3.6,
+      "preis": 0,
       "packMenge": 6,
       "packEinheit": "Stk",
       "kaufdatum": "2026-08-28",
@@ -284,8 +284,11 @@
           "ablaufdatum": "2026-09-28"
         }
       ],
-      "kaufort": "Rita Eisenring",
-      "barcodes": []
+      "kaufort": "Lidl",
+      "barcodes": [],
+      "alias": [
+        "Cremo Kaffeerahmport. UH"
+      ]
     },
     {
       "id": 5,
@@ -1341,14 +1344,14 @@
       "marke": "Lidl",
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
-      "menge": 1,
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "4056489147268",
       "preis": 2.95,
       "packMenge": 125,
       "packEinheit": "g",
-      "kaufdatum": "2026-11-27",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "2026-08-30",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782551885501_off.jpg?t=1795978795664",
@@ -1492,14 +1495,33 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 2.71,
+          "betrag": 5.42,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "kaufort": "Lidl",
       "packungen": [
         {
-          "id": 13,
-          "menge": 1,
-          "kaufdatum": "2026-11-27",
+          "id": 5,
+          "menge": 2,
+          "kaufdatum": "2026-12-05",
           "ablaufdatum": ""
         }
       ],
@@ -1523,7 +1545,7 @@
       "preis": 1.79,
       "packMenge": 500,
       "packEinheit": "g",
-      "kaufdatum": "2026-11-27",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "2026-09-30",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782541986317_off.jpg?t=1795978795664",
@@ -1629,13 +1651,23 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 1.61,
+          "betrag": 1.61,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
       "packungen": [
         {
-          "id": 8,
+          "id": 15,
           "menge": 1,
-          "kaufdatum": "2026-11-27",
+          "kaufdatum": "2026-12-05",
           "ablaufdatum": ""
         }
       ],
@@ -3199,14 +3231,14 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 1,
+      "menge": 2,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20238469",
       "preis": 4.95,
       "packMenge": 3,
       "packEinheit": "Stk",
-      "kaufdatum": "2026-11-27",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "2026-09-27",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1783147999247_off.jpg?t=1795978795664",
@@ -3321,13 +3353,32 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 4.54,
+          "betrag": 9.08,
+          "menge": 2,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "packungen": [
         {
-          "id": 7,
-          "menge": 1,
-          "kaufdatum": "2026-11-27",
+          "id": 4,
+          "menge": 2,
+          "kaufdatum": "2026-12-05",
           "ablaufdatum": ""
         }
       ],
@@ -5945,7 +5996,7 @@
       "kat": "Gemüse & Früchte",
       "lager": "Küche",
       "kaufort": "Lidl",
-      "menge": 0.242,
+      "menge": 0.538,
       "einheit": "kg",
       "mindest": 0,
       "barcode": "",
@@ -5953,7 +6004,7 @@
       "preis": 1.4,
       "packMenge": 0,
       "packEinheit": "kg",
-      "kaufdatum": "2026-10-24",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "2026-08-20",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1784443584487_Zwiebel.jpg?t=1795978795664",
@@ -6030,6 +6081,16 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 1.52,
+          "betrag": 0.45,
+          "menge": 0.296,
+          "einheit": "kg",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
       "packungen": [
@@ -6037,6 +6098,12 @@
           "id": 6,
           "menge": 0.242,
           "kaufdatum": "2026-10-24",
+          "ablaufdatum": ""
+        },
+        {
+          "id": 17,
+          "menge": 0.296,
+          "kaufdatum": "2026-12-05",
           "ablaufdatum": ""
         }
       ],
@@ -8834,16 +8901,16 @@
       "preis": 2.99,
       "packMenge": 0,
       "packEinheit": "",
-      "kaufdatum": "2026-11-27",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "2026-09-30",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782542043787_off.jpg?t=1795978795664",
       "fotoPath": "1782542043787_off.jpg",
       "packungen": [
         {
-          "id": 2,
+          "id": 9,
           "menge": 1,
-          "kaufdatum": "2026-11-27",
+          "kaufdatum": "2026-12-05",
           "ablaufdatum": ""
         }
       ],
@@ -9033,6 +9100,16 @@
           "typ": "ein",
           "aktion": true,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 2.74,
+          "betrag": 2.74,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
       "barcodes": [
@@ -9049,24 +9126,24 @@
       "marke": "",
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
-      "kaufort": "Aldi",
-      "menge": 1,
+      "kaufort": "Lidl",
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "",
       "preis": 6.89,
       "packMenge": 330,
       "packEinheit": "g",
-      "kaufdatum": "2026-11-20",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "2026-09-23",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782542205864_off.jpg?t=1795978795664",
       "fotoPath": "1782542205864_off.jpg",
       "packungen": [
         {
-          "id": 7,
-          "menge": 1,
-          "kaufdatum": "2026-11-20",
+          "id": 3,
+          "menge": 2,
+          "kaufdatum": "2026-12-05",
           "ablaufdatum": ""
         }
       ],
@@ -9281,6 +9358,16 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Aldi"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 6.41,
+          "betrag": 12.82,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
       "barcodes": [
@@ -9736,7 +9823,7 @@
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 1,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20631666",
@@ -9744,7 +9831,7 @@
       "preis": 3.49,
       "packMenge": 250,
       "packEinheit": "g",
-      "kaufdatum": "2026-10-24",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "2026-10-03",
       "notiz": "Nutri-Score C\nPro 100g/ml: 352 kcal, Fett 28g, KH 0.5g, Eiweiss 25g",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1785841057842_17858410467573171328090644906567.jpg?t=1795978795664",
@@ -9839,12 +9926,30 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 3.2,
+          "betrag": 3.2,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 8,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
       "geoeffnet": "2026-08-12",
       "alias": [
-        "Tilsiter mild"
+        "Tilsiter mild",
+        "Tilsiter mild-aromatisch"
       ]
     },
     {
@@ -9908,7 +10013,7 @@
       "kat": "Gemüse & Früchte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 1,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20247850",
@@ -9916,7 +10021,7 @@
       "preis": 1.89,
       "packMenge": 3,
       "packEinheit": "Stk",
-      "kaufdatum": "2026-11-14",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "",
       "notiz": "Nutri-Score A",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1785841416550_off.jpg?t=1795978795664",
@@ -9985,9 +10090,26 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 1.7,
+          "betrag": 1.7,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 13,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
       "quittungAliase": [
         "rote Peperoni"
       ],
@@ -10598,7 +10720,7 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 1,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20238537",
@@ -10606,7 +10728,7 @@
       "preis": 7.49,
       "packMenge": 300,
       "packEinheit": "g",
-      "kaufdatum": "2026-11-14",
+      "kaufdatum": "2026-12-05",
       "ablaufdatum": "2026-08-18",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1786778469684_1000064051.jpg?t=1795978795664",
@@ -10666,13 +10788,31 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 4.91,
+          "betrag": 4.91,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
       "letzteEingangHeute": "12:59",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 6,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
       "alias": [
         "Hackfleisch gemischt",
-        "Hackfleisch gemischt lig"
+        "Hackfleisch gemischt lig",
+        "CP Hackfleisch gemischt"
       ]
     },
     {
@@ -14827,7 +14967,7 @@
       "marke": "Milbona",
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
-      "kaufort": "Aldi",
+      "kaufort": "Lidl",
       "menge": 1,
       "einheit": "Stk",
       "mindest": 0,
@@ -14836,15 +14976,15 @@
       "preis": 2.79,
       "packMenge": 0,
       "packEinheit": "dl",
-      "kaufdatum": "2026-11-20",
+      "kaufdatum": "2026-12-05",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/000/002/061/4096/front_fr.41.400.jpg",
       "fotoPath": "",
       "packungen": [
         {
-          "id": 8,
+          "id": 10,
           "menge": 1,
-          "kaufdatum": "2026-11-20",
+          "kaufdatum": "2026-12-05",
           "ablaufdatum": ""
         }
       ],
@@ -14886,6 +15026,16 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Aldi"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 2.56,
+          "betrag": 2.56,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
@@ -14894,7 +15044,8 @@
       "letzteEingangHeute": "12:20",
       "ablaufdatum": "",
       "alias": [
-        "623696 Maasdamer Sch."
+        "623696 Maasdamer Sch.",
+        "Maasdamer in Scheiben"
       ]
     },
     {
@@ -15543,6 +15694,330 @@
           "ablaufdatum": ""
         }
       ]
+    },
+    {
+      "id": 354,
+      "name": "Appenzeller Käftig 2",
+      "marke": "Appenzeller Switzerland",
+      "kat": "Diverses",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7640179465991",
+      "barcodes": [],
+      "preis": 3.62,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-05",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796460706089_17964606980603364553367283774713.jpg?t=1796460712981",
+      "fotoPath": "1796460706089_17964606980603364553367283774713.jpg",
+      "packungen": [
+        {
+          "id": 7,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 3.62,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl",
+          "betrag": 3.62
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 3.62,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
+        }
+      ],
+      "quittungAliase": [
+        "Appenzeller kräftig würz"
+      ],
+      "letzteEingangHeute": "09:49",
+      "ablaufdatum": ""
+    },
+    {
+      "id": 355,
+      "name": "Cauliflower & Broccoli Florets",
+      "marke": "Lidl",
+      "kat": "Diverses",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "20283988",
+      "barcodes": [],
+      "preis": 2.69,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-05",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/000/002/028/3988/front_en.38.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 11,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 2.69,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl",
+          "betrag": 2.69
+        }
+      ],
+      "quittungAliase": [
+        "Blumenkohl Broccoli Mix"
+      ],
+      "letzteEingangHeute": "09:49"
+    },
+    {
+      "id": 356,
+      "name": "Bouchées Pastetli",
+      "marke": "Deluxe",
+      "kat": "Diverses",
+      "lager": "Küche",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "20241018",
+      "barcodes": [],
+      "preis": 1.83,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-05",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/000/002/024/1018/front_fr.14.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 12,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 1.83,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl",
+          "betrag": 1.83
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 1.83,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
+        }
+      ],
+      "quittungAliase": [
+        "Butterblätterteig Pastet"
+      ],
+      "letzteEingangHeute": "09:50",
+      "ablaufdatum": ""
+    },
+    {
+      "id": 357,
+      "name": "Polar fresh",
+      "marke": "Cien men",
+      "kat": "Diverses",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "4335619375635",
+      "barcodes": [],
+      "preis": 1.46,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-05",
+      "notiz": "Von Quittung erstellt (Open Beauty Facts)",
+      "foto": "https://images.openbeautyfacts.org/images/products/433/561/937/5635/front_fr.3.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 14,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 1.46,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl",
+          "betrag": 1.46
+        }
+      ],
+      "quittungAliase": [
+        "Deospray for men sort."
+      ],
+      "letzteEingangHeute": "09:50"
+    },
+    {
+      "id": 358,
+      "name": "Filterhülsen",
+      "marke": "",
+      "kat": "Suchtmittel",
+      "lager": "Obergeschoss",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Pkg",
+      "mindest": 0,
+      "barcode": "20199135",
+      "barcodes": [],
+      "preis": 2.75,
+      "packMenge": 200,
+      "packEinheit": "Stk",
+      "kaufdatum": "2026-12-05",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796460745644_17964607342844222156080817652660.jpg?t=1796460772781",
+      "fotoPath": "1796460745644_17964607342844222156080817652660.jpg",
+      "packungen": [
+        {
+          "id": 18,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 2.75,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl",
+          "betrag": 2.75
+        }
+      ],
+      "quittungAliase": [],
+      "letzteEingangHeute": "09:51",
+      "ablaufdatum": ""
+    },
+    {
+      "id": 359,
+      "name": "halbweissbrot",
+      "marke": "",
+      "kat": "Backwaren & Brot",
+      "lager": "Küche",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 500,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-05",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796461076957_1000075644.jpg?t=1796461082176",
+      "fotoPath": "1796461076957_1000075644.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
+        }
+      ],
+      "letzteEingangHeute": "09:57",
+      "packungen": [
+        {
+          "id": 19,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 360,
+      "name": "Kaffeerahm Portionen",
+      "marke": "",
+      "kat": "Milchprodukte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Pkg",
+      "mindest": 0,
+      "barcode": "4056489478133",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 20,
+      "packEinheit": "Stk",
+      "kaufdatum": "2026-12-05",
+      "ablaufdatum": "",
+      "notiz": "Nutri-Score B\nPro 100g/ml: 163 kcal, Fett 15g, KH 4g, Eiweiss 3g",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796461124720_off.jpg?t=1796461151456",
+      "fotoPath": "1796461124720_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-05",
+          "preis": 1.15,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
+        }
+      ],
+      "letzteEingangHeute": "09:59",
+      "packungen": [
+        {
+          "id": 21,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "quittungAliase": [
+        "Cremo Kafferahm Port."
+      ]
     }
   ],
   "lagerorte": [
@@ -15573,7 +16048,8 @@
     "Diverses",
     "Genussmittel",
     "Medikament",
-    "Fertiggerichte"
+    "Fertiggerichte",
+    "Suchtmittel"
   ],
   "einheiten": [
     "Stk",
@@ -15609,7 +16085,8 @@
     "Getränkemarkt Zil",
     "Breitenmoser",
     "Wellauer",
-    "Schäfli Steinegg"
+    "Schäfli Steinegg",
+    "Suchtmittel"
   ],
   "geschaefteOhneRundung": [
     "Lidl",
@@ -34027,7 +34504,472 @@
       "aktion": false,
       "datum": "2026-12-05",
       "zeit": 1796457597193
+    },
+    {
+      "t": "ein",
+      "aid": 223,
+      "name": "Pouletbrust Minutenschnitzel",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 6.41,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796457921494
+    },
+    {
+      "t": "ein",
+      "aid": 65,
+      "name": "Salametti Milano",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 2,
+      "einheit": "Pkg",
+      "preis": 4.54,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796457921494
+    },
+    {
+      "t": "ein",
+      "aid": 32,
+      "name": "Forellenfilets",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 2.71,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796457921494
+    },
+    {
+      "t": "ein",
+      "aid": 249,
+      "name": "Hackfleisch gemisch",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 4.91,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796457921494
+    },
+    {
+      "t": "ein",
+      "aid": 354,
+      "name": "Appenzeller Käftig 2",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 3.62,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796460566534
+    },
+    {
+      "t": "ein",
+      "aid": 234,
+      "name": "Tilsiter",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 3.2,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796460566864
+    },
+    {
+      "t": "ein",
+      "aid": 222,
+      "name": "Mozzarella Stange",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 2.74,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796460566865
+    },
+    {
+      "t": "ein",
+      "aid": 339,
+      "name": "Maasdam Moelleux Käse",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 2.56,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796460566865
+    },
+    {
+      "t": "ein",
+      "aid": 355,
+      "name": "Cauliflower & Broccoli Florets",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 2.69,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796460584038
+    },
+    {
+      "t": "ein",
+      "aid": 356,
+      "name": "Bouchées",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 1.83,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796460605053
+    },
+    {
+      "t": "ein",
+      "aid": 236,
+      "name": "Paprika rot  Peperoni",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 1.7,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796460605380
+    },
+    {
+      "t": "ein",
+      "aid": 357,
+      "name": "Polar fresh",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 1.46,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796460632229
+    },
+    {
+      "t": "ein",
+      "aid": 33,
+      "name": "Dattelcherrytomaten",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 1.61,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796460632543
+    },
+    {
+      "t": "ein",
+      "aid": 132,
+      "name": "Zwiebel",
+      "lager": "Küche",
+      "kat": "Gemüse & Früchte",
+      "menge": 0.296,
+      "einheit": "kg",
+      "preis": 1.52,
+      "aktion": true,
+      "datum": "2026-12-05",
+      "zeit": 1796460642358
+    },
+    {
+      "t": "ein",
+      "aid": 358,
+      "name": "Filterhülsen",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 2.75,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796460665298
+    },
+    {
+      "t": "aus",
+      "aid": 32,
+      "name": "Forellenfilets",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796460912478
+    },
+    {
+      "t": "aus",
+      "aid": 65,
+      "name": "Salametti Milano",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796460916073
+    },
+    {
+      "t": "ein",
+      "aid": 359,
+      "name": "halbweissbrot",
+      "lager": "Küche",
+      "kat": "Backwaren & Brot",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796461052434
+    },
+    {
+      "aid": 32,
+      "d": "2026-12-05",
+      "m": 2,
+      "p": 2.71,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Fleisch & Fisch",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 32,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 33,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 1.61,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Gemüse & Früchte",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 65,
+      "d": "2026-12-05",
+      "m": 2,
+      "p": 4.54,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 65,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 132,
+      "d": "2026-12-05",
+      "m": 0.296,
+      "p": 1.52,
+      "t": "ein",
+      "e": "kg",
+      "k": "Gemüse & Früchte",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 222,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 2.74,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 223,
+      "d": "2026-12-05",
+      "m": 2,
+      "p": 6.41,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Fleisch & Fisch",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 234,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 3.2,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Milchprodukte",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 236,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 1.7,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Gemüse & Früchte",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 249,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 4.91,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 339,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 2.56,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 352,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 17,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Backwaren & Brot",
+      "aktion": false,
+      "kaufort": "Schäfli Steinegg"
+    },
+    {
+      "aid": 353,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 4,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Backwaren & Brot",
+      "aktion": false,
+      "kaufort": "Schäfli Steinegg"
+    },
+    {
+      "aid": 354,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 3.62,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 355,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 2.69,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 356,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 1.83,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 357,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 1.46,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": true,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 358,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 2.75,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 359,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 0,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Backwaren & Brot",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 360,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 1.15,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Milchprodukte",
+      "aktion": true,
+      "kaufort": "Lidl"
     }
   ],
-  "aktualisiert": "2026-12-05T08:02:32.377Z"
+  "aktualisiert": "2026-12-05T09:04:01.890Z"
 }
