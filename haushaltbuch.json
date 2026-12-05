@@ -4,7 +4,7 @@
       "id": 2,
       "name": "Grüner Veltliner",
       "marke": "Landi",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Schlof",
       "menge": 5,
       "einheit": "Kiste",
@@ -183,7 +183,7 @@
           "datum": "2026-11-20",
           "preis": 25.2,
           "betrag": 50.4,
-          "menge": 2,
+          "menge": 5,
           "einheit": "Kiste",
           "typ": "ein",
           "aktion": false,
@@ -322,7 +322,7 @@
       "id": 6,
       "name": "Schützengarten Lager Bier",
       "marke": "Schützengarten",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Kühlschrank unten",
       "menge": 4,
       "einheit": "Pkg",
@@ -354,6 +354,15 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-07-18",
+          "preis": 26.95,
+          "menge": 4,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Coop"
         }
       ],
       "packungen": [
@@ -364,7 +373,8 @@
           "ablaufdatum": ""
         }
       ],
-      "kaufort": "Coop"
+      "kaufort": "Coop",
+      "barcodes": []
     },
     {
       "id": 7,
@@ -489,7 +499,7 @@
       "id": 10,
       "name": "Weisswein Federweisser",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Schlof",
       "menge": 6,
       "einheit": "Stk",
@@ -534,13 +544,14 @@
           "aktion": true,
           "kaufort": "Coop"
         }
-      ]
+      ],
+      "barcodes": []
     },
     {
       "id": 11,
       "name": "Bier",
       "marke": "Quöllfrisch",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Schlof",
       "menge": 12,
       "einheit": "Stk",
@@ -583,6 +594,15 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-11-26",
+          "preis": 8.75,
+          "menge": 12,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Coop"
         }
       ],
       "packungen": [
@@ -603,7 +623,8 @@
         "Schützengarten Bier Lager 1779 6x50cl",
         "Appenzeller Bier Quöllfrisch 6x50cl"
       ],
-      "kaufort": "Coop"
+      "kaufort": "Coop",
+      "barcodes": []
     },
     {
       "id": 12,
@@ -1009,7 +1030,7 @@
       "id": 21,
       "name": "Hell quöllfrisch appenzeller bier",
       "marke": "Brauerei Locher",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Schlof",
       "menge": 4,
       "einheit": "Stk",
@@ -1031,7 +1052,9 @@
           "kaufdatum": "2026-06-23",
           "ablaufdatum": "2027-04-21"
         }
-      ]
+      ],
+      "kaufort": "",
+      "barcodes": []
     },
     {
       "id": 22,
@@ -2328,11 +2351,11 @@
       "id": 46,
       "name": "Sekt",
       "marke": "Rotkäppchen",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Kühlschrank unten",
       "kaufort": "Lidl",
       "menge": 0,
-      "einheit": "Stk",
+      "einheit": "Flasche",
       "mindest": 0,
       "barcode": "4400066903417",
       "preis": 0,
@@ -2353,7 +2376,8 @@
           "aktion": false
         }
       ],
-      "packungen": []
+      "packungen": [],
+      "barcodes": []
     },
     {
       "id": 47,
@@ -2898,7 +2922,7 @@
       "id": 60,
       "name": "Valdobbiadene Prosecco Superiore",
       "marke": "Valdo",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Schlof",
       "kaufort": "Coop",
       "menge": 3,
@@ -4429,11 +4453,11 @@
       "id": 91,
       "name": "Aigle Les Murailles Aoc 2012 70 cl, 1 Bouteille",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Schlof",
       "kaufort": "Coop",
       "menge": 0,
-      "einheit": "Stk",
+      "einheit": "Flasche",
       "mindest": 0,
       "barcode": "7612666001746",
       "barcodes": [],
@@ -5504,7 +5528,7 @@
       "id": 124,
       "name": "Collezione Oro Rosato Toscana",
       "marke": "Piccini",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Kühlschrank unten",
       "kaufort": "Geschenk",
       "menge": 0,
@@ -8668,7 +8692,7 @@
       "id": 221,
       "name": "Goldfield Gold Box Zigaretten",
       "marke": "Goldfield",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Küche",
       "kaufort": "Lidl",
       "menge": 0,
@@ -8680,7 +8704,7 @@
       "packMenge": 10,
       "packEinheit": "Stk",
       "kaufdatum": "2026-09-05",
-      "ablaufdatum": "2049-09-30",
+      "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1785472429123_17854724199238898588606765505778.jpg?t=1796467476768",
       "fotoPath": "1785472429123_17854724199238898588606765505778.jpg",
@@ -11608,7 +11632,7 @@
       "id": 267,
       "name": "Goldfield Red Box",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Küche",
       "kaufort": "Lidl",
       "menge": 0,
@@ -11619,7 +11643,7 @@
       "packMenge": 10,
       "packEinheit": "Stk",
       "kaufdatum": "2026-08-29",
-      "ablaufdatum": "2030-12-31",
+      "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1787393566196_17873935591289211095759104749965.jpg?t=1796467476768",
       "fotoPath": "1787393566196_17873935591289211095759104749965.jpg",
@@ -11674,6 +11698,15 @@
           "menge": 1,
           "einheit": "Stk",
           "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-08-29",
+          "preis": 53,
+          "menge": 0,
+          "einheit": "Stk",
+          "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
         }
@@ -13875,7 +13908,7 @@
       "id": 314,
       "name": "Epicuro Merlot Primitivo",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Schlof",
       "kaufort": "",
       "menge": 0,
@@ -14363,7 +14396,7 @@
       "id": 326,
       "name": "187 Pod Miami Vice 2ml (16021)",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Obergeschoss",
       "kaufort": "Wellauer",
       "menge": 1,
@@ -14406,7 +14439,7 @@
       "id": 327,
       "name": "187 Device Graffiti (16688)",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Obergeschoss",
       "kaufort": "Wellauer",
       "menge": 1,
@@ -15383,7 +15416,7 @@
       "id": 346,
       "name": "Weekend Espress Martini 50cl",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Obergeschoss",
       "kaufort": "Denner",
       "menge": 1,
@@ -16329,6 +16362,15 @@
       "text": "Kalbsschulter",
       "menge": "1",
       "einheit": "kg",
+      "checked": false
+    },
+    {
+      "id": 1796472465826,
+      "text": "Collezione Oro Rosato Toscana",
+      "artikelId": 124,
+      "kat": "Genussmittel",
+      "menge": "1",
+      "einheit": "Flasche",
       "checked": false
     }
   ],
@@ -35435,5 +35477,5 @@
       "kaufort": "Landi"
     }
   ],
-  "aktualisiert": "2026-12-05T12:05:46.413Z"
+  "aktualisiert": "2026-12-05T12:09:00.792Z"
 }
