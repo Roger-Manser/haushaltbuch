@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.63 — Lager: Kategorie-Filter Chips; Lager-Chip-Scroll Fix -->
+<!-- HAUSHALTBUCH v23.65 — Statistik: Von-Bis Datums-Filter + Lagerort-Filter -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.63"/>
+<meta name="app-version" content="23.65"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -429,7 +429,15 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 <div class="sc" id="s-statistik">
   <div class="tb"><span class="tb-t">Statistik</span></div>
   <div class="chips" id="stat-period-chips"></div>
+  <div id="stat-datum-row" style="display:none;padding:4px 16px 6px;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <label style="font-size:12px;color:var(--t2)">Von</label>
+    <input type="date" id="stat-von" oninput="setStatDatum()" style="font-size:13px;padding:3px 8px;border-radius:var(--rs);border:1px solid var(--bd);background:var(--b2);color:var(--tx)"/>
+    <label style="font-size:12px;color:var(--t2)">Bis</label>
+    <input type="date" id="stat-bis" oninput="setStatDatum()" style="font-size:13px;padding:3px 8px;border-radius:var(--rs);border:1px solid var(--bd);background:var(--b2);color:var(--tx)"/>
+    <button onclick="clearStatDatum()" style="font-size:11px;padding:3px 10px;border-radius:var(--rs);border:1px solid var(--bd);background:var(--b2);color:var(--t2);cursor:pointer">✕ Zurücksetzen</button>
+  </div>
   <div class="chips" id="stat-kat-chips" style="border-top:1px solid var(--bd);padding-top:6px"></div>
+  <div class="chips" id="stat-lager-chips" style="border-top:1px solid var(--bd);padding-top:6px;display:none"></div>
   <div class="scroll" id="stat-body"></div>
 
 </div>
@@ -565,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.63';
+const APP_VERSION='23.65';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -578,6 +586,8 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.65',d:'05.12.2026',items:['✨ Statistik: Von–Bis Datums-Filter (📅-Chip)','✨ Statistik: Lagerort-Filter als dritte Chip-Zeile']},
+  {v:'23.64',d:'05.12.2026',items:['🐛 Umschlag-Chart: Anzahl Einträge statt rohe Menge (Hackfleisch g ≠ Bier Stk)','🐛 Kategorie umbenennen/löschen: Log-Einträge werden jetzt mitmigriert','🐛 Ausgaben nach Monat: logKosten() statt preis×menge']},
   {v:'23.63',d:'05.12.2026',items:['✨ Lager: Kategorie-Filter als zweite Chip-Zeile','🐛 Lager-Chips: Touch-Scrolling verbessert (-webkit-overflow-scrolling)']},
   {v:'23.62',d:'05.12.2026',items:['🐛 logKosten/mengenSummary global — ReferenceError in renderTopItemsChart behoben']},
   {v:'23.61',d:'05.12.2026',items:['🐛 Statistik: Meistverbrauchte/Meistgekaufte = Anzahl Einträge (g ≠ Stk)','🐛 Ausgaben nach Kategorie + Lagerort: logKosten() statt preis×menge','🐛 Letzte Bewegungen: CHF-Anzeige korrigiert (g/ml-Artikel)']},
@@ -6743,20 +6753,76 @@ function addMissingToEinkauf(btn){
 
 /* ── Übersicht ────────────────────────────────────────────────────── */
 let statPeriod=30;
-let statKat=null; // null = alle Kategorien
+let statKat=null;    // null = alle Kategorien
+let statLager=null;  // null = alle Lagerorte
+let statVon=null;    // ISO-Datum string oder null
+let statBis=null;
+
 function renderStatPeriodChips(){
+  // v23.65: «Benutzerdefiniert» Chip + Von-Bis-Zeile
+  const isCustom=statVon||statBis;
   const opts=[{d:7,l:'7 Tage'},{d:30,l:'30 Tage'},{d:90,l:'90 Tage'},{d:365,l:'1 Jahr'},{d:99999,l:'Alle'}];
   const el=document.getElementById('stat-period-chips');
-  if(el)el.innerHTML=opts.map(o=>'<button class="chip'+(statPeriod===o.d?' on':'')+'" onclick="setStatPeriod('+o.d+')">'+esc(o.l)+'</button>').join('');
+  if(el)el.innerHTML=opts.map(o=>'<button class="chip'+(!isCustom&&statPeriod===o.d?' on':'')+'" onclick="setStatPeriod('+o.d+')">'+esc(o.l)+'</button>').join('')+
+    '<button class="chip'+(isCustom?' on':'')+'" onclick="openStatDatum()">📅 Von–Bis</button>';
+  const row=document.getElementById('stat-datum-row');
+  if(row)row.style.display=isCustom?'flex':'none';
+  if(isCustom){
+    const v=document.getElementById('stat-von');const b=document.getElementById('stat-bis');
+    if(v&&!v.value&&statVon)v.value=statVon;
+    if(b&&!b.value&&statBis)b.value=statBis;
+  }
 }
+function openStatDatum(){
+  statVon=statVon||null;statBis=statBis||null;
+  const row=document.getElementById('stat-datum-row');
+  if(row)row.style.display='flex';
+  // Initialisiere Felder mit sinnvollen Defaults wenn leer
+  const v=document.getElementById('stat-von');
+  const b=document.getElementById('stat-bis');
+  const today=new Date().toISOString().slice(0,10);
+  const ago30=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+  if(v&&!v.value)v.value=statVon||ago30;
+  if(b&&!b.value)b.value=statBis||today;
+  statVon=v?v.value:ago30;statBis=b?b.value:today;
+  renderStat();
+}
+function setStatDatum(){
+  const v=document.getElementById('stat-von');const b=document.getElementById('stat-bis');
+  statVon=v?v.value:null;statBis=b?b.value:null;
+  renderStat();
+}
+function clearStatDatum(){
+  statVon=null;statBis=null;
+  const v=document.getElementById('stat-von');const b=document.getElementById('stat-bis');
+  if(v)v.value='';if(b)b.value='';
+  renderStat();
+}
+
+function renderStatLagerChips(){
+  // v23.65: Lagerort-Filter in Statistik
+  const el=document.getElementById('stat-lager-chips');
+  if(!el)return;
+  const log=S.log||[];
+  const lagerorte=[...new Set(log.map(e=>e.lager).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+  if(!lagerorte.length){el.style.display='none';return;}
+  el.style.display='flex';
+  el.innerHTML='<button class="chip'+(statLager===null?' on':'')+'" onclick="setStatLager(null)">Alle Orte</button>'+
+    lagerorte.map(l=>'<button class="chip'+(statLager===l?' on':'')+'" onclick="setStatLager(\''+esc(l)+'\')">'+esc(l)+'</button>').join('');
+}
+function setStatLager(l){statLager=l;renderStat();}
 function renderStatKatChips(){
   const el=document.getElementById('stat-kat-chips');
   if(!el)return;
   // v23.60: Nur definierte Kategorien (S.ka) zeigen — keine «wilden» Produktnamen
   const log=S.log||[];
-  const cutoff=statPeriod>=99999?0:Date.now()-statPeriod*86400000;
+  // v23.65: Von-Bis berücksichtigen
+  const _von=statVon?new Date(statVon).getTime():0;
+  const _bis=statBis?new Date(statBis+'T23:59:59').getTime():Date.now();
+  const _cutoff=(statVon||statBis)?_von:(statPeriod>=99999?0:Date.now()-statPeriod*86400000);
+  const _cutoffBis=(statVon||statBis)?_bis:Date.now();
   const defKats=new Set(S.ka||[]);
-  const kats=[...new Set(log.filter(e=>e.zeit>=cutoff&&e.kat&&defKats.has(e.kat)).map(e=>e.kat))].sort((a,b)=>a.localeCompare(b,'de'));
+  const kats=[...new Set(log.filter(e=>e.zeit>=_cutoff&&e.zeit<=_cutoffBis&&e.kat&&defKats.has(e.kat)).map(e=>e.kat))].sort((a,b)=>a.localeCompare(b,'de'));
   if(!kats.length){el.innerHTML='';el.style.display='none';return;}
   el.style.display='flex';
   el.innerHTML='<button class="chip'+(statKat===null?' on':'')+'" onclick="setStatKat(null)">Alle</button>'+
@@ -6825,9 +6891,18 @@ function mengenSummary(arr){
 function renderStat(){
   renderStatPeriodChips();
   renderStatKatChips();
+  renderStatLagerChips();
   const log=S.log||[];
-  const cutoff=statPeriod>=99999?0:Date.now()-statPeriod*86400000;
-  const filtered=log.filter(e=>e.zeit>=cutoff&&(statKat===null||e.kat===statKat));
+  // v23.65: Von-Bis hat Vorrang vor statPeriod
+  let filtered;
+  if(statVon||statBis){
+    const von=statVon?new Date(statVon).getTime():0;
+    const bis=statBis?new Date(statBis+'T23:59:59').getTime():Date.now();
+    filtered=log.filter(e=>e.zeit>=von&&e.zeit<=bis&&(statKat===null||e.kat===statKat)&&(statLager===null||e.lager===statLager));
+  }else{
+    const cutoff=statPeriod>=99999?0:Date.now()-statPeriod*86400000;
+    filtered=log.filter(e=>e.zeit>=cutoff&&(statKat===null||e.kat===statKat)&&(statLager===null||e.lager===statLager));
+  }
   const ein=filtered.filter(e=>e.t==='ein');
   const aus=filtered.filter(e=>e.t==='aus');
   const weg=filtered.filter(e=>e.t==='weg');
@@ -6894,7 +6969,9 @@ function renderStat(){
 
   // 1. Überblick-Kennzahlen
   // v23.59: Anzahl Transaktionen (nicht Mengen-Summe) + Toggle Anzahl/Kosten
-  const avgAusgaben=totalAusgaben>0&&statPeriod<99999?(totalAusgaben/(statPeriod/30)).toFixed(2):'—';
+  // v23.65: Effektiver Zeitraum in Tagen (Von-Bis oder statPeriod)
+  const effDays=(statVon||statBis)?Math.max(1,Math.round(((statBis?new Date(statBis+'T23:59:59').getTime():Date.now())-(statVon?new Date(statVon).getTime():0))/86400000)):statPeriod;
+  const avgAusgaben=totalAusgaben>0&&effDays<99999?(totalAusgaben/(effDays/30)).toFixed(2):'—';
   if(typeof statUeberblickModus==='undefined')window.statUeberblickModus='anzahl';
   const ubMode=window.statUeberblickModus||'anzahl';
   const einAnzStr=ubMode==='anzahl'?totalEin:'CHF '+(ein.reduce((s,e)=>s+logKosten(e),0)).toFixed(2);
@@ -7001,7 +7078,7 @@ function renderMonthlySpendChart(entries){
   entries.forEach(e=>{
     const m=e.datum?e.datum.slice(0,7):'';
     if(!m)return;
-    byMonth[m]=(byMonth[m]||0)+(e.preis||0)*e.menge;
+    byMonth[m]=(byMonth[m]||0)+logKosten(e);
   });
   const months=Object.keys(byMonth).sort().slice(-12);
   if(months.length<2)return '';
@@ -7031,10 +7108,12 @@ function renderLocationSpendChart(entries){
 }
 
 function renderTurnoverChart(filtered){
+  // v23.64: Anzahl Einträge statt rohe Menge (g ≠ Stk → nicht addierbar)
   const byArt={};
   filtered.forEach(e=>{
-    if(!byArt[e.name])byArt[e.name]={ein:0,aus:0};
-    byArt[e.name][e.t]+=e.menge;
+    if(!byArt[e.name])byArt[e.name]={ein:0,aus:0,einArr:[],ausArr:[]};
+    byArt[e.name][e.t]++;
+    byArt[e.name][e.t+'Arr'].push(e);
   });
   const sorted=Object.entries(byArt).filter(([,v])=>v.ein>0&&v.aus>0).sort((a,b)=>(b[1].aus+b[1].ein)-(a[1].aus+a[1].ein)).slice(0,6);
   if(!sorted.length)return '';
@@ -7042,12 +7121,16 @@ function renderTurnoverChart(filtered){
   const rows=sorted.map(([name,v])=>{
     const pEin=Math.max(4,Math.round(v.ein/maxVal*100));
     const pAus=Math.max(4,Math.round(v.aus/maxVal*100));
+    const mEin=mengenSummary(v.einArr);
+    const mAus=mengenSummary(v.ausArr);
+    const lblEin=v.ein+(mEin&&mEin!=='0'?' ('+mEin+')':'');
+    const lblAus=v.aus+(mAus&&mAus!=='0'?' ('+mAus+')':'');
     return '<div style="margin-bottom:10px"><div style="font-size:12px;font-weight:500;margin-bottom:3px;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(name)+'</div>'+
-      '<div class="bar-row" style="margin-bottom:2px"><div class="bar-label" style="font-size:11px;color:var(--ok)">Eingang</div><div class="bar-track"><div class="bar-fill ein" style="width:'+pEin+'%"><span class="bar-val">'+v.ein+'</span></div></div></div>'+
-      '<div class="bar-row"><div class="bar-label" style="font-size:11px;color:var(--dg)">Ausgang</div><div class="bar-track"><div class="bar-fill aus" style="width:'+pAus+'%"><span class="bar-val">'+v.aus+'</span></div></div></div>'+
+      '<div class="bar-row" style="margin-bottom:2px"><div class="bar-label" style="font-size:11px;color:var(--ok)">Eingang</div><div class="bar-track"><div class="bar-fill ein" style="width:'+pEin+'%"><span class="bar-val">'+esc(lblEin)+'</span></div></div></div>'+
+      '<div class="bar-row"><div class="bar-label" style="font-size:11px;color:var(--dg)">Ausgang</div><div class="bar-track"><div class="bar-fill aus" style="width:'+pAus+'%"><span class="bar-val">'+esc(lblAus)+'</span></div></div></div>'+
     '</div>';
   }).join('');
-  return '<div class="stat-chart-card"><div class="stat-chart-title">Umschlag: Eingang vs. Ausgang</div><div class="stat-chart-sub">Top Artikel nach Gesamtbewegung</div>'+rows+'</div>';
+  return '<div class="stat-chart-card"><div class="stat-chart-title">Umschlag: Eingang vs. Ausgang</div><div class="stat-chart-sub">Anzahl Einträge (Klammer = Menge)</div>'+rows+'</div>';
 }
 
 function isoWeekKey(ts){
@@ -9269,7 +9352,13 @@ function geRundungToggle(i){
 }
 function geMove(i,d){const j=i+d;if(j<0||j>=S.ge.length)return;[S.ge[i],S.ge[j]]=[S.ge[j],S.ge[i]];saveL();renderSt();}
 function addKat(){const n=prompt('Neue Kategorie:');if(!n||!n.trim())return;const nm=n.trim();if(!S.ka.includes(nm)){S.ka.push(nm);saveL();}renderSt();}
-function delKat(k){if(S.a.some(a=>a.kat===k)){alert('Kategorie «'+k+'» wird noch verwendet.');return;}S.ka=S.ka.filter(x=>x!==k);saveL();renderSt();}
+function delKat(k){
+  if(S.a.some(a=>a.kat===k)){alert('Kategorie «'+k+'» wird noch verwendet.');return;}
+  S.ka=S.ka.filter(x=>x!==k);
+  // v23.64: Log-Einträge mit gelöschter Kategorie → 'Diverses'
+  (S.log||[]).forEach(e=>{if(e.kat===k)e.kat='Diverses';});
+  saveL();renderSt();
+}
 function addEinheitSettings(){const n=prompt('Neue Einheit (z.B. Sack, Karton):');if(!n||!n.trim())return;const nm=n.trim();if(!S.ei.includes(nm)){S.ei.push(nm);saveL();}renderSt();}
 function delEinheit(u){if(S.a.some(a=>a.einheit===u)){alert('Einheit «'+u+'» wird noch verwendet.');return;}S.ei=S.ei.filter(x=>x!==u);saveL();renderSt();}
 function editKat(k){
@@ -9278,6 +9367,8 @@ function editKat(k){
   if(S.ka.includes(nm)){alert('Kategorie «'+nm+'» existiert bereits.');return;}
   S.ka=S.ka.map(x=>x===k?nm:x);
   S.a.forEach(a=>{if(a.kat===k)a.kat=nm;});
+  // v23.64: Auch Log-Einträge umbenennen
+  (S.log||[]).forEach(e=>{if(e.kat===k)e.kat=nm;});
   saveL();renderSt();toast('Kategorie umbenannt');
 }
 function expJ(){const b=new Blob([JSON.stringify({artikel:S.a,lagerorte:S.lo,kategorien:S.ka,einheiten:S.ei,geschaefte:S.ge||[],einkauf:S.ek,log:S.log||[],exportiert:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='haushaltbuch_'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Export abgeschlossen');}
