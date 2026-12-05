@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.61 — Statistik: Anzahl Einträge statt rohe Menge; logKosten() für CHF-Korrektheit -->
+<!-- HAUSHALTBUCH v23.62 — Statistik: logKosten/mengenSummary global; renderTopItemsChart fix -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.61"/>
+<meta name="app-version" content="23.62"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -562,7 +562,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.61';
+const APP_VERSION='23.62';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -575,6 +575,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.62',d:'05.12.2026',items:['🐛 logKosten/mengenSummary global — ReferenceError in renderTopItemsChart behoben']},
   {v:'23.61',d:'05.12.2026',items:['🐛 Statistik: Meistverbrauchte/Meistgekaufte = Anzahl Einträge (g ≠ Stk)','🐛 Ausgaben nach Kategorie + Lagerort: logKosten() statt preis×menge','🐛 Letzte Bewegungen: CHF-Anzeige korrigiert (g/ml-Artikel)']},
   {v:'23.60',d:'05.12.2026',items:['🐛 Statistik Kategorie-Chips: nur definierte Kategorien anzeigen','🔧 Startup-Migration: Artikel mit «wilder» Kategorie (z.B. Produktname) → Diverses']},
   {v:'23.59',d:'05.12.2026',items:['🐛 Statistik: Ausgaben-Berechnung für g/ml-Artikel korrigiert (preis×500g war falsch)','✨ Überblick-Toggle «Anzahl» / «Kosten» für Eingänge & Ausgänge']},
@@ -6766,6 +6767,38 @@ function renderUeb(){
     h+='<div style="text-align:center;padding:32px 16px;color:var(--ok);font-size:15px;font-weight:500">✓ Alles in Ordnung</div>';
   }
   document.getElementById('ub-body').innerHTML=h;
+}
+
+// v23.62: Globale Hilfsfunktionen — werden in renderStat UND in renderTopItemsChart gebraucht
+const STAT_GEW_SET=new Set(['kg','g','mg']);
+const STAT_VOL_SET=new Set(['l','ml','dl','cl']);
+function logKosten(e){
+  const ei=(e.einheit||'').trim();
+  if(STAT_GEW_SET.has(ei)||STAT_VOL_SET.has(ei)){
+    return e.preis||0; // Gesamtpreis (kgPreis×faktor im kg-Dialog berechnet)
+  }
+  return (e.preis||0)*Math.max(1,e.menge||1); // Stückpreis × Anzahl
+}
+function mengenSummary(arr){
+  let stk=0,kg=0,g=0,l=0,ml=0;
+  arr.forEach(e=>{
+    const ei=(e.einheit||'').trim();
+    const m=Number(e.menge)||0;
+    if(STAT_GEW_SET.has(ei)){
+      if(ei==='kg')kg+=m; else g+=m;
+    }else if(STAT_VOL_SET.has(ei)){
+      if(ei==='l')l+=m; else ml+=m;
+    }else{
+      stk+=m;
+    }
+  });
+  const totalG=Math.round((kg*1000+g)*10)/10;
+  const totalMl=Math.round((l*1000+ml)*10)/10;
+  const parts=[];
+  if(stk)parts.push(Math.round(stk*10)/10+' Stk');
+  if(totalG){parts.push(totalG>=1000?(Math.round(totalG/100)/10).toFixed(1)+' kg':totalG+' g');}
+  if(totalMl){parts.push(totalMl>=1000?(Math.round(totalMl/100)/10).toFixed(1)+' l':totalMl+' ml');}
+  return parts.length?parts.join(' / '):'0';
 }
 
 function renderStat(){
