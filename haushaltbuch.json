@@ -14281,9 +14281,9 @@
     },
     {
       "id": 325,
-      "name": "Wellauer Original 140g (9436)",
+      "name": "Wellauer Original 140g Tabak",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Obergeschoss",
       "kaufort": "Wellauer",
       "menge": 0,
@@ -14316,6 +14316,15 @@
           "menge": 1,
           "einheit": "Dose",
           "typ": "aus",
+          "aktion": false,
+          "kaufort": "Wellauer"
+        },
+        {
+          "datum": "2026-10-31",
+          "preis": 26.9,
+          "menge": 0,
+          "einheit": "Dose",
+          "typ": "ein",
           "aktion": false,
           "kaufort": "Wellauer"
         }
@@ -14412,12 +14421,12 @@
     },
     {
       "id": 328,
-      "name": "Wellauer High Volume Classic 74 (9481)",
+      "name": "Wellauer High Volume Classic 74 Tabak",
       "marke": "",
-      "kat": "Diverses",
+      "kat": "Suchtmittel",
       "lager": "Obergeschoss",
-      "kaufort": "Wellauer",
-      "menge": 1,
+      "kaufort": "Galaxus",
+      "menge": 0,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "7610483066641",
@@ -14429,14 +14438,7 @@
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1793442532633_17934425255644053701175698611891.jpg?t=1795978795664",
       "fotoPath": "1793442532633_17934425255644053701175698611891.jpg",
-      "packungen": [
-        {
-          "id": 4,
-          "menge": 1,
-          "kaufdatum": "2026-10-31",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "preisHistorie": [
         {
           "datum": "2026-10-31",
@@ -14445,7 +14447,16 @@
           "einheit": "Pkg",
           "typ": "ein",
           "aktion": false,
-          "kaufort": "Wellauer"
+          "kaufort": "Galaxus"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Galaxus"
         }
       ],
       "quittungAliase": [],
@@ -34969,7 +34980,20 @@
       "k": "Milchprodukte",
       "aktion": true,
       "kaufort": "Lidl"
+    },
+    {
+      "t": "aus",
+      "aid": 328,
+      "name": "Wellauer High Volume Classic 74 Tabak",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796461500340
     }
   ],
-  "aktualisiert": "2026-12-05T09:04:01.890Z"
+  "aktualisiert": "2026-12-05T09:06:08.964Z"
 }
