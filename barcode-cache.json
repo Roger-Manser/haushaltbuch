@@ -789,7 +789,19 @@
       "source": "Open Food Facts",
       "offData": {},
       "addedAt": 1796461124502
+    },
+    "7610483057298": {
+      "barcode": "7610483057298",
+      "name": "",
+      "marke": "",
+      "kategorien": "",
+      "description": "",
+      "image": "",
+      "source": "Gescannt (noch nicht gesucht)",
+      "offData": {},
+      "addedAt": 1796461917835,
+      "scannedOnly": true
     }
   },
-  "lastUpdated": 1796461813153
+  "lastUpdated": 1796461917837
 }
