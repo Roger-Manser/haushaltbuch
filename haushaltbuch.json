@@ -35247,7 +35247,73 @@
       "aktion": false,
       "datum": "2026-11-17",
       "zeit": 1796462189916
+    },
+    {
+      "aid": 328,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 361,
+      "d": "2026-11-07",
+      "m": 1,
+      "p": 41,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 361,
+      "d": "2026-11-17",
+      "m": 2,
+      "p": 41,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 362,
+      "d": "2026-11-07",
+      "m": 6,
+      "p": 14,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 362,
+      "d": "2026-11-17",
+      "m": 4,
+      "p": 14,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 363,
+      "d": "2026-11-17",
+      "m": 2,
+      "p": 5.5,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
     }
   ],
-  "aktualisiert": "2026-12-05T09:49:34.243Z"
+  "aktualisiert": "2026-12-05T09:50:53.126Z"
 }
