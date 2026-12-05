@@ -744,7 +744,24 @@
         "generic_name": ""
       },
       "addedAt": 1796460557202
+    },
+    "4335619375635": {
+      "barcode": "4335619375635",
+      "name": "Polar fresh",
+      "marke": "Cien men",
+      "kategorien": "Déodorants",
+      "description": "Polar fresh",
+      "image": "https://images.openbeautyfacts.org/images/products/433/561/937/5635/front_fr.3.400.jpg",
+      "source": "Open Beauty Facts",
+      "offData": {
+        "product_name": "Polar fresh",
+        "brands": "Cien men",
+        "categories": "Déodorants",
+        "quantity": "200ml",
+        "generic_name": ""
+      },
+      "addedAt": 1796460629715
     }
   },
-  "lastUpdated": 1796460599722
+  "lastUpdated": 1796460629718
 }
