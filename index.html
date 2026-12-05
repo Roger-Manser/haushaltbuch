@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.62 — Statistik: logKosten/mengenSummary global; renderTopItemsChart fix -->
+<!-- HAUSHALTBUCH v23.63 — Lager: Kategorie-Filter Chips; Lager-Chip-Scroll Fix -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.62"/>
+<meta name="app-version" content="23.63"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -36,7 +36,9 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 .sw svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--t3);fill:none;stroke-width:2;pointer-events:none}
 .sw input{width:100%;padding:9px 40px 9px 33px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--rs);font-size:15px;color:var(--tx)}
 .sw input:focus{outline:none;border-color:var(--ac)}
-.chips{padding:8px 16px 6px;display:flex;gap:6px;overflow-x:auto;flex-shrink:0;scrollbar-width:none;background:var(--sf);border-bottom:1px solid var(--bd)}
+.chips{padding:8px 16px 6px;display:flex;gap:6px;overflow-x:auto;flex-shrink:0;scrollbar-width:none;background:var(--sf);border-bottom:1px solid var(--bd);-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.kat-bar{display:flex;gap:6px;padding:4px 16px 6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;background:var(--sf);border-bottom:1px solid var(--bd);-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.kat-bar::-webkit-scrollbar{display:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{padding:5px 13px;border-radius:20px;border:1px solid var(--bd);font-size:13px;background:transparent;color:var(--t2);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:5px}
 .chip svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
@@ -336,6 +338,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
   </button></div>
   <div class="chips" id="lager-chips"></div>
   <div class="sort-bar" id="sort-bar"></div>
+  <div class="kat-bar" id="kat-bar" style="display:none"></div>
   <div id="lager-scan-overlay" style="display:none;position:fixed;inset:0;z-index:7000;background:#000">
     <div id="cam-lager-scan-tmp" style="position:relative;height:100%">
       <button onclick="closeLagerScan()" style="position:absolute;top:16px;right:16px;z-index:10;background:rgba(0,0,0,.6);border:none;border-radius:50%;width:44px;height:44px;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
@@ -562,7 +565,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.62';
+const APP_VERSION='23.63';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -575,6 +578,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.63',d:'05.12.2026',items:['✨ Lager: Kategorie-Filter als zweite Chip-Zeile','🐛 Lager-Chips: Touch-Scrolling verbessert (-webkit-overflow-scrolling)']},
   {v:'23.62',d:'05.12.2026',items:['🐛 logKosten/mengenSummary global — ReferenceError in renderTopItemsChart behoben']},
   {v:'23.61',d:'05.12.2026',items:['🐛 Statistik: Meistverbrauchte/Meistgekaufte = Anzahl Einträge (g ≠ Stk)','🐛 Ausgaben nach Kategorie + Lagerort: logKosten() statt preis×menge','🐛 Letzte Bewegungen: CHF-Anzeige korrigiert (g/ml-Artikel)']},
   {v:'23.60',d:'05.12.2026',items:['🐛 Statistik Kategorie-Chips: nur definierte Kategorien anzeigen','🔧 Startup-Migration: Artikel mit «wilder» Kategorie (z.B. Produktname) → Diverses']},
@@ -2462,6 +2466,7 @@ function nav(){
 
 /* ── Lager ────────────────────────────────────────────────────────── */
 let lf='alle';
+let katFilter='alle'; // v23.63: Kategorie-Filter
 let mindestFilter=false;
 let sortMode='neu'; // v22.176: 'ablauf' entfernt → Standard 'Zuletzt erfasst'
 
@@ -2494,6 +2499,20 @@ function toggleSortDirEinkauf(){
   sortDirEinkauf=!sortDirEinkauf;
   renderLager();
 }
+
+function renderKatBar(){
+  // v23.63: Kategorie-Chips als zweite Filter-Zeile
+  const bar=document.getElementById('kat-bar');
+  if(!bar)return;
+  // Welche Kategorien haben Artikel im aktuellen Lager-Filter?
+  const kandidaten=lf==='alle'?S.a:S.a.filter(a=>a.lager===lf);
+  const kats=[...new Set(kandidaten.map(a=>a.kat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+  if(!kats.length){bar.style.display='none';katFilter='alle';return;}
+  bar.style.display='flex';
+  bar.innerHTML='<button class="chip'+(katFilter==='alle'?' on':'')+'" onclick="setKatFilter(\'alle\')">Alle Kat.</button>'+
+    kats.map(k=>'<button class="chip'+(katFilter===k?' on':'')+'" onclick="setKatFilter(\''+esc(k)+'\')">'+esc(k)+'</button>').join('');
+}
+function setKatFilter(k){katFilter=k;renderLager();}
 
 function renderSortBar(){
   const modes=[
@@ -2531,6 +2550,7 @@ function renderLager(){
   const cb=document.getElementById('artikel-count-badge');
   if(cb)cb.textContent=S.a.length+' Artikel';
   renderSortBar();
+  renderKatBar();
   const bar=document.getElementById('lager-chips');
   // v23.12: alle Lagerorte als Filter (auch neue/leere), plus Lagerorte von Artikeln, die nicht in der Liste stehen
   const used=[...new Set(S.a.map(x=>x.lager).filter(Boolean))];
@@ -2546,7 +2566,8 @@ function renderLager(){
     const mq=!q||a.name.toLowerCase().includes(q)||(a.marke||'').toLowerCase().includes(q);
     const ml=lf==='alle'||a.lager===lf;
     const mm=!mindestFilter||a.mindest>0;
-    return mq&&ml&&mm;
+    const mk=katFilter==='alle'||a.kat===katFilter; // v23.63: Kategorie-Filter
+    return mq&&ml&&mm&&mk;
   });
   // Filter: nur Bestand > 0
   if(showOnlyInStock){
@@ -2767,7 +2788,7 @@ function refreshArRowOrDet(id){
     showDet(id);
   }
 }
-function setLF(f){lf=f;renderLager();}
+function setLF(f){lf=f;katFilter='alle';renderLager();} // v23.63: Kat-Filter zurücksetzen bei Lagerortwechsel
 function togSec(h){const it=h.nextElementSibling;const op=h.classList.toggle('open');it.classList.toggle('hide',!op);}
 
 /* ── Detail ───────────────────────────────────────────────────────── */
