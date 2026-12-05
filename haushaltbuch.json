@@ -15526,7 +15526,8 @@
     "Rita Eisenring",
     "Getränkemarkt Zil",
     "Breitenmoser",
-    "Wellauer"
+    "Wellauer",
+    "Schäfli Steinegg"
   ],
   "geschaefteOhneRundung": [
     "Lidl",
@@ -15545,15 +15546,6 @@
       "text": "Kalbsschulter",
       "menge": "1",
       "einheit": "kg",
-      "checked": false
-    },
-    {
-      "id": 1795863642914,
-      "text": "Bier",
-      "artikelId": 11,
-      "kat": "Genussmittel",
-      "menge": "1",
-      "einheit": "Stk",
       "checked": false
     }
   ],
@@ -33929,5 +33921,5 @@
       "kaufort": "Coop"
     }
   ],
-  "aktualisiert": "2026-12-04T11:19:36.343Z"
+  "aktualisiert": "2026-12-05T07:56:34.180Z"
 }
