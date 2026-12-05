@@ -778,7 +778,18 @@
         "generic_name": ""
       },
       "addedAt": 1796460629715
+    },
+    "4056489478133": {
+      "barcode": "4056489478133",
+      "name": "kaffeerahm",
+      "marke": "",
+      "kategorien": "",
+      "description": "",
+      "image": "https://images.openfoodfacts.org/images/products/405/648/947/8133/front_fr.3.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {},
+      "addedAt": 1796461124502
     }
   },
-  "lastUpdated": 1796460658902
+  "lastUpdated": 1796461124504
 }
