@@ -34225,7 +34225,7 @@
       "aid": 304,
       "name": "Viola Espresso",
       "lager": 0,
-      "kat": "Cafés en dosettes compatible Nespresso",
+      "kat": "Diverses",
       "menge": 4,
       "einheit": "Stk",
       "preis": 5.28,
@@ -35422,7 +35422,18 @@
       "aktion": false,
       "datum": "2026-12-05",
       "zeit": 1796470360625
+    },
+    {
+      "aid": 298,
+      "d": "2026-12-05",
+      "m": 2,
+      "p": 27,
+      "t": "ein",
+      "e": "Kiste",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Landi"
     }
   ],
-  "aktualisiert": "2026-12-05T11:33:27.772Z"
+  "aktualisiert": "2026-12-05T11:34:27.565Z"
 }
