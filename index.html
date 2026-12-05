@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.53 — kaufdatum vor GitHub-Upload korrigieren damit GH-Daten dauerhaft sauber werden -->
+<!-- HAUSHALTBUCH v23.54 — Foto im Editierformular um 90° drehbar -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.53"/>
+<meta name="app-version" content="23.54"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -138,6 +138,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 .ppw{position:relative;display:none}
 .ppw img{width:100%;border-radius:var(--rs);max-height:180px;object-fit:cover;display:block}
 .rph{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);border:none;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
+.rph-rot{position:absolute;top:8px;right:44px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);border:none;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
 .bcr{display:flex;gap:8px;align-items:flex-end}
 .bcr .fd{flex:1;margin-bottom:0}
 .scb{height:42px;padding:0 14px;background:var(--al);color:var(--ac);border:1px solid var(--am);border-radius:var(--rs);font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;flex-shrink:0}
@@ -560,7 +561,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.53';
+const APP_VERSION='23.54';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -573,6 +574,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.54',d:'05.12.2026',items:['✨ Foto im Editierformular um 90° drehbar — ↻-Button erscheint wenn ein Foto geladen ist']},
   {v:'23.53',d:'29.11.2026',items:['🔧 kaufdatum wird vor dem GitHub-Upload korrigiert — nach einem Sync sind die Daten dauerhaft sauber und kehren nicht mehr zurück']},
   {v:'23.52',d:'29.11.2026',items:['🔧 kaufdatum-Migration jetzt auch nach GitHub-Sync — Gruppen-Datum bleibt korrekt auch nach Synchronisation mit einem anderen Gerät']},
   {v:'23.51',d:'29.11.2026',items:['🔧 Kaufdatum beim Bearbeiten eines Artikels wird neu aus der preisHistorie berechnet — manuelle Datumskorrekturen via Verlauf werden nicht mehr überschrieben']},
@@ -4037,7 +4039,7 @@ function openForm(id){
   '<div id="extra-bc-wrap" style="margin-top:10px"></div>'+
   '<button type="button" onclick="addExtraBarcode()" style="width:100%;margin-top:8px;padding:9px;background:var(--bg);border:1px dashed var(--bd);border-radius:var(--rs);font-size:13px;color:var(--ac);cursor:pointer">+ Weiteren Barcode hinzufügen</button>'+
   '</div>'+
-  '<div class="fd"><label>Foto</label><div id="pz" class="pz" onclick="showFotoWahl()">'+I.cam+'<span>Von Kamera oder Galerie</span><small>Wird auf GitHub gespeichert</small><input type="file" id="fph" accept="image/*" style="display:none" onchange="onPh(event)"/><input type="file" id="fph-cam" accept="image/*" capture="environment" style="display:none" onchange="onPh(event)"/></div>'+(!a&&localStorage.getItem('hb_ai_key')?'<div id="ki-analyse-btn" style="display:none"><button type="button" onclick="formFotoKiAnalyse()" style="width:100%;margin-top:8px;padding:10px;background:var(--ol);border:1px solid var(--ok);border-radius:var(--rs);color:var(--ok);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">🤖 KI-Felder aus Foto ausfüllen</button></div>':'')+'<div id="ppw" class="ppw" style="'+(a&&a.foto?'display:block':'')+'"><img id="ppi" src="'+(a?esc(a.foto||''):'')+'" alt=""/><button class="rph" onclick="rmPh()">&#x2715;</button></div></div>'+
+  '<div class="fd"><label>Foto</label><div id="pz" class="pz" onclick="showFotoWahl()">'+I.cam+'<span>Von Kamera oder Galerie</span><small>Wird auf GitHub gespeichert</small><input type="file" id="fph" accept="image/*" style="display:none" onchange="onPh(event)"/><input type="file" id="fph-cam" accept="image/*" capture="environment" style="display:none" onchange="onPh(event)"/></div>'+(!a&&localStorage.getItem('hb_ai_key')?'<div id="ki-analyse-btn" style="display:none"><button type="button" onclick="formFotoKiAnalyse()" style="width:100%;margin-top:8px;padding:10px;background:var(--ol);border:1px solid var(--ok);border-radius:var(--rs);color:var(--ok);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">🤖 KI-Felder aus Foto ausfüllen</button></div>':'')+'<div id="ppw" class="ppw" style="'+(a&&a.foto?'display:block':'')+'"><img id="ppi" src="'+(a?esc(a.foto||''):'')+'" alt=""/><button class="rph-rot" onclick="rotateFoto()" title="90° drehen">↻</button><button class="rph" onclick="rmPh()">&#x2715;</button></div></div>'+
   '<div class="fd"><label>Bezeichnung *</label><div style="display:flex;gap:4px;align-items:center"><input type="text" id="f-nm" placeholder="z.B. Vollmilch 3.5%" value="'+(a?esc(a.name):'')+'" oninput="checkDupHint(this.value);checkFrischeHint(this.value)" style="flex:1"/>'+'<span id="vb-nm"></span>'+'</div><div id="dup-hint" style="display:none;font-size:12px;color:var(--wn);background:var(--wl);border-radius:var(--rs);padding:6px 10px;margin-top:4px"></div><div id="frische-hint" style="display:none;font-size:12px;color:var(--ok);background:var(--ol);border-radius:var(--rs);padding:6px 10px;margin-top:4px"></div></div>'+
   '<div class="fd"><label>Marke</label><div style="display:flex;gap:4px;align-items:center"><input type="text" id="f-mk" placeholder="z.B. Emmi" value="'+(a?esc(a.marke||''):'')+'" style="flex:1"/>'+'<span id="vb-mk"></span>'+'</div></div>'+
   '<div class="fd"><label>Kategorie</label><div class="lcw" id="f-ka">'+kc+'</div></div>'+
@@ -4250,6 +4252,28 @@ function rmPh(){
   // KI-Button ausblenden
   const kiBtn=document.getElementById('ki-analyse-btn');
   if(kiBtn)kiBtn.style.display='none';
+}
+function rotateFoto(){
+  // v23.54: Foto im Editierformular um 90° im Uhrzeigersinn drehen
+  const img=document.getElementById('ppi');
+  const src=fb64||fUrlExt||(img&&img.src)||'';
+  if(!src)return;
+  const canvas=document.createElement('canvas');
+  const ci=new Image();
+  ci.onload=function(){
+    canvas.width=ci.naturalHeight;
+    canvas.height=ci.naturalWidth;
+    const ctx=canvas.getContext('2d');
+    ctx.translate(canvas.width/2,canvas.height/2);
+    ctx.rotate(Math.PI/2);
+    ctx.drawImage(ci,-ci.naturalWidth/2,-ci.naturalHeight/2);
+    const rotated=canvas.toDataURL('image/jpeg',0.9);
+    fb64=rotated;
+    fUrlExt='';
+    if(!ffn)ffn=Date.now()+'_rot.jpg';
+    img.src=rotated;
+  };
+  ci.src=src;
 }
 /* ── Detail: Sprung-Pfeile (bei langem Inhalt) ───────────────────── */
 function jumpDetail(dir){
