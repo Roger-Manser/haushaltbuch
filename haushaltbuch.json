@@ -10819,7 +10819,7 @@
       "id": 250,
       "name": "Marlboro Rot Zigaretten",
       "marke": "Marlboro",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Küche",
       "kaufort": "Spar",
       "menge": 0,
@@ -13494,7 +13494,7 @@
       "id": 306,
       "name": "Chesterfield Original Box",
       "marke": "",
-      "kat": "Genussmittel",
+      "kat": "Suchtmittel",
       "lager": "Küche",
       "kaufort": "Lidl",
       "menge": 0,
@@ -13535,6 +13535,15 @@
           "menge": 40,
           "einheit": "Stk",
           "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-10-24",
+          "preis": 8.19,
+          "menge": 0,
+          "einheit": "Stk",
+          "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
         }
@@ -14425,7 +14434,7 @@
       "marke": "",
       "kat": "Suchtmittel",
       "lager": "Obergeschoss",
-      "kaufort": "Galaxus",
+      "kaufort": "Wellauer",
       "menge": 0,
       "einheit": "Pkg",
       "mindest": 0,
@@ -14457,6 +14466,15 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Galaxus"
+        },
+        {
+          "datum": "2026-10-31",
+          "preis": 14.9,
+          "menge": 0,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Wellauer"
         }
       ],
       "quittungAliase": [],
@@ -34995,5 +35013,5 @@
       "zeit": 1796461500340
     }
   ],
-  "aktualisiert": "2026-12-05T09:06:08.964Z"
+  "aktualisiert": "2026-12-05T09:10:08.375Z"
 }
