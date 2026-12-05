@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.57 — Statistik: Einheiten in Überblick korrekt (Stk/kg/l getrennt), kein Float-Fehler -->
+<!-- HAUSHALTBUCH v23.58 — Statistik Überblick: Stange/Packung/Dose etc. korrekt als Stk gezählt -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.57"/>
+<meta name="app-version" content="23.58"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -562,7 +562,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION='23.57';
+const APP_VERSION='23.58';
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -575,6 +575,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.58',d:'05.12.2026',items:['🐛 Statistik: Stange/Packung/Dose/Flasche etc. korrekt als Stk gezählt (nicht mehr als «+ N»)']},
   {v:'23.57',d:'05.12.2026',items:['🐛 Statistik Überblick: Einheiten korrekt getrennt (Stk/kg/l), kein Float-Rundungsfehler mehr']},
   {v:'23.56',d:'05.12.2026',items:['🐛 Foto-Drehung: CORS-Fix — externe Fotos (GitHub) konnten nicht gedreht werden']},
   {v:'23.55',d:'05.12.2026',items:['✨ Statistiken: Kategorie-Filter, Einheiten korrekt (kg/g ≠ Stk)']},
@@ -6764,30 +6765,28 @@ function renderStat(){
   const ein=filtered.filter(e=>e.t==='ein');
   const aus=filtered.filter(e=>e.t==='aus');
   const weg=filtered.filter(e=>e.t==='weg');
-  // v23.57: Mengen nur innerhalb gleicher Einheit summieren; gemischte Einheiten als Transaktionsanzahl anzeigen
+  // v23.58: Mengen nach Einheit gruppieren — Gewicht/Volumen separat, alles andere → Stk
+  const GEW_EIN_SET=new Set(['kg','g','mg']);
+  const VOL_EIN_SET=new Set(['l','ml','dl','cl']);
   function mengenSummary(arr){
-    const STK_EIN=new Set([undefined,null,'','Stk','Stück','stk']);
-    const GEW_EIN=new Set(['kg','g','mg']);
-    const VOL_EIN=new Set(['l','ml','dl','cl']);
-    let stk=0,kg=0,g=0,l=0,ml=0,sonstige=0;
+    let stk=0,kg=0,g=0,l=0,ml=0;
     arr.forEach(e=>{
-      const ei=e.einheit||'';
+      const ei=(e.einheit||'').trim();
       const m=Number(e.menge)||0;
-      if(STK_EIN.has(ei))stk+=m;
-      else if(ei==='kg')kg+=m;
-      else if(ei==='g')g+=m;
-      else if(ei==='l')l+=m;
-      else if(ei==='ml')ml+=m;
-      else sonstige+=m;
+      if(GEW_EIN_SET.has(ei)){
+        if(ei==='kg')kg+=m; else g+=m; // mg ignorieren (selten)
+      }else if(VOL_EIN_SET.has(ei)){
+        if(ei==='l')l+=m; else ml+=m; // dl/cl → ml
+      }else{
+        stk+=m; // Stk, Stück, Stange, Packung, Dose, Flasche, '' → alle als Stück
+      }
     });
-    // kg+g zusammenführen → immer in g, dann formatieren
-    const totalG=Math.round((kg*1000+g)*1000)/1000;
-    const totalMl=Math.round((l*1000+ml)*1000)/1000;
+    const totalG=Math.round((kg*1000+g)*10)/10;
+    const totalMl=Math.round((l*1000+ml)*10)/10;
     const parts=[];
-    if(stk)parts.push(Math.round(stk*1000)/1000+' Stk');
-    if(totalG){parts.push(totalG>=1000?(totalG/1000).toFixed(totalG%1000===0?0:2)+' kg':totalG+' g');}
-    if(totalMl){parts.push(totalMl>=1000?(totalMl/1000).toFixed(totalMl%1000===0?0:2)+' l':totalMl+' ml');}
-    if(sonstige)parts.push('+ '+sonstige);
+    if(stk)parts.push(Math.round(stk*10)/10+' Stk');
+    if(totalG){parts.push(totalG>=1000?(Math.round(totalG/100)/10).toFixed(1)+' kg':totalG+' g');}
+    if(totalMl){parts.push(totalMl>=1000?(Math.round(totalMl/100)/10).toFixed(1)+' l':totalMl+' ml');}
     return parts.length?parts.join(' / '):'0';
   }
   const totalEin=mengenSummary(ein);
