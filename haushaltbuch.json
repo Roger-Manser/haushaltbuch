@@ -16097,24 +16097,6 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Galaxus"
-        },
-        {
-          "datum": "2026-12-05",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Galaxus"
-        },
-        {
-          "datum": "2026-12-05",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Galaxus"
         }
       ],
       "quittungAliase": [
@@ -16171,60 +16153,6 @@
           "menge": 4,
           "einheit": "Stk",
           "typ": "ein",
-          "aktion": false,
-          "kaufort": "Galaxus"
-        },
-        {
-          "datum": "2026-12-05",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Galaxus"
-        },
-        {
-          "datum": "2026-12-05",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Galaxus"
-        },
-        {
-          "datum": "2026-12-05",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Galaxus"
-        },
-        {
-          "datum": "2026-12-05",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Galaxus"
-        },
-        {
-          "datum": "2026-12-05",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Galaxus"
-        },
-        {
-          "datum": "2026-12-05",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
           "aktion": false,
           "kaufort": "Galaxus"
         },
@@ -35409,84 +35337,6 @@
     },
     {
       "t": "aus",
-      "aid": 362,
-      "name": "Chesterfield Original 70g Tabak",
-      "lager": "Obergeschoss",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-05",
-      "zeit": 1796467604749
-    },
-    {
-      "t": "aus",
-      "aid": 362,
-      "name": "Chesterfield Original 70g Tabak",
-      "lager": "Obergeschoss",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-05",
-      "zeit": 1796467605848
-    },
-    {
-      "t": "aus",
-      "aid": 362,
-      "name": "Chesterfield Original 70g Tabak",
-      "lager": "Obergeschoss",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-05",
-      "zeit": 1796467612208
-    },
-    {
-      "t": "aus",
-      "aid": 362,
-      "name": "Chesterfield Original 70g Tabak",
-      "lager": "Obergeschoss",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-05",
-      "zeit": 1796467613673
-    },
-    {
-      "t": "aus",
-      "aid": 362,
-      "name": "Chesterfield Original 70g Tabak",
-      "lager": "Obergeschoss",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-05",
-      "zeit": 1796467614814
-    },
-    {
-      "t": "aus",
-      "aid": 362,
-      "name": "Chesterfield Original 70g Tabak",
-      "lager": "Obergeschoss",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-05",
-      "zeit": 1796467615880
-    },
-    {
-      "t": "aus",
       "aid": 361,
       "name": "Wellauer Super Volume 250g Tabak",
       "lager": "Obergeschoss",
@@ -35500,32 +35350,6 @@
     },
     {
       "t": "aus",
-      "aid": 361,
-      "name": "Wellauer Super Volume 250g Tabak",
-      "lager": "Obergeschoss",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-05",
-      "zeit": 1796467619973
-    },
-    {
-      "t": "aus",
-      "aid": 361,
-      "name": "Wellauer Super Volume 250g Tabak",
-      "lager": "Obergeschoss",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-05",
-      "zeit": 1796467621199
-    },
-    {
-      "t": "aus",
       "aid": 363,
       "name": "Atomic Zigarettenhülsen",
       "lager": "Obergeschoss",
@@ -35536,7 +35360,40 @@
       "aktion": false,
       "datum": "2026-12-05",
       "zeit": 1796467627172
+    },
+    {
+      "aid": 361,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 362,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 363,
+      "d": "2026-12-05",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
     }
   ],
-  "aktualisiert": "2026-12-05T11:03:41.514Z"
+  "aktualisiert": "2026-12-05T11:03:49.268Z"
 }
