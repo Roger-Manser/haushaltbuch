@@ -693,7 +693,24 @@
       "source": "Open Food Facts",
       "offData": {},
       "addedAt": 1795861831995
+    },
+    "7640179465991": {
+      "barcode": "7640179465991",
+      "name": "Appenzeller Käftig 2",
+      "marke": "Appenzeller Switzerland",
+      "kategorien": "",
+      "description": "Appenzeller Käftig 2",
+      "image": "",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Appenzeller Käftig 2",
+        "brands": "Appenzeller Switzerland",
+        "categories": "",
+        "quantity": "",
+        "generic_name": ""
+      },
+      "addedAt": 1796460557202
     }
   },
-  "lastUpdated": 1796457756781
+  "lastUpdated": 1796460557202
 }
