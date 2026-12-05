@@ -16047,6 +16047,177 @@
       "quittungAliase": [
         "Cremo Kafferahm Port."
       ]
+    },
+    {
+      "id": 361,
+      "name": "Wellauer Super Volume 250g Tabak",
+      "marke": "",
+      "kat": "Suchtmittel",
+      "lager": "Obergeschoss",
+      "kaufort": "Galaxus",
+      "menge": 3,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7610483057298",
+      "barcodes": [],
+      "preis": 41,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-11-17",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796462049734_17964620436001913413443981987593.jpg?t=1796462054846",
+      "fotoPath": "1796462049734_17964620436001913413443981987593.jpg",
+      "packungen": [
+        {
+          "id": 1,
+          "menge": 1,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        },
+        {
+          "id": 4,
+          "menge": 2,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-11-07",
+          "preis": 41,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Galaxus",
+          "betrag": 41
+        },
+        {
+          "datum": "2026-11-17",
+          "preis": 41,
+          "betrag": 82,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Galaxus"
+        }
+      ],
+      "quittungAliase": [
+        "Wellauer Super Volume 250g"
+      ],
+      "letzteEingangHeute": "10:11",
+      "ablaufdatum": "",
+      "alias": [
+        "Wellauer Super Volume 250g"
+      ]
+    },
+    {
+      "id": 362,
+      "name": "Chesterfield Original 70g Tabak",
+      "marke": "",
+      "kat": "Suchtmittel",
+      "lager": "Obergeschoss",
+      "kaufort": "Galaxus",
+      "menge": 10,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7623900409464",
+      "barcodes": [],
+      "preis": 14,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-11-17",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796462031145_17964620250582077465824792484223.jpg?t=1796462036927",
+      "fotoPath": "1796462031145_17964620250582077465824792484223.jpg",
+      "packungen": [
+        {
+          "id": 2,
+          "menge": 6,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        },
+        {
+          "id": 5,
+          "menge": 4,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-11-07",
+          "preis": 14,
+          "menge": 6,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Galaxus",
+          "betrag": 84
+        },
+        {
+          "datum": "2026-11-17",
+          "preis": 14,
+          "betrag": 56,
+          "menge": 4,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Galaxus"
+        }
+      ],
+      "quittungAliase": [
+        "Chesterfield Original 70g"
+      ],
+      "letzteEingangHeute": "10:12",
+      "ablaufdatum": "",
+      "alias": [
+        "Chesterfield Original 70g"
+      ]
+    },
+    {
+      "id": 363,
+      "name": "Atomic Zigarettenhülsen",
+      "marke": "",
+      "kat": "Suchtmittel",
+      "lager": "Obergeschoss",
+      "kaufort": "Galaxus",
+      "menge": 2,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "4014663287308",
+      "barcodes": [],
+      "preis": 5.5,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-11-17",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796462217620_17964622052722043540721203535042.jpg?t=1796462242247",
+      "fotoPath": "1796462217620_17964622052722043540721203535042.jpg",
+      "packungen": [
+        {
+          "id": 3,
+          "menge": 2,
+          "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-11-17",
+          "preis": 5.5,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Galaxus",
+          "betrag": 11
+        }
+      ],
+      "quittungAliase": [],
+      "letzteEingangHeute": "10:16",
+      "ablaufdatum": ""
     }
   ],
   "lagerorte": [
@@ -35011,7 +35182,72 @@
       "aktion": false,
       "datum": "2026-12-05",
       "zeit": 1796461500340
+    },
+    {
+      "t": "ein",
+      "aid": 361,
+      "name": "Wellauer Super Volume 250g Tabak",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 41,
+      "aktion": false,
+      "datum": "2026-11-07",
+      "zeit": 1796461917832
+    },
+    {
+      "t": "ein",
+      "aid": 362,
+      "name": "Chesterfield Original 70g Tabak",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 6,
+      "einheit": "Stk",
+      "preis": 14,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796461961626
+    },
+    {
+      "t": "ein",
+      "aid": 363,
+      "name": "Atomic Zigarettenhülsen",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 5.5,
+      "aktion": false,
+      "datum": "2026-12-05",
+      "zeit": 1796462189588
+    },
+    {
+      "t": "ein",
+      "aid": 361,
+      "name": "Wellauer Super Volume 250g Tabak",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 41,
+      "aktion": false,
+      "datum": "2026-11-17",
+      "zeit": 1796462189916
+    },
+    {
+      "t": "ein",
+      "aid": 362,
+      "name": "Chesterfield Original 70g Tabak",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 4,
+      "einheit": "Stk",
+      "preis": 14,
+      "aktion": false,
+      "datum": "2026-11-17",
+      "zeit": 1796462189916
     }
   ],
-  "aktualisiert": "2026-12-05T09:10:08.375Z"
+  "aktualisiert": "2026-12-05T09:49:34.243Z"
 }
