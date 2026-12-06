@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.69 — Auto-Sync beim Start + Timestamp-Prüfung beim manuellen Sync -->
+<!-- HAUSHALTBUCH v23.70 — Sync-Zeitstempel im Tooltip + Einbuchen-Button in Lager-Übersicht -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.69"/>
+<meta name="app-version" content="23.70"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.69";
+const APP_VERSION="23.70";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.70',d:'06.12.2026',items:['🕐 Sync-Zeitstempel im Tooltip des Sync-Buttons sichtbar','➕ Einbuchen-Button (+) direkt in der Lager-Übersicht']},
   {v:'23.69',d:'06.12.2026',items:['☁️ Auto-Sync beim Start: lädt automatisch wenn GitHub neuer ist als lokale Daten']},
   {v:'23.68',d:'06.12.2026',items:['🐛 Editierformular scrollt beim Öffnen immer nach ganz oben']},
   {v:'23.67',d:'06.12.2026',items:['🐛 Bestandskorrektur: Übersicht bleibt nach Speichern sichtbar (kein Sprung zur Detailansicht)']},
@@ -1917,7 +1918,10 @@ async function doSync(){
     }
     dirty=false;localStorage.removeItem('hb_dirty');
     // Nach Sync: lokalen Timestamp aktualisieren
-    localStorage.setItem('hb_lastModified',String(Date.now()));
+    const syncNow=Date.now();
+    localStorage.setItem('hb_lastModified',String(syncNow));
+    localStorage.setItem('hb_last_sync',String(syncNow));
+    updateSyncTooltip();
     diagLog('SYNC OK: '+S.a.length+' Artikel hochgeladen');
     sdot('ok');hideLdr();
     toast('Synchronisiert: '+S.a.length+' Artikel auf GitHub geschrieben');
@@ -2018,6 +2022,7 @@ async function loadFromGH(){
     try{await loadBarcodeCacheFromGH();}catch(e){console.log('[BarcodeCache] Fehler beim Laden:',e.message);}
     // v23.16: noch nicht synchronisierte Alexa-Einträge wieder anwenden
     try{S.alexaErledigt=(S.alexaErledigt||[]).filter(id=>S.ek.some(e=>e.alexaId===id));await alexaEingangAnwenden(true);}catch(e){}
+    localStorage.setItem('hb_last_sync',String(Date.now()));updateSyncTooltip();
     sdot('ok');hideLdr();toast('Daten von GitHub geladen ('+S.a.length+' Artikel)');renderLager();
   }catch(err){hideLdr();toast('Fehler: '+err.message.slice(0,50));}
 }
@@ -2813,12 +2818,19 @@ function arRow(a){
         :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="width:19px;height:19px"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>')+
     '</button>'+
     '<button onclick="event.stopPropagation();arAusgang('+a.id+')" title="Ausbuchen" style="background:none;border:none;cursor:pointer;padding:8px 4px;color:var(--t3);flex-shrink:0;display:flex;align-items:center;font-size:20px;line-height:1;font-weight:300">−</button>'+
-    '<div class="abs"><div class="bn '+bc+'" onclick="event.stopPropagation();bestandManuellDialog('+a.id+')" style="cursor:pointer">'+a.menge+'</div><div class="bu">'+unitLabel+'</div></div></div>';
+    '<div class="abs"><div class="bn '+bc+'" onclick="event.stopPropagation();bestandManuellDialog('+a.id+')" style="cursor:pointer">'+a.menge+'</div><div class="bu">'+unitLabel+'</div></div>'+
+    '<button onclick="event.stopPropagation();arEingang('+a.id+')" title="Einbuchen" style="background:none;border:none;cursor:pointer;padding:8px 4px;color:var(--ok);flex-shrink:0;display:flex;align-items:center;font-size:20px;line-height:1;font-weight:300">+</button>'+
+    '</div>';
 }
 function arAusgang(id){
   const a=S.a.find(x=>x.id===id);if(!a)return;
   ensurePackungen(a);
   chgBAusgangGrund(a,a.packungen.filter(p=>p.menge>0));
+}
+function arEingang(id){
+  const a=S.a.find(x=>x.id===id);if(!a)return;
+  ensurePackungen(a);
+  chgBEingangGrund(a);
 }
 // v23.35: Nach Ausbuchen in Übersicht bleiben — nur Artikelzeile neu rendern, kein showDet()
 function refreshArRowOrDet(id){
@@ -3399,7 +3411,7 @@ function chgBEingangKorrektur(id){
   a.packungen.push({id:newPackId(),menge:1,kaufdatum:todayISO(),ablaufdatum:''});
   syncMenge(a);saveL();
   toast('📝 Bestand korrigiert (+1)');
-  showDet(id);
+  refreshArRowOrDet(id);
 }
 
 function chgBAusgangGrund(a,aktive){
@@ -3753,7 +3765,7 @@ function doEingangSchnell(artikelId){
   const dlg=document.getElementById('pack-dlg');if(dlg)dlg.remove();
   const preisInfo=preis>0?' · CHF '+preis.toFixed(2):'';
   toast('+'+fmtMenge(menge)+' '+esc(a.einheit||'Stk')+' eingelagert'+preisInfo);
-  showDet(artikelId);
+  refreshArRowOrDet(artikelId);
 }
 function showPackDialog(a,typ){
   const existing=document.getElementById('pack-dlg');if(existing)existing.remove();
@@ -13698,15 +13710,20 @@ setupBackButton();
 
 // Offline-Queue: automatisch syncen sobald wieder online (wenn ungesyncte Änderungen)
 // Offline-Statusanzeige im Sync-Button
-function updateOnlineStatus(){
+function updateSyncTooltip(){
   const btn=document.getElementById('sync-btn');
+  if(!btn)return;
+  const isOnline=navigator.onLine;
+  const lastSync=parseInt(localStorage.getItem('hb_last_sync')||'0');
+  const zeitStr=lastSync?new Date(lastSync).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'noch nie';
+  btn.title=(isOnline?'GitHub Sync':'Offline — kein Sync möglich')+' · Letzter Sync: '+zeitStr;
+  btn.style.opacity=isOnline?'1':'0.5';
+}
+function updateOnlineStatus(){
   const offlineBadge=document.getElementById('offline-badge');
   const isOnline=navigator.onLine;
-  if(btn){
-    btn.title=isOnline?'GitHub Sync':'Offline — kein Sync möglich';
-    btn.style.opacity=isOnline?'1':'0.5';
-  }
   if(offlineBadge){offlineBadge.style.display=isOnline?'none':'flex';}
+  updateSyncTooltip();
 }
 
 let syncRetryTimer=null;
