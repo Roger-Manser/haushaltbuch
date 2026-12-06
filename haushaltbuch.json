@@ -15821,7 +15821,7 @@
     },
     {
       "id": 355,
-      "name": "Cauliflower & Broccoli Florets",
+      "name": "Blumenkohl und Brokkoli",
       "marke": "Lidl",
       "kat": "Diverses",
       "lager": "Kühlschrank oben",
@@ -15833,7 +15833,7 @@
       "barcodes": [],
       "preis": 2.69,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-12-05",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/000/002/028/3988/front_en.38.400.jpg",
@@ -15856,12 +15856,22 @@
           "aktion": true,
           "kaufort": "Lidl",
           "betrag": 2.69
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 2.69,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
         "Blumenkohl Broccoli Mix"
       ],
-      "letzteEingangHeute": "09:49"
+      "letzteEingangHeute": "09:49",
+      "ablaufdatum": ""
     },
     {
       "id": 356,
@@ -16362,6 +16372,20 @@
       "kat": "Genussmittel",
       "menge": "1",
       "einheit": "Flasche",
+      "checked": false
+    },
+    {
+      "id": 1796492893649.3884,
+      "text": "Speck für Raclette",
+      "menge": "1",
+      "einheit": "Stk",
+      "checked": false
+    },
+    {
+      "id": 1796492900524.3884,
+      "text": "Preise für Raclette",
+      "menge": "1",
+      "einheit": "Stk",
       "checked": false
     }
   ],
@@ -35490,5 +35514,5 @@
       "kaufort": "Coop"
     }
   ],
-  "aktualisiert": "2026-12-05T13:25:50.125Z"
+  "aktualisiert": "2026-12-06T11:21:16.262Z"
 }
