@@ -1132,7 +1132,7 @@
       "id": 24,
       "name": "Tomaten Pomodoro San Marzano Dell'Agro Sarnese-Nocerino D.O.P.",
       "marke": "Mutti",
-      "kat": "Gemüse & Früchte",
+      "kat": "Konserven & Trockenware",
       "lager": "Schlof",
       "menge": 3,
       "einheit": "Stk",
@@ -1170,7 +1170,9 @@
           "aktion": false,
           "kaufort": ""
         }
-      ]
+      ],
+      "kaufort": "",
+      "barcodes": []
     },
     {
       "id": 25,
@@ -2316,7 +2318,7 @@
       "id": 45,
       "name": "Emmi Caffè Latte",
       "marke": "Emmi",
-      "kat": "Milchprodukte",
+      "kat": "Getränke",
       "lager": "Kühlschrank oben",
       "kaufort": "Coop",
       "menge": 0,
@@ -2347,9 +2349,19 @@
           "einheit": "Stk",
           "typ": "aus",
           "aktion": false
+        },
+        {
+          "datum": "2026-06-28",
+          "preis": 2,
+          "menge": 0,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Coop"
         }
       ],
-      "packungen": []
+      "packungen": [],
+      "barcodes": []
     },
     {
       "id": 46,
@@ -2783,7 +2795,7 @@
       "id": 54,
       "name": "Tomatenpurée - Dreifach konzentriert",
       "marke": "Hero",
-      "kat": "Gewürze & Saucen",
+      "kat": "Konserven & Trockenware",
       "lager": "Kühlschrank oben",
       "kaufort": "Migros",
       "menge": 1,
@@ -3935,7 +3947,7 @@
       "id": 77,
       "name": "Maiskörner",
       "marke": "Denner",
-      "kat": "Gemüse & Früchte",
+      "kat": "Konserven & Trockenware",
       "lager": "Vorratsschrank",
       "kaufort": "Denner",
       "menge": 4,
@@ -5414,7 +5426,7 @@
       "id": 121,
       "name": "Russischer Salat",
       "marke": "M Classic",
-      "kat": "Gemüse & Früchte",
+      "kat": "Konserven & Trockenware",
       "lager": "Schlof",
       "kaufort": "Migros",
       "menge": 1,
@@ -5426,7 +5438,7 @@
       "packMenge": 850,
       "packEinheit": "g",
       "kaufdatum": "2026-09-20",
-      "ablaufdatum": "2026-10-20",
+      "ablaufdatum": "",
       "notiz": "Nutri-Score B\nPro 100g/ml: 57 kcal, Fett 0.5g, KH 9.3g, Eiweiss 2.6g",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1783864458153_off.jpg?t=1796467476768",
       "fotoPath": "1783864458153_off.jpg",
@@ -5464,6 +5476,15 @@
           "menge": 1,
           "einheit": "Stk",
           "typ": "aus",
+          "aktion": false,
+          "kaufort": "Migros"
+        },
+        {
+          "datum": "2026-09-20",
+          "preis": 2.6,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
           "aktion": false,
           "kaufort": "Migros"
         }
@@ -8020,7 +8041,7 @@
     },
     {
       "id": 197,
-      "name": "Oignons en poudre",
+      "name": "Zwiebelpulver",
       "marke": "Coop",
       "kat": "Gewürze & Saucen",
       "lager": "Küche",
@@ -10635,7 +10656,7 @@
       "id": 246,
       "name": "BSCHUESSIG HOERNLI",
       "marke": "Bschüssig",
-      "kat": "Getränke",
+      "kat": "Konserven & Trockenware",
       "lager": "Vorratsschrank",
       "kaufort": "Spar",
       "menge": 1,
@@ -10646,7 +10667,7 @@
       "packMenge": 500,
       "packEinheit": "g",
       "kaufdatum": "2026-08-13",
-      "ablaufdatum": "2027-10-19",
+      "ablaufdatum": "",
       "notiz": "Nutri-Score A\nPro 100g/ml: 361 kcal, Fett 3g, KH 67g, Eiweiss 14g",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1786607836616_off.jpg?t=1796467476768",
       "fotoPath": "1786607836616_off.jpg",
@@ -10919,7 +10940,7 @@
     },
     {
       "id": 252,
-      "name": "Antitranspirant Extra Dry Männer",
+      "name": "Antitranspirant Extra Dry Männer Deo",
       "marke": "Cien Men",
       "kat": "Reinigung & Pflege",
       "lager": "Bad oben",
@@ -10967,7 +10988,7 @@
         {
           "datum": "2026-08-29",
           "preis": 1.65,
-          "menge": 2,
+          "menge": 3,
           "einheit": "Dose",
           "typ": "ein",
           "aktion": false,
@@ -13735,7 +13756,7 @@
       "id": 309,
       "name": "familia c.m. plus Origin",
       "marke": "Familia",
-      "kat": "Gemüse & Früchte",
+      "kat": "Konserven & Trockenware",
       "lager": "Kühlschrank oben",
       "kaufort": "",
       "menge": 1,
@@ -13777,7 +13798,7 @@
       "id": 310,
       "name": "Granola Super Berry",
       "marke": "Crownfield",
-      "kat": "Getränke",
+      "kat": "Konserven & Trockenware",
       "lager": "Vorratsschrank",
       "kaufort": "",
       "menge": 1,
@@ -35837,7 +35858,62 @@
       "aktion": false,
       "datum": "2026-12-06",
       "zeit": 1796560569896
+    },
+    {
+      "aid": 15,
+      "d": "2026-11-26",
+      "m": 4,
+      "p": 2.8,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 65,
+      "d": "2026-12-06",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 332,
+      "d": "2026-11-14",
+      "m": 2,
+      "p": 3.69,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 333,
+      "d": "2026-11-05",
+      "m": 1,
+      "p": 1.35,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 353,
+      "d": "2026-12-06",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Backwaren & Brot",
+      "aktion": false,
+      "kaufort": "Schäfli Steinegg"
     }
   ],
-  "aktualisiert": "2026-12-06T12:46:00.073Z"
+  "aktualisiert": "2026-12-06T12:59:26.354Z"
 }
