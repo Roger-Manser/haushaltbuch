@@ -13498,7 +13498,7 @@
       "kat": "Getränke",
       "lager": "Schlof",
       "kaufort": "Lidl",
-      "menge": 4,
+      "menge": 0,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "4056489122906",
@@ -13513,14 +13513,7 @@
       "notiz": "Internet-Quelle: Open Food Facts",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1795862751609_off.jpg?t=1796467476768",
       "fotoPath": "1795862751609_off.jpg",
-      "packungen": [
-        {
-          "id": 5,
-          "menge": 4,
-          "kaufdatum": "2026-11-27",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "preisHistorie": [
         {
           "datum": "2026-11-27",
@@ -13529,6 +13522,15 @@
           "menge": 4,
           "einheit": "Stk",
           "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-06",
+          "preis": 0,
+          "menge": 4,
+          "einheit": "Stk",
+          "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
         }
@@ -35624,7 +35626,20 @@
       "aktion": false,
       "datum": "2026-12-06",
       "zeit": 1796559858527
+    },
+    {
+      "t": "aus",
+      "aid": 304,
+      "name": "Viola Espresso",
+      "lager": "Schlof",
+      "kat": "Getränke",
+      "menge": 4,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796560281815
     }
   ],
-  "aktualisiert": "2026-12-06T12:29:31.083Z"
+  "aktualisiert": "2026-12-06T12:31:25.790Z"
 }
