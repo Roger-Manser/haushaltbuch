@@ -13182,12 +13182,6 @@
       "letzteEingangHeute": "11:28",
       "packungen": [
         {
-          "id": 1,
-          "menge": 1,
-          "kaufdatum": "2026-10-24",
-          "ablaufdatum": ""
-        },
-        {
           "id": 2,
           "menge": 2,
           "kaufdatum": "2026-10-24",
@@ -13203,6 +13197,12 @@
           "id": 1,
           "menge": 2,
           "kaufdatum": "2026-12-05",
+          "ablaufdatum": ""
+        },
+        {
+          "id": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-06",
           "ablaufdatum": ""
         }
       ],
@@ -13545,16 +13545,16 @@
       "marke": "",
       "kat": "Suchtmittel",
       "lager": "Küche",
-      "kaufort": "Lidl",
+      "kaufort": "Volg",
       "menge": 0,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "7623900204786",
       "barcodes": [],
-      "preis": 8.19,
+      "preis": 9,
       "packMenge": 0,
       "packEinheit": "dl",
-      "kaufdatum": "2026-10-24",
+      "kaufdatum": "2026-12-06",
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1792329302121_1000072419.png?t=1796467476768",
       "fotoPath": "1792329302121_1000072419.png",
@@ -13595,6 +13595,24 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-06",
+          "preis": 9,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Volg"
+        },
+        {
+          "datum": "2026-12-06",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Volg"
         }
       ],
       "quittungAliase": [
@@ -35589,7 +35607,33 @@
       "aktion": false,
       "datum": "2026-12-06",
       "zeit": 1796556142756
+    },
+    {
+      "t": "ein",
+      "aid": 306,
+      "name": "Chesterfield Original Box",
+      "lager": "Küche",
+      "kat": "Suchtmittel",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 9,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796559850190
+    },
+    {
+      "t": "aus",
+      "aid": 306,
+      "name": "Chesterfield Original Box",
+      "lager": "Küche",
+      "kat": "Suchtmittel",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796559858527
     }
   ],
-  "aktualisiert": "2026-12-06T11:22:33.924Z"
+  "aktualisiert": "2026-12-06T12:26:43.387Z"
 }
