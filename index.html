@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.71 — Sync-Animation: rotierendes Icon + sdot-Anzeige beim Auto-Sync -->
+<!-- HAUSHALTBUCH v23.72 — Toast: umbrechend statt abgeschnitten + kürzere Sync-Texte -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.71"/>
+<meta name="app-version" content="23.72"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -277,7 +277,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 .empty svg{width:48px;height:48px;stroke:currentColor;fill:none;stroke-width:1.5;margin:0 auto 12px;display:block}
 .empty p{font-size:15px;font-weight:500;color:var(--t2);margin-bottom:4px}
 .empty small{font-size:13px}
-#toast{position:fixed;bottom:calc(var(--nh) + 12px);left:50%;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:9px 18px;border-radius:20px;font-size:14px;opacity:0;transition:all .2s;pointer-events:none;z-index:999;white-space:nowrap;max-width:90vw;text-align:center}
+#toast{position:fixed;bottom:calc(var(--nh) + 12px);left:50%;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:9px 18px;border-radius:20px;font-size:14px;opacity:0;transition:all .2s;pointer-events:none;z-index:999;white-space:normal;max-width:88vw;text-align:center}
 #update-banner{position:fixed;top:0;left:0;right:0;background:var(--ac);color:#fff;display:none;align-items:center;justify-content:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;font-size:13px;font-weight:500;z-index:10500}
 #update-banner.show{display:flex}
 #update-banner button{background:rgba(255,255,255,.22);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.71";
+const APP_VERSION="23.72";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.72',d:'06.12.2026',items:['🐛 Toast bricht jetzt um statt abgeschnitten zu werden','✂️ Auto-Sync Toast-Texte gekürzt']},
   {v:'23.71',d:'06.12.2026',items:['🔄 Sync-Button rotiert während Synchronisierung (Auto-Sync + manuell)','🔵 sdot-Punkt zeigt Sync-Status auch beim Auto-Sync beim Start']},
   {v:'23.70',d:'06.12.2026',items:['🕐 Sync-Zeitstempel im Tooltip des Sync-Buttons sichtbar','➕ Einbuchen-Button (+) direkt in der Lager-Übersicht']},
   {v:'23.69',d:'06.12.2026',items:['☁️ Auto-Sync beim Start: lädt automatisch wenn GitHub neuer ist als lokale Daten']},
@@ -1374,14 +1375,14 @@ async function checkDataVersionOnStartup(){
       diagLog('AUTO-SYNC: GH neuer ('+fmtGH+') > Lokal ('+fmtLokal+') → lade...');
       sdot('sy');
       const syncSvg=document.querySelector('#sync-btn svg');if(syncSvg)syncSvg.style.animation='spin .7s linear infinite';
-      toast('☁️ GitHub ist neuer ('+fmtGH+') — lade Daten...');
+      toast('☁️ GitHub neuer ('+fmtGH+') — lade...');
       await loadFromGH();
       if(syncSvg)syncSvg.style.animation='';
-      toast('✅ Daten von GitHub geladen (Stand '+fmtGH+')');
+      toast('✅ Geladen (Stand '+fmtGH+')');
     }else{
       // Lokal ist neuer → Sync empfehlen
       diagLog('AUTO-SYNC: Lokal neuer ('+fmtLokal+') > GH ('+fmtGH+') → Sync empfohlen');
-      toast('📤 Lokale Daten sind neuer ('+fmtLokal+') — Sync empfohlen');
+      toast('📤 Lokal neuer ('+fmtLokal+') — Sync empfohlen');
     }
   }catch(e){
     // Fehler ignorieren — kein Blocker für App-Start

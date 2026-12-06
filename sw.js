@@ -1,4 +1,4 @@
-const CACHE = 'haushaltbuch-v2371';
+const CACHE = 'haushaltbuch-v2372';
 const ASSETS = [
   './index.html',
   './manifest.json?v=10',
