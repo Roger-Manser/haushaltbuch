@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.70 — Sync-Zeitstempel im Tooltip + Einbuchen-Button in Lager-Übersicht -->
+<!-- HAUSHALTBUCH v23.71 — Sync-Animation: rotierendes Icon + sdot-Anzeige beim Auto-Sync -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.70"/>
+<meta name="app-version" content="23.71"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.70";
+const APP_VERSION="23.71";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.71',d:'06.12.2026',items:['🔄 Sync-Button rotiert während Synchronisierung (Auto-Sync + manuell)','🔵 sdot-Punkt zeigt Sync-Status auch beim Auto-Sync beim Start']},
   {v:'23.70',d:'06.12.2026',items:['🕐 Sync-Zeitstempel im Tooltip des Sync-Buttons sichtbar','➕ Einbuchen-Button (+) direkt in der Lager-Übersicht']},
   {v:'23.69',d:'06.12.2026',items:['☁️ Auto-Sync beim Start: lädt automatisch wenn GitHub neuer ist als lokale Daten']},
   {v:'23.68',d:'06.12.2026',items:['🐛 Editierformular scrollt beim Öffnen immer nach ganz oben']},
@@ -1371,8 +1372,11 @@ async function checkDataVersionOnStartup(){
     if(timeDiff>0){
       // GitHub ist neuer → automatisch laden
       diagLog('AUTO-SYNC: GH neuer ('+fmtGH+') > Lokal ('+fmtLokal+') → lade...');
+      sdot('sy');
+      const syncSvg=document.querySelector('#sync-btn svg');if(syncSvg)syncSvg.style.animation='spin .7s linear infinite';
       toast('☁️ GitHub ist neuer ('+fmtGH+') — lade Daten...');
       await loadFromGH();
+      if(syncSvg)syncSvg.style.animation='';
       toast('✅ Daten von GitHub geladen (Stand '+fmtGH+')');
     }else{
       // Lokal ist neuer → Sync empfehlen
@@ -1738,6 +1742,7 @@ async function doSync(){
   if(!gh.tok||!gh.own||!gh.repo){toast('GitHub noch nicht konfiguriert');goScreen('s-settings');return;}
   diagLog('SYNC START: '+S.a.length+' Artikel lokal');
   ldr('Synchronisiere mit GitHub...');sdot('sy');
+  const _syncSvg=document.querySelector('#sync-btn svg');if(_syncSvg)_syncSvg.style.animation='spin .7s linear infinite';
   try{
     // Nachträglicher Foto-Upload: Artikel, deren Foto noch lokal als Base64 vorliegt
     // (z.B. angelegt bevor GitHub konfiguriert war), werden jetzt hochgeladen.
@@ -1814,6 +1819,7 @@ async function doSync(){
             'Abbrechen (empfohlen)'
           );
           if(!wahl){
+            if(_syncSvg)_syncSvg.style.animation='';
             sdot('dt');renderLager();return;
           }
           ldr('Synchronisiere mit GitHub...');
@@ -1880,6 +1886,7 @@ async function doSync(){
               break; // Erfolg
             }catch(e2){
               // Auch nach frischem SHA gescheitert → Benutzer informieren
+              if(_syncSvg)_syncSvg.style.animation='';
               hideLdr();sdot('dt');
               toast('⚠️ Sync fehlgeschlagen (SHA-Konflikt) — bitte «Von GitHub laden» dann nochmals synchronisieren');
               return;
@@ -1923,6 +1930,7 @@ async function doSync(){
     localStorage.setItem('hb_last_sync',String(syncNow));
     updateSyncTooltip();
     diagLog('SYNC OK: '+S.a.length+' Artikel hochgeladen');
+    if(_syncSvg)_syncSvg.style.animation='';
     sdot('ok');hideLdr();
     toast('Synchronisiert: '+S.a.length+' Artikel auf GitHub geschrieben');
 
@@ -1937,6 +1945,7 @@ async function doSync(){
 
     renderLager();
   }catch(err){
+    if(_syncSvg)_syncSvg.style.animation='';
     hideLdr();sdot('dt');
     // Bei Token-/Berechtigungsfehlern die volle Erklärung zeigen (nicht abschneiden)
     if(err.status===401||err.status===403||err.status===404){
@@ -13585,7 +13594,7 @@ if(!S.a.length){
   repairLogFromPreisHistorie();
 })();
 
-nav();sdot(gh.tok?'dt':'ok');renderLager();updateOnlineStatus();
+nav();sdot(gh.tok?'dt':'ok');renderLager();updateOnlineStatus();updateSyncTooltip();
 // API-Guthaben-Warnung beim Start prüfen
 setTimeout(()=>checkAiGuthabenWarnung(),2000);
 // Android Zurück-Button einrichten
