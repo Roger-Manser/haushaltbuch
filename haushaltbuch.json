@@ -2172,7 +2172,7 @@
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Stk",
       "mindest": 1,
       "barcode": "7610128737165",
@@ -2212,15 +2212,18 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-06",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "packungen": [
-        {
-          "id": 2,
-          "menge": 1,
-          "kaufdatum": "2026-09-20",
-          "ablaufdatum": "2026-09-20"
-        },
         {
           "id": 4,
           "menge": 1,
@@ -3070,7 +3073,7 @@
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Stk",
       "mindest": 1,
       "barcode": "20365097",
@@ -3135,15 +3138,18 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-06",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "packungen": [
-        {
-          "id": 12,
-          "menge": 1,
-          "kaufdatum": "2026-09-05",
-          "ablaufdatum": "2026-12-18"
-        },
         {
           "id": 9,
           "menge": 1,
@@ -5622,7 +5628,7 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "2822350002569",
@@ -5654,16 +5660,18 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
-        }
-      ],
-      "packungen": [
+        },
         {
-          "id": 12,
+          "datum": "2026-12-06",
+          "preis": 0,
           "menge": 1,
-          "kaufdatum": "2026-11-27",
-          "ablaufdatum": ""
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
+      "packungen": [],
       "quittungAliase": [
         "ASC White Tiger Crevette"
       ],
@@ -15550,7 +15558,7 @@
       "kat": "Gemüse & Früchte",
       "lager": "Kühlschrank oben",
       "kaufort": "Aldi",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "4061463067807",
@@ -15562,14 +15570,7 @@
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1795354330283_1000074314.jpg?t=1796467476768",
       "fotoPath": "1795354330283_1000074314.jpg",
-      "packungen": [
-        {
-          "id": 14,
-          "menge": 1,
-          "kaufdatum": "2026-11-20",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "preisHistorie": [
         {
           "datum": "2026-11-20",
@@ -15580,6 +15581,15 @@
           "aktion": false,
           "kaufort": "Aldi",
           "betrag": 2.49
+        },
+        {
+          "datum": "2026-12-06",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Aldi"
         }
       ],
       "quittungAliase": [],
@@ -15593,7 +15603,7 @@
       "kat": "Diverses",
       "lager": "Kühlschrank oben",
       "kaufort": "Coop",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "7613413452989",
@@ -15605,14 +15615,7 @@
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/761/341/345/2989/front_fr.16.400.jpg",
       "fotoPath": "",
-      "packungen": [
-        {
-          "id": 3,
-          "menge": 1,
-          "kaufdatum": "2026-11-27",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "preisHistorie": [
         {
           "datum": "2026-11-26",
@@ -15626,6 +15629,15 @@
         },
         {
           "datum": "2026-11-29",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-12-06",
           "preis": 0,
           "menge": 1,
           "einheit": "Stk",
@@ -35512,7 +35524,72 @@
       "k": "Suchtmittel",
       "aktion": false,
       "kaufort": "Coop"
+    },
+    {
+      "t": "aus",
+      "aid": 350,
+      "name": "Filet d'anchois",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796556101160
+    },
+    {
+      "t": "aus",
+      "aid": 62,
+      "name": "Parmigiano Reggiano",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796556109389
+    },
+    {
+      "t": "aus",
+      "aid": 126,
+      "name": "White Tiger Crevetten",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796556116649
+    },
+    {
+      "t": "aus",
+      "aid": 43,
+      "name": "Butter",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796556124025
+    },
+    {
+      "t": "aus",
+      "aid": 349,
+      "name": "Tomaten Spez.",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796556142756
     }
   ],
-  "aktualisiert": "2026-12-06T11:21:16.262Z"
+  "aktualisiert": "2026-12-06T11:22:33.924Z"
 }
