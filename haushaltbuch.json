@@ -16396,15 +16396,6 @@
       "checked": false
     },
     {
-      "id": 1796472465826,
-      "text": "Collezione Oro Rosato Toscana",
-      "artikelId": 124,
-      "kat": "Genussmittel",
-      "menge": "1",
-      "einheit": "Flasche",
-      "checked": false
-    },
-    {
       "id": 1796492893649.3884,
       "text": "Speck für Raclette",
       "menge": "1",
@@ -16412,8 +16403,8 @@
       "checked": false
     },
     {
-      "id": 1796492900524.3884,
-      "text": "Preise für Raclette",
+      "id": 1796560098927.0361,
+      "text": "Käse für Raclette",
       "menge": "1",
       "einheit": "Stk",
       "checked": false
@@ -35635,5 +35626,5 @@
       "zeit": 1796559858527
     }
   ],
-  "aktualisiert": "2026-12-06T12:26:43.387Z"
+  "aktualisiert": "2026-12-06T12:29:31.083Z"
 }
