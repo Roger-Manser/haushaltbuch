@@ -5478,15 +5478,6 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Migros"
-        },
-        {
-          "datum": "2026-09-20",
-          "preis": 2.6,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "ein",
-          "aktion": false,
-          "kaufort": "Migros"
         }
       ],
       "packungen": [
@@ -35913,7 +35904,18 @@
       "k": "Backwaren & Brot",
       "aktion": false,
       "kaufort": "Schäfli Steinegg"
+    },
+    {
+      "aid": 252,
+      "d": "2026-08-29",
+      "m": 3,
+      "p": 1.65,
+      "t": "ein",
+      "e": "Dose",
+      "k": "Reinigung & Pflege",
+      "aktion": false,
+      "kaufort": "Lidl"
     }
   ],
-  "aktualisiert": "2026-12-06T12:59:26.354Z"
+  "aktualisiert": "2026-12-06T13:04:40.827Z"
 }
