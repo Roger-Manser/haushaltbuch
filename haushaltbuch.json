@@ -223,7 +223,7 @@
       "id": 4,
       "name": "Eier",
       "marke": "Eisenring",
-      "kat": "Diverses",
+      "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "menge": 1,
       "einheit": "Pkg",
@@ -284,7 +284,7 @@
           "ablaufdatum": "2026-09-28"
         }
       ],
-      "kaufort": "Lidl",
+      "kaufort": "Rita Eisenring",
       "barcodes": [],
       "alias": [
         "Cremo Kaffeerahmport. UH"
@@ -756,7 +756,7 @@
       "id": 15,
       "name": "Barilla Al Bronzo Spaghetti Al Bronzo 500g",
       "marke": "Barilla",
-      "kat": "Getränke",
+      "kat": "Konserven & Trockenware",
       "lager": "Schlof",
       "menge": 4,
       "einheit": "Stk",
@@ -766,7 +766,7 @@
       "packMenge": 500,
       "packEinheit": "g",
       "kaufdatum": "2026-11-26",
-      "ablaufdatum": "2029-02-01",
+      "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782210376286_off.jpg?t=1796467476768",
       "fotoPath": "1782210376286_off.jpg",
@@ -839,7 +839,7 @@
           "datum": "2026-11-26",
           "preis": 2.8,
           "betrag": 5.6,
-          "menge": 2,
+          "menge": 4,
           "einheit": "Stk",
           "typ": "ein",
           "aktion": false,
@@ -863,7 +863,8 @@
       "kaufort": "Coop",
       "alias": [
         "Barilla AL BRONZO Spaghetti"
-      ]
+      ],
+      "barcodes": []
     },
     {
       "id": 16,
@@ -4633,7 +4634,7 @@
       "id": 96,
       "name": "Seasoning papprika",
       "marke": "Zweifel",
-      "kat": "Getränke",
+      "kat": "Gewürze & Saucen",
       "lager": "Küche",
       "kaufort": "",
       "menge": 1,
@@ -4664,7 +4665,7 @@
       "id": 97,
       "name": "Knoblauchpulver",
       "marke": "Mccormick",
-      "kat": "Getränke",
+      "kat": "Gewürze & Saucen",
       "lager": "Küche",
       "kaufort": "",
       "menge": 1,
@@ -6368,7 +6369,7 @@
       "id": 138,
       "name": "Alino Oliven",
       "marke": "Alino",
-      "kat": "Getränke",
+      "kat": "Gemüse & Früchte",
       "lager": "Schlof",
       "kaufort": "Migros",
       "menge": 0,
@@ -13690,7 +13691,7 @@
       "id": 308,
       "name": "Spaghetti di Gragnano IGP",
       "marke": "Italiamo, Lidl",
-      "kat": "Diverses",
+      "kat": "Konserven & Trockenware",
       "lager": "Kühlschrank oben",
       "kaufort": "",
       "menge": 1,
@@ -13700,7 +13701,7 @@
       "barcodes": [],
       "preis": 1.19,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-10-18",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/000/002/047/0142/front_it.28.400.jpg",
@@ -13727,7 +13728,8 @@
       "quittungAliase": [
         "Spaghetti"
       ],
-      "letzteEingangHeute": "15:04"
+      "letzteEingangHeute": "15:04",
+      "ablaufdatum": ""
     },
     {
       "id": 309,
@@ -14727,7 +14729,7 @@
       "id": 332,
       "name": "Langkorn- & Wildreis",
       "marke": "Deluxe",
-      "kat": "Diverses",
+      "kat": "Konserven & Trockenware",
       "lager": "Vorratsschrank",
       "kaufort": "Lidl",
       "menge": 2,
@@ -14737,7 +14739,7 @@
       "barcodes": [],
       "preis": 3.69,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-11-14",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/405/648/933/1223/front_de.4.400.jpg",
@@ -14771,7 +14773,7 @@
           "datum": "2026-11-14",
           "preis": 3.69,
           "betrag": 3.69,
-          "menge": 1,
+          "menge": 2,
           "einheit": "Stk",
           "typ": "ein",
           "aktion": false,
@@ -14784,13 +14786,14 @@
       "letzteEingangHeute": "12:56",
       "alias": [
         "Wildreis Mischung"
-      ]
+      ],
+      "ablaufdatum": ""
     },
     {
       "id": 333,
       "name": "Mascarpone",
       "marke": "Milbona",
-      "kat": "Diverses",
+      "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
       "menge": 1,
@@ -14832,6 +14835,15 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-11-05",
+          "preis": 1.35,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
@@ -14844,7 +14856,7 @@
       "id": 334,
       "name": "Luzerner Rahmkäse",
       "marke": "Emmi",
-      "kat": "Diverses",
+      "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
       "menge": 0,
@@ -14854,7 +14866,7 @@
       "barcodes": [],
       "preis": 6.95,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-11-05",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/761/090/020/5929/front_fr.9.400.jpg",
@@ -14879,12 +14891,22 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-11-05",
+          "preis": 6.95,
+          "menge": 0,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
         "Emmi Luzerner Rahmkäse"
       ],
-      "letzteEingangHeute": "12:57"
+      "letzteEingangHeute": "12:57",
+      "ablaufdatum": ""
     },
     {
       "id": 335,
@@ -15278,7 +15300,7 @@
       "id": 342,
       "name": "Mandeln gestiftet",
       "marke": "Belbake",
-      "kat": "Diverses",
+      "kat": "Backwaren & Brot",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
       "menge": 1,
@@ -15288,7 +15310,7 @@
       "barcodes": [],
       "preis": 3.69,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-11-14",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/405/648/954/0168/front_de.9.400.jpg",
@@ -15314,7 +15336,8 @@
         }
       ],
       "quittungAliase": [],
-      "letzteEingangHeute": "12:21"
+      "letzteEingangHeute": "12:21",
+      "ablaufdatum": ""
     },
     {
       "id": 343,
@@ -15658,7 +15681,7 @@
       "id": 350,
       "name": "Filet d'anchois",
       "marke": "Sapori",
-      "kat": "Diverses",
+      "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Coop",
       "menge": 0,
@@ -15668,7 +15691,7 @@
       "barcodes": [],
       "preis": 5.3,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-11-26",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/761/341/345/2989/front_fr.16.400.jpg",
@@ -15702,18 +15725,28 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-11-26",
+          "preis": 5.3,
+          "menge": 0,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Coop"
         }
       ],
       "quittungAliase": [
         "Sapori d'Italia marinierte Sardellenfilets"
       ],
-      "letzteEingangHeute": "00:48"
+      "letzteEingangHeute": "00:48",
+      "ablaufdatum": ""
     },
     {
       "id": 351,
       "name": "Tomaten Balsamico Pesto",
       "marke": "Barilla",
-      "kat": "Diverses",
+      "kat": "Gewürze & Saucen",
       "lager": "Kühlschrank oben",
       "kaufort": "Coop",
       "menge": 1,
@@ -15723,7 +15756,7 @@
       "barcodes": [],
       "preis": 0,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-11-26",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/807/680/958/7686/front_fr.21.400.jpg",
@@ -15751,7 +15784,8 @@
       "quittungAliase": [
         "GRATIS - Barilla Pesto Rosso Vegan"
       ],
-      "letzteEingangHeute": "00:49"
+      "letzteEingangHeute": "00:49",
+      "ablaufdatum": ""
     },
     {
       "id": 352,
@@ -35805,5 +35839,5 @@
       "zeit": 1796560569896
     }
   ],
-  "aktualisiert": "2026-12-06T12:39:08.725Z"
+  "aktualisiert": "2026-12-06T12:46:00.073Z"
 }
