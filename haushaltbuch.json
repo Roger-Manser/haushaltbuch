@@ -1560,10 +1560,10 @@
       "packMenge": 500,
       "packEinheit": "g",
       "kaufdatum": "2026-12-05",
-      "ablaufdatum": "2026-09-30",
+      "ablaufdatum": "",
       "notiz": "",
-      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782541986317_off.jpg?t=1796467476768",
-      "fotoPath": "1782541986317_off.jpg",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796560471075_rot.jpg?t=1796560477970",
+      "fotoPath": "1796560471075_rot.jpg",
       "preisHistorie": [
         {
           "datum": "2026-07-07",
@@ -1674,6 +1674,15 @@
           "einheit": "Pkg",
           "typ": "ein",
           "aktion": true,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 1.79,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
           "kaufort": "Lidl"
         }
       ],
@@ -3252,7 +3261,7 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20238469",
@@ -3393,12 +3402,21 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-06",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "packungen": [
         {
           "id": 4,
-          "menge": 2,
+          "menge": 1,
           "kaufdatum": "2026-12-05",
           "ablaufdatum": ""
         }
@@ -14577,7 +14595,7 @@
       "id": 330,
       "name": "Dubai Style Schokolade",
       "marke": "LIDL",
-      "kat": "Diverses",
+      "kat": "Süsswaren",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
       "menge": 1,
@@ -14587,7 +14605,7 @@
       "barcodes": [],
       "preis": 3.99,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-11-14",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/433/561/920/1859/front_en.45.400.jpg",
@@ -14629,6 +14647,15 @@
           "typ": "ein",
           "aktion": true,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-11-14",
+          "preis": 3.99,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
@@ -14637,13 +14664,14 @@
       "letzteEingangHeute": "12:55",
       "alias": [
         "Dubai Schokolade"
-      ]
+      ],
+      "ablaufdatum": ""
     },
     {
       "id": 331,
       "name": "Dateln",
       "marke": "Lidl",
-      "kat": "Diverses",
+      "kat": "Gemüse & Früchte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
       "menge": 0,
@@ -14653,7 +14681,7 @@
       "barcodes": [],
       "preis": 1.56,
       "packMenge": 0,
-      "packEinheit": "",
+      "packEinheit": "dl",
       "kaufdatum": "2026-11-05",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/433/561/939/1307/front_en.4.400.jpg",
@@ -14678,12 +14706,22 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-11-05",
+          "preis": 1.56,
+          "menge": 0,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
         "Datteln ohne Stein"
       ],
-      "letzteEingangHeute": "12:55"
+      "letzteEingangHeute": "12:55",
+      "ablaufdatum": ""
     },
     {
       "id": 332,
@@ -15763,7 +15801,7 @@
       "kat": "Backwaren & Brot",
       "lager": "Küche",
       "kaufort": "Schäfli Steinegg",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "",
@@ -15785,23 +15823,25 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Schäfli Steinegg"
+        },
+        {
+          "datum": "2026-12-06",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Schäfli Steinegg"
         }
       ],
       "letzteEingangHeute": "08:59",
-      "packungen": [
-        {
-          "id": 2,
-          "menge": 1,
-          "kaufdatum": "2026-12-05",
-          "ablaufdatum": ""
-        }
-      ]
+      "packungen": []
     },
     {
       "id": 354,
-      "name": "Appenzeller Käftig 2",
+      "name": "Appenzeller Käftig Käse",
       "marke": "Appenzeller Switzerland",
-      "kat": "Diverses",
+      "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
       "menge": 1,
@@ -15810,8 +15850,8 @@
       "barcode": "7640179465991",
       "barcodes": [],
       "preis": 3.62,
-      "packMenge": 0,
-      "packEinheit": "dl",
+      "packMenge": 200,
+      "packEinheit": "g",
       "kaufdatum": "2026-12-05",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796460706089_17964606980603364553367283774713.jpg?t=1796467476768",
@@ -15855,7 +15895,7 @@
       "id": 355,
       "name": "Blumenkohl und Brokkoli",
       "marke": "Lidl",
-      "kat": "Diverses",
+      "kat": "Gemüse & Früchte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
       "menge": 1,
@@ -15864,8 +15904,8 @@
       "barcode": "20283988",
       "barcodes": [],
       "preis": 2.69,
-      "packMenge": 0,
-      "packEinheit": "dl",
+      "packMenge": 400,
+      "packEinheit": "g",
       "kaufdatum": "2026-12-05",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/000/002/028/3988/front_en.38.400.jpg",
@@ -15909,7 +15949,7 @@
       "id": 356,
       "name": "Bouchées Pastetli",
       "marke": "Deluxe",
-      "kat": "Diverses",
+      "kat": "Backwaren & Brot",
       "lager": "Küche",
       "kaufort": "Lidl",
       "menge": 1,
@@ -15961,23 +16001,23 @@
     },
     {
       "id": 357,
-      "name": "Polar fresh",
+      "name": "Polar fresh Deo",
       "marke": "Cien men",
-      "kat": "Diverses",
+      "kat": "Reinigung & Pflege",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
       "menge": 1,
-      "einheit": "Stk",
+      "einheit": "ml",
       "mindest": 0,
       "barcode": "4335619375635",
       "barcodes": [],
       "preis": 1.46,
-      "packMenge": 0,
-      "packEinheit": "",
+      "packMenge": 200,
+      "packEinheit": "ml",
       "kaufdatum": "2026-12-05",
       "notiz": "Von Quittung erstellt (Open Beauty Facts)",
-      "foto": "https://images.openbeautyfacts.org/images/products/433/561/937/5635/front_fr.3.400.jpg",
-      "fotoPath": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796560490703_rot.jpg?t=1796560510431",
+      "fotoPath": "1796560490703_rot.jpg",
       "packungen": [
         {
           "id": 14,
@@ -15996,12 +16036,22 @@
           "aktion": true,
           "kaufort": "Lidl",
           "betrag": 1.46
+        },
+        {
+          "datum": "2026-12-05",
+          "preis": 1.46,
+          "menge": 1,
+          "einheit": "ml",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
         "Deospray for men sort."
       ],
-      "letzteEingangHeute": "09:50"
+      "letzteEingangHeute": "09:50",
+      "ablaufdatum": ""
     },
     {
       "id": 358,
@@ -16020,8 +16070,8 @@
       "packEinheit": "Stk",
       "kaufdatum": "2026-12-05",
       "notiz": "Von Quittung erstellt",
-      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796460745644_17964607342844222156080817652660.jpg?t=1796467476768",
-      "fotoPath": "1796460745644_17964607342844222156080817652660.jpg",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796560455501_rot.jpg?t=1796560462712",
+      "fotoPath": "1796560455501_rot.jpg",
       "packungen": [
         {
           "id": 18,
@@ -16105,8 +16155,8 @@
       "kaufdatum": "2026-12-05",
       "ablaufdatum": "",
       "notiz": "Nutri-Score B\nPro 100g/ml: 163 kcal, Fett 15g, KH 4g, Eiweiss 3g",
-      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796461124720_off.jpg?t=1796467476768",
-      "fotoPath": "1796461124720_off.jpg",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796560553234_rot.jpg?t=1796560561331",
+      "fotoPath": "1796560553234_rot.jpg",
       "preisHistorie": [
         {
           "datum": "2026-12-05",
@@ -35727,7 +35777,33 @@
       "k": "Diverses",
       "aktion": false,
       "kaufort": "Coop"
+    },
+    {
+      "t": "aus",
+      "aid": 65,
+      "name": "Salametti Milano",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796560543342
+    },
+    {
+      "t": "aus",
+      "aid": 353,
+      "name": "Grittibenz",
+      "lager": "Küche",
+      "kat": "Backwaren & Brot",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-06",
+      "zeit": 1796560569896
     }
   ],
-  "aktualisiert": "2026-12-06T12:33:44.730Z"
+  "aktualisiert": "2026-12-06T12:39:08.725Z"
 }
