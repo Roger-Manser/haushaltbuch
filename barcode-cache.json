@@ -825,7 +825,19 @@
       "offData": {},
       "addedAt": 1796462189591,
       "scannedOnly": true
+    },
+    "8003340801391": {
+      "barcode": "8003340801391",
+      "name": "",
+      "marke": "",
+      "kategorien": "",
+      "description": "",
+      "image": "",
+      "source": "Gescannt (noch nicht gesucht)",
+      "offData": {},
+      "addedAt": 1797002472048,
+      "scannedOnly": true
     }
   },
-  "lastUpdated": 1797001600911
+  "lastUpdated": 1797002472049
 }
