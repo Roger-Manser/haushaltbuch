@@ -10774,7 +10774,7 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20238537",
@@ -10852,17 +10852,19 @@
           "typ": "ein",
           "aktion": true,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-09",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "letzteEingangHeute": "12:59",
-      "packungen": [
-        {
-          "id": 6,
-          "menge": 1,
-          "kaufdatum": "2026-12-05",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "alias": [
         "Hackfleisch gemischt",
         "Hackfleisch gemischt lig",
@@ -14744,9 +14746,9 @@
       "kat": "Konserven & Trockenware",
       "lager": "Vorratsschrank",
       "kaufort": "Lidl",
-      "menge": 2,
+      "menge": 0,
       "einheit": "Stk",
-      "mindest": 0,
+      "mindest": 2,
       "barcode": "4056489331223",
       "barcodes": [],
       "preis": 3.69,
@@ -14756,20 +14758,7 @@
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/405/648/933/1223/front_de.4.400.jpg",
       "fotoPath": "",
-      "packungen": [
-        {
-          "id": 3,
-          "menge": 1,
-          "kaufdatum": "2026-11-05",
-          "ablaufdatum": ""
-        },
-        {
-          "id": 8,
-          "menge": 1,
-          "kaufdatum": "2026-11-14",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "preisHistorie": [
         {
           "datum": "2026-11-05",
@@ -14786,6 +14775,24 @@
           "preis": 3.69,
           "betrag": 3.69,
           "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-09",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-11-14",
+          "preis": 3.69,
+          "menge": 0,
           "einheit": "Stk",
           "typ": "ein",
           "aktion": false,
@@ -16234,7 +16241,7 @@
       "kat": "Suchtmittel",
       "lager": "Obergeschoss",
       "kaufort": "Galaxus",
-      "menge": 0,
+      "menge": 3,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "7610483057298",
@@ -16242,11 +16249,18 @@
       "preis": 41,
       "packMenge": 0,
       "packEinheit": "dl",
-      "kaufdatum": "2026-11-17",
+      "kaufdatum": "2026-12-10",
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796462049734_17964620436001913413443981987593.jpg?t=1796467476768",
       "fotoPath": "1796462049734_17964620436001913413443981987593.jpg",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 2,
+          "menge": 3,
+          "kaufdatum": "2026-12-10",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-11-07",
@@ -16274,6 +16288,16 @@
           "menge": 1,
           "einheit": "Stk",
           "typ": "aus",
+          "aktion": false,
+          "kaufort": "Galaxus"
+        },
+        {
+          "datum": "2026-12-10",
+          "preis": 41,
+          "betrag": 123,
+          "menge": 3,
+          "einheit": "Stk",
+          "typ": "ein",
           "aktion": false,
           "kaufort": "Galaxus"
         }
@@ -16361,7 +16385,7 @@
       "kat": "Suchtmittel",
       "lager": "Obergeschoss",
       "kaufort": "Galaxus",
-      "menge": 1,
+      "menge": 4,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "4014663287308",
@@ -16369,15 +16393,15 @@
       "preis": 5.5,
       "packMenge": 0,
       "packEinheit": "dl",
-      "kaufdatum": "2026-11-17",
+      "kaufdatum": "2026-12-10",
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796462217620_17964622052722043540721203535042.jpg?t=1796467476768",
       "fotoPath": "1796462217620_17964622052722043540721203535042.jpg",
       "packungen": [
         {
-          "id": 3,
-          "menge": 1,
-          "kaufdatum": "2026-12-05",
+          "id": 1,
+          "menge": 4,
+          "kaufdatum": "2026-12-10",
           "ablaufdatum": ""
         }
       ],
@@ -16400,11 +16424,71 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Galaxus"
+        },
+        {
+          "datum": "2026-12-10",
+          "preis": 5.5,
+          "betrag": 22,
+          "menge": 4,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Galaxus"
+        },
+        {
+          "datum": "2026-12-10",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Galaxus"
         }
       ],
       "quittungAliase": [],
       "letzteEingangHeute": "10:16",
       "ablaufdatum": ""
+    },
+    {
+      "id": 364,
+      "name": "Julien-Schneider",
+      "marke": "Tescoma",
+      "kat": "Diverses",
+      "lager": "Küche",
+      "kaufort": "Galaxus",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "",
+      "barcodes": [],
+      "preis": 6.8,
+      "packMenge": 1,
+      "packEinheit": "Stk",
+      "kaufdatum": "2026-12-10",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796890020537_1000076010.avif?t=1796890028591",
+      "fotoPath": "1796890020537_1000076010.avif",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-10",
+          "preis": 6.8,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Galaxus"
+        }
+      ],
+      "letzteEingangHeute": "09:07",
+      "packungen": [
+        {
+          "id": 3,
+          "menge": 1,
+          "kaufdatum": "2026-12-10",
+          "ablaufdatum": ""
+        }
+      ]
     }
   ],
   "lagerorte": [
@@ -16503,6 +16587,13 @@
     {
       "id": 1796560098927.0361,
       "text": "Käse für Raclette",
+      "menge": "1",
+      "einheit": "Stk",
+      "checked": false
+    },
+    {
+      "id": 1796659004458.2166,
+      "text": "Rote Zwiebeln",
       "menge": "1",
       "einheit": "Stk",
       "checked": false
@@ -35915,7 +36006,151 @@
       "k": "Reinigung & Pflege",
       "aktion": false,
       "kaufort": "Lidl"
+    },
+    {
+      "t": "aus",
+      "aid": 332,
+      "name": "Langkorn- & Wildreis",
+      "lager": "Vorratsschrank",
+      "kat": "Konserven & Trockenware",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-09",
+      "zeit": 1796828840144
+    },
+    {
+      "aid": 332,
+      "d": "2026-12-09",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "t": "aus",
+      "aid": 249,
+      "name": "Hackfleisch gemisch",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-09",
+      "zeit": 1796830026448
+    },
+    {
+      "t": "ein",
+      "aid": 363,
+      "name": "Atomic Zigarettenhülsen",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 4,
+      "einheit": "Stk",
+      "preis": 5.5,
+      "aktion": false,
+      "datum": "2026-12-10",
+      "zeit": 1796889876076
+    },
+    {
+      "t": "ein",
+      "aid": 361,
+      "name": "Wellauer Super Volume 250g Tabak",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 3,
+      "einheit": "Stk",
+      "preis": 41,
+      "aktion": false,
+      "datum": "2026-12-10",
+      "zeit": 1796889876076
+    },
+    {
+      "t": "ein",
+      "aid": 364,
+      "name": "Julien-Schneider",
+      "lager": "Küche",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 6.8,
+      "aktion": false,
+      "datum": "2026-12-10",
+      "zeit": 1796890028592
+    },
+    {
+      "t": "aus",
+      "aid": 363,
+      "name": "Atomic Zigarettenhülsen",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-10",
+      "zeit": 1796890060516
+    },
+    {
+      "aid": 249,
+      "d": "2026-12-09",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 361,
+      "d": "2026-12-10",
+      "m": 3,
+      "p": 41,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 363,
+      "d": "2026-12-10",
+      "m": 4,
+      "p": 5.5,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 363,
+      "d": "2026-12-10",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 364,
+      "d": "2026-12-10",
+      "m": 1,
+      "p": 6.8,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": false,
+      "kaufort": "Galaxus"
     }
   ],
-  "aktualisiert": "2026-12-06T14:00:16.949Z"
+  "aktualisiert": "2026-12-11T15:06:35.614Z"
 }
