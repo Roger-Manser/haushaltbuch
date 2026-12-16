@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.75 — Laden-Modus: Scrollposition bleibt beim Abhaken erhalten -->
+<!-- HAUSHALTBUCH v23.76 — Lager: Ein-Tap-Ansicht «Ausbuchen» (Bestand >0, neuestes Einkaufsdatum zuerst) -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.75"/>
+<meta name="app-version" content="23.76"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.75";
+const APP_VERSION="23.76";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.76',d:'16.12.2026',items:['✅ Neuer Knopf «Ausbuchen» in der Lager-Sortierleiste: zeigt nur Artikel mit Bestand >0, neuestes Einkaufsdatum zuerst, alle Filter zurückgesetzt']},
   {v:'23.75',d:'16.12.2026',items:['🐛 Laden-Modus: Liste bleibt beim Abhaken an derselben Stelle (kein Springen mehr)']},
   {v:'23.74',d:'16.12.2026',items:['🏪 Quittungsscan: unbekanntes Geschäft wird automatisch zur Geschäftsliste hinzugefügt und dem Einkauf zugewiesen']},
   {v:'23.73',d:'16.12.2026',items:['🐛 Ausbuchen/Einbuchen per Packungsauswahl (Einkaufsdatum): Übersicht bleibt sichtbar statt Sprung in Detailansicht']},
@@ -2581,7 +2582,10 @@ function renderSortBar(){
     {id:'bestand',l:'Nach Bestand '+(sortDirBestand?'↓':'↑'),s:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'},
     {id:'einkauf',l:'Nach Einkaufsdatum '+(sortDirEinkauf?'↓':'↑'),s:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'},
   ];
-  let html=modes.map(m=>'<button class="sort-btn'+(sortMode===m.id?' on':'')+'" onclick="setSortMode(\''+m.id+'\')">'+m.s+' '+m.l+'</button>').join('');
+  // v23.76: Ein-Tap-Ansicht zum Ausbuchen: nur Bestand >0, neuestes Einkaufsdatum zuerst, keine Filter
+  const ausbuchenAktiv=sortMode==='einkauf'&&sortDirEinkauf&&showOnlyInStock&&lf==='alle'&&katFilter==='alle'&&!mindestFilter;
+  let html='<button class="sort-btn'+(ausbuchenAktiv?' on':'')+'" onclick="setAusbuchenAnsicht()">✅ Ausbuchen</button>'+
+    modes.map(m=>'<button class="sort-btn'+(sortMode===m.id?' on':'')+'" onclick="setSortMode(\''+m.id+'\')">'+m.s+' '+m.l+'</button>').join('');
   // Filter-Button
   html+='<button class="sort-btn'+(showOnlyInStock?' on':'')+'" onclick="toggleStockFilter()" style="margin-left:auto">'+
     '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:16px;height:16px;stroke:currentColor"><path d="M3 6h18M8 6v12M16 6v12M5 18h14"/></svg> '+
@@ -2598,6 +2602,15 @@ function setSortMode(m){
     sortMode=m;
     renderLager();
   }
+}
+
+function setAusbuchenAnsicht(){
+  sortMode='einkauf';sortDirEinkauf=true;showOnlyInStock=true;
+  lf='alle';katFilter='alle';mindestFilter=false;
+  const sq=document.getElementById('lager-search');if(sq)sq.value='';
+  renderLager();
+  const l=document.getElementById('lager-list');if(l)l.scrollTop=0;
+  window.scrollTo(0,0);
 }
 
 function toggleStockFilter(){
