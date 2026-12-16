@@ -17412,6 +17412,457 @@
       "quittungAliase": [],
       "letzteEingangHeute": "12:12",
       "ablaufdatum": ""
+    },
+    {
+      "id": 380,
+      "name": "Sesam Samen Weiss geröstet",
+      "marke": "Saitaku",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "5060194790472",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 95,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "Nutri-Score A\nPro 100g/ml: 581 kcal, Fett 54g, KH 6g, Eiweiss 21g",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421599475_off.jpg?t=1797421620594",
+      "fotoPath": "1797421599475_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": ""
+        }
+      ],
+      "letzteEingangHeute": "12:47",
+      "packungen": [
+        {
+          "id": 1,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 381,
+      "name": "Gewürznelken gemalen",
+      "marke": "",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "7617014133940",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421625282_off.jpg?t=1797421644326",
+      "fotoPath": "1797421625282_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros"
+        }
+      ],
+      "letzteEingangHeute": "12:47",
+      "packungen": [
+        {
+          "id": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 382,
+      "name": "Basilikum getrocknet",
+      "marke": "Butty",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "7610071822017",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421645664_off.jpg?t=1797421678735",
+      "fotoPath": "1797421645664_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": ""
+        }
+      ],
+      "letzteEingangHeute": "12:47",
+      "packungen": [
+        {
+          "id": 3,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 383,
+      "name": "Oregano getrocknet",
+      "marke": "Butty",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "7610071822093",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421681924_off.jpg?t=1797421738606",
+      "fotoPath": "1797421681924_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": ""
+        }
+      ],
+      "letzteEingangHeute": "12:48",
+      "packungen": [
+        {
+          "id": 4,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 384,
+      "name": "Majoran getrocknet",
+      "marke": "Aldi",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "Aldi",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "4099200416014",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "Nutri-Score A\nPro 100g/ml: 10 kcal, Fett 0g, KH 0g, Eiweiss 0g",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421740719_off.jpg?t=1797421762258",
+      "fotoPath": "1797421740719_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Aldi"
+        }
+      ],
+      "letzteEingangHeute": "12:49",
+      "packungen": [
+        {
+          "id": 5,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 385,
+      "name": "Dillspitzen Getrocknet",
+      "marke": "Migros",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "7613312016992",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 12,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "Nutri-Score A",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421763732_off.jpg?t=1797421781919",
+      "fotoPath": "1797421763732_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros"
+        }
+      ],
+      "letzteEingangHeute": "12:49",
+      "packungen": [
+        {
+          "id": 6,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 386,
+      "name": "Thymian getrocknet",
+      "marke": "Migros bio",
+      "kat": "Getränke",
+      "lager": "Küche",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "7613312045596",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 15,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "Bio\nNutri-Score A",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421784318_off.jpg?t=1797421802298",
+      "fotoPath": "1797421784318_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros"
+        }
+      ],
+      "letzteEingangHeute": "12:50",
+      "packungen": [
+        {
+          "id": 7,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 387,
+      "name": "Knoblauch getrocknet",
+      "marke": "Migros",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "7613312017265",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 49,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421805922_off.jpg?t=1797421840185",
+      "fotoPath": "1797421805922_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros"
+        }
+      ],
+      "letzteEingangHeute": "12:50",
+      "packungen": [
+        {
+          "id": 8,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 388,
+      "name": "Sternanis Anis",
+      "marke": "",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "7613312411742",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 34,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421892208_17974218865881054047377081204615.jpg?t=1797421940888",
+      "fotoPath": "1797421892208_17974218865881054047377081204615.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros"
+        }
+      ],
+      "letzteEingangHeute": "12:52",
+      "packungen": [
+        {
+          "id": 9,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 389,
+      "name": "Zimt gemahlen",
+      "marke": "Le Gusto",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "Aldi",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "4099200414942",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797421944567_off.jpg?t=1797421970441",
+      "fotoPath": "1797421944567_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Aldi"
+        }
+      ],
+      "letzteEingangHeute": "12:52",
+      "packungen": [
+        {
+          "id": 10,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 390,
+      "name": "Chili Flocken",
+      "marke": "Le Gusto",
+      "kat": "Gewürze & Saucen",
+      "lager": "Küche",
+      "kaufort": "Aldi",
+      "menge": 1,
+      "einheit": "Glas",
+      "mindest": 0,
+      "barcode": "24619165",
+      "barcodes": [],
+      "preis": 0,
+      "packMenge": 30,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-16",
+      "ablaufdatum": "",
+      "notiz": "Pro 100g/ml: 1 kcal, Fett 1g, KH 1g, Eiweiss 1g",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797422057135_off.jpg?t=1797422108110",
+      "fotoPath": "1797422057135_off.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Glas",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Aldi"
+        }
+      ],
+      "letzteEingangHeute": "12:55",
+      "packungen": [
+        {
+          "id": 11,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ]
     }
   ],
   "lagerorte": [
@@ -38511,7 +38962,150 @@
       "k": "Gemüse & Früchte",
       "aktion": false,
       "kaufort": "Migros"
+    },
+    {
+      "t": "ein",
+      "aid": 380,
+      "name": "Sesam Samen Weiss geröstet",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421620595
+    },
+    {
+      "t": "ein",
+      "aid": 381,
+      "name": "Gewürznelken gemalen",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421644329
+    },
+    {
+      "t": "ein",
+      "aid": 382,
+      "name": "Basilikum getrocknet",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421678736
+    },
+    {
+      "t": "ein",
+      "aid": 383,
+      "name": "Oregano getrocknet",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421738608
+    },
+    {
+      "t": "ein",
+      "aid": 384,
+      "name": "Majoran getrocknet",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421762260
+    },
+    {
+      "t": "ein",
+      "aid": 385,
+      "name": "Dillspitzen Getrocknet",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421781922
+    },
+    {
+      "t": "ein",
+      "aid": 386,
+      "name": "Thymian getrocknet",
+      "lager": "Küche",
+      "kat": "Getränke",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421802300
+    },
+    {
+      "t": "ein",
+      "aid": 387,
+      "name": "Knoblauch getrocknet",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421840186
+    },
+    {
+      "t": "ein",
+      "aid": 388,
+      "name": "Sternanis Anis",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421940889
+    },
+    {
+      "t": "ein",
+      "aid": 389,
+      "name": "Zimt gemahlen",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797421970442
+    },
+    {
+      "t": "ein",
+      "aid": 390,
+      "name": "Chili Flocken",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Glas",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797422108113
     }
   ],
-  "aktualisiert": "2026-12-16T11:41:18.328Z"
+  "aktualisiert": "2026-12-16T11:55:12.159Z"
 }
