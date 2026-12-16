@@ -23,6 +23,14 @@
    "menge": "1",
    "einheit": "Stk",
    "zeit": 1797410738172
+  },
+  {
+   "id": "mxpvz68ok7lj6s",
+   "typ": "add",
+   "text": "Brot",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797410790744
   }
  ]
 }
