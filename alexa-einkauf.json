@@ -15,6 +15,14 @@
    "menge": "1",
    "einheit": "Stk",
    "zeit": 1797410726621
+  },
+  {
+   "id": "mxpvy1oclu50u2",
+   "typ": "add",
+   "text": "Knoblauch",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797410738172
   }
  ]
 }
