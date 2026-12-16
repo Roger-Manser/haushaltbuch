@@ -1552,15 +1552,6 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
-        },
-        {
-          "datum": "2026-12-16",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Lidl"
         }
       ],
       "kaufort": "Lidl",
@@ -9480,15 +9471,6 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
-        },
-        {
-          "datum": "2026-12-16",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Lidl"
         }
       ],
       "barcodes": [
@@ -13290,33 +13272,6 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Landi"
-        },
-        {
-          "datum": "2026-12-16",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Kiste",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Landi"
-        },
-        {
-          "datum": "2026-12-16",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Kiste",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Landi"
-        },
-        {
-          "datum": "2026-12-16",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Kiste",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Landi"
         }
       ],
       "letzteEingangHeute": "11:28",
@@ -15176,15 +15131,6 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
-        },
-        {
-          "datum": "2026-12-16",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Pkg",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
@@ -15378,15 +15324,6 @@
           "menge": 2,
           "einheit": "Pkg",
           "typ": "ein",
-          "aktion": false,
-          "kaufort": "Denner"
-        },
-        {
-          "datum": "2026-12-16",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Pkg",
-          "typ": "aus",
           "aktion": false,
           "kaufort": "Denner"
         },
@@ -36660,19 +36597,6 @@
     },
     {
       "t": "aus",
-      "aid": 340,
-      "name": "Bratspeck",
-      "lager": "Kühlschrank oben",
-      "kat": "Fleisch & Fisch",
-      "menge": 1,
-      "einheit": "Pkg",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-16",
-      "zeit": 1797415713595
-    },
-    {
-      "t": "aus",
       "aid": 367,
       "name": "Lindt Li Tafel Pistazie Schokolade",
       "lager": "Kühlschrank oben",
@@ -36735,45 +36659,6 @@
       "aktion": false,
       "datum": "2026-12-16",
       "zeit": 1797415754732
-    },
-    {
-      "t": "aus",
-      "aid": 298,
-      "name": "Weisswein Lemanic",
-      "lager": "Schlof",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Kiste",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-16",
-      "zeit": 1797415756581
-    },
-    {
-      "t": "aus",
-      "aid": 298,
-      "name": "Weisswein Lemanic",
-      "lager": "Schlof",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Kiste",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-16",
-      "zeit": 1797415758656
-    },
-    {
-      "t": "aus",
-      "aid": 298,
-      "name": "Weisswein Lemanic",
-      "lager": "Schlof",
-      "kat": "Suchtmittel",
-      "menge": 1,
-      "einheit": "Kiste",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-16",
-      "zeit": 1797415760822
     },
     {
       "t": "aus",
@@ -36881,19 +36766,6 @@
     },
     {
       "t": "aus",
-      "aid": 32,
-      "name": "Forellenfilets",
-      "lager": "Kühlschrank oben",
-      "kat": "Fleisch & Fisch",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-16",
-      "zeit": 1797415803680
-    },
-    {
-      "t": "aus",
       "aid": 65,
       "name": "Salametti Milano",
       "lager": "Kühlschrank oben",
@@ -36920,19 +36792,6 @@
     },
     {
       "t": "aus",
-      "aid": 223,
-      "name": "Pouletbrust Minutenschnitzel",
-      "lager": "Kühlschrank oben",
-      "kat": "Fleisch & Fisch",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-16",
-      "zeit": 1797415810945
-    },
-    {
-      "t": "aus",
       "aid": 14,
       "name": "Passata 400g Mutti",
       "lager": "Schlof",
@@ -36956,19 +36815,6 @@
       "aktion": false,
       "datum": "2026-12-16",
       "zeit": 1797415905885
-    },
-    {
-      "t": "aus",
-      "aid": 337,
-      "name": "Pouletfilets",
-      "lager": "Kühlschrank oben",
-      "kat": "Fleisch & Fisch",
-      "menge": 1,
-      "einheit": "Pkg",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-16",
-      "zeit": 1797415914659
     },
     {
       "t": "aus",
@@ -37008,7 +36854,238 @@
       "aktion": false,
       "datum": "2026-12-16",
       "zeit": 1797415955703
+    },
+    {
+      "aid": 2,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Kiste",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Landi"
+    },
+    {
+      "aid": 14,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 32,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 33,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 65,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 69,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Gewürze & Saucen",
+      "aktion": false,
+      "kaufort": "Aldi"
+    },
+    {
+      "aid": 222,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 223,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 236,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 279,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Aldi"
+    },
+    {
+      "aid": 298,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Kiste",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Landi"
+    },
+    {
+      "aid": 337,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 339,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 340,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Denner"
+    },
+    {
+      "aid": 358,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 359,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Backwaren & Brot",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 361,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 362,
+      "d": "2026-12-16",
+      "m": 3,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 363,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Galaxus"
+    },
+    {
+      "aid": 366,
+      "d": "2026-12-16",
+      "m": 100,
+      "p": 1.58,
+      "t": "aus",
+      "e": "g",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Berg-Käserei Gais AG"
+    },
+    {
+      "aid": 367,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Süsswaren",
+      "aktion": false,
+      "kaufort": "Denner"
     }
   ],
-  "aktualisiert": "2026-12-16T10:15:52.103Z"
+  "aktualisiert": "2026-12-16T10:21:12.450Z"
 }
