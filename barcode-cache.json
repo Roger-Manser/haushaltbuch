@@ -148,6 +148,23 @@
       },
       "addedAt": 1794655149714
     },
+    "20896775": {
+      "barcode": "20896775",
+      "name": "La ciboulette",
+      "marke": "",
+      "kategorien": "",
+      "description": "La ciboulette",
+      "image": "https://images.openfoodfacts.org/images/products/000/002/089/6775/front_fr.3.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "La ciboulette",
+        "brands": "",
+        "categories": "",
+        "quantity": "",
+        "generic_name": ""
+      },
+      "addedAt": 1797417388095
+    },
     "7623900204786": {
       "barcode": "7623900204786",
       "name": "",
@@ -907,5 +924,5 @@
       "addedAt": 1797417324490
     }
   },
-  "lastUpdated": 1797417351495
+  "lastUpdated": 1797417388097
 }
