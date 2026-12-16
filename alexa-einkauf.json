@@ -31,6 +31,14 @@
    "menge": "1",
    "einheit": "Stk",
    "zeit": 1797410790744
+  },
+  {
+   "id": "mxpvzav8hkzty7",
+   "typ": "add",
+   "text": "Tomaten",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797410796740
   }
  ]
 }
