@@ -1572,14 +1572,14 @@
       "marke": "Lidl",
       "kat": "Gemüse & Früchte",
       "lager": "Kühlschrank oben",
-      "menge": 0,
+      "menge": 1,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20228675",
       "preis": 1.79,
       "packMenge": 500,
       "packEinheit": "g",
-      "kaufdatum": "2026-12-05",
+      "kaufdatum": "2026-12-16",
       "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796560471075_rot.jpg?t=1797416690497",
@@ -1713,14 +1713,32 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-16",
+          "preis": 1.69,
+          "betrag": 1.69,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Lidl"
         }
       ],
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "kaufort": "Lidl",
       "barcodes": [],
       "alias": [
         "Dattelcherrytomaten 500g",
-        "Dattelcherrytomaten 250g"
+        "Dattelcherrytomaten 250g",
+        "Tomaten Mix"
       ]
     },
     {
@@ -1778,14 +1796,14 @@
       "marke": "Milbona",
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
-      "menge": 0,
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 1,
       "barcode": "4056489975250",
       "preis": 2.75,
       "packMenge": 500,
       "packEinheit": "ml",
-      "kaufdatum": "2026-11-14",
+      "kaufdatum": "2026-12-16",
       "ablaufdatum": "2026-10-27",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782542289759_off.jpg?t=1797416690497",
@@ -1875,9 +1893,26 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-16",
+          "preis": 2.75,
+          "betrag": 5.5,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 4,
+          "menge": 2,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "kaufort": "Lidl",
       "alias": [
         "Halbrahmn UMT 25%",
@@ -1892,14 +1927,14 @@
       "marke": "Milbona",
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
-      "menge": 1,
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 1,
       "barcode": "4056489975267",
-      "preis": 3.35,
+      "preis": 3.39,
       "packMenge": 500,
       "packEinheit": "ml",
-      "kaufdatum": "2026-11-26",
+      "kaufdatum": "2026-12-16",
       "ablaufdatum": "2026-12-02",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782542344505_off.jpg?t=1797416690497",
@@ -2025,6 +2060,16 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-12-16",
+          "preis": 3.39,
+          "betrag": 3.39,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "packungen": [
@@ -2033,10 +2078,16 @@
           "menge": 1,
           "kaufdatum": "2026-11-26",
           "ablaufdatum": ""
+        },
+        {
+          "id": 5,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
         }
       ],
       "geoeffnet": "2026-08-27",
-      "kaufort": "Coop",
+      "kaufort": "Lidl",
       "alias": [
         "Vollrahm UHT 35%",
         "Vollrahm UHT 25%",
@@ -3295,14 +3346,14 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 1,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20238469",
-      "preis": 4.95,
+      "preis": 9.9,
       "packMenge": 3,
       "packEinheit": "Stk",
-      "kaufdatum": "2026-12-05",
+      "kaufdatum": "2026-12-16",
       "ablaufdatum": "2026-09-27",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1783147999247_off.jpg?t=1797416690497",
@@ -3454,13 +3505,31 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-16",
+          "preis": 9.9,
+          "betrag": 9.9,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 12,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "alias": [
         "Salametto Milano",
         "589368 Salametti 3x70g",
-        "Salametto Nostrano"
+        "Salametto Nostrano",
+        "Salametто Nostrano"
       ],
       "quittungAliase": [
         "Salametto Milano"
@@ -9001,19 +9070,26 @@
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "",
       "preis": 2.99,
       "packMenge": 0,
       "packEinheit": "",
-      "kaufdatum": "2026-12-05",
+      "kaufdatum": "2026-12-16",
       "ablaufdatum": "2026-09-30",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782542043787_off.jpg?t=1797416690497",
       "fotoPath": "1782542043787_off.jpg",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 6,
+          "menge": 2,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-06-27",
@@ -9219,6 +9295,16 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-16",
+          "preis": 2.99,
+          "betrag": 5.98,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "barcodes": [
@@ -9236,19 +9322,26 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "",
-      "preis": 6.89,
+      "preis": 6.99,
       "packMenge": 330,
       "packEinheit": "g",
-      "kaufdatum": "2026-12-05",
+      "kaufdatum": "2026-12-16",
       "ablaufdatum": "2026-09-23",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782542205864_off.jpg?t=1797416690497",
       "fotoPath": "1782542205864_off.jpg",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 13,
+          "menge": 2,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-06-27",
@@ -9477,6 +9570,16 @@
           "menge": 1,
           "einheit": "Stk",
           "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-16",
+          "preis": 6.99,
+          "betrag": 13.98,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
           "aktion": false,
           "kaufort": "Lidl"
         }
@@ -13593,7 +13696,7 @@
       "kat": "Getränke",
       "lager": "Schlof",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 4,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "4056489122906",
@@ -13603,12 +13706,19 @@
       "preis": 5.28,
       "packMenge": 0,
       "packEinheit": "dl",
-      "kaufdatum": "2026-11-27",
+      "kaufdatum": "2026-12-16",
       "ablaufdatum": "",
       "notiz": "Internet-Quelle: Open Food Facts",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1795862751609_off.jpg?t=1797416690497",
       "fotoPath": "1795862751609_off.jpg",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 1,
+          "menge": 4,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-11-27",
@@ -13627,6 +13737,16 @@
           "einheit": "Stk",
           "typ": "aus",
           "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-16",
+          "preis": 4.46,
+          "betrag": 17.84,
+          "menge": 4,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
           "kaufort": "Lidl"
         }
       ],
@@ -14822,7 +14942,7 @@
       "kat": "Konserven & Trockenware",
       "lager": "Vorratsschrank",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 2,
       "barcode": "4056489331223",
@@ -14830,11 +14950,18 @@
       "preis": 3.69,
       "packMenge": 0,
       "packEinheit": "dl",
-      "kaufdatum": "2026-11-14",
+      "kaufdatum": "2026-12-16",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/405/648/933/1223/front_de.4.400.jpg",
       "fotoPath": "",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 3,
+          "menge": 2,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-11-05",
@@ -14869,6 +14996,16 @@
           "datum": "2026-11-14",
           "preis": 3.69,
           "menge": 0,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-16",
+          "preis": 3.69,
+          "betrag": 7.38,
+          "menge": 2,
           "einheit": "Stk",
           "typ": "ein",
           "aktion": false,
@@ -16745,6 +16882,270 @@
       "quittungAliase": [],
       "letzteEingangHeute": "16:21",
       "ablaufdatum": ""
+    },
+    {
+      "id": 368,
+      "name": "Goldessa Feine Kräuter Frischkäse",
+      "marke": "Milbona",
+      "kat": "Diverses",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "20364335",
+      "barcodes": [],
+      "preis": 1.49,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/000/002/036/4335/front_bg.23.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 7,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 1.49,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl",
+          "betrag": 1.49
+        }
+      ],
+      "quittungAliase": [
+        "Frischkäse Kräuter"
+      ],
+      "letzteEingangHeute": "11:34"
+    },
+    {
+      "id": 369,
+      "name": "Spekulatius",
+      "marke": "Crumbel",
+      "kat": "Süsswaren",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "5425026053536",
+      "barcodes": [],
+      "preis": 3.99,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/542/502/605/3536/front_fr.3.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 8,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 3.99,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl",
+          "betrag": 3.99
+        }
+      ],
+      "quittungAliase": [
+        "Mini-Spekulatius Milchsc"
+      ],
+      "letzteEingangHeute": "11:35"
+    },
+    {
+      "id": 370,
+      "name": "Halbfettquark",
+      "marke": "Milbona",
+      "kat": "Milchprodukte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "4056489673538",
+      "barcodes": [],
+      "preis": 2.99,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/405/648/967/3538/front_en.27.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 9,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 2.99,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl",
+          "betrag": 2.99
+        }
+      ],
+      "quittungAliase": [
+        "Pane Maggia"
+      ],
+      "letzteEingangHeute": "11:35"
+    },
+    {
+      "id": 371,
+      "name": "Schaloten",
+      "marke": "Côté Marché",
+      "kat": "Gemüse & Früchte",
+      "lager": "Küche",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "20562724",
+      "barcodes": [],
+      "preis": 1.89,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/000/002/056/2724/front_fr.10.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 10,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 1.89,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl",
+          "betrag": 1.89
+        }
+      ],
+      "quittungAliase": [
+        "Terra Natura Schalotten"
+      ],
+      "letzteEingangHeute": "11:36"
+    },
+    {
+      "id": 372,
+      "name": "Schnittlauch",
+      "marke": "",
+      "kat": "Gemüse & Früchte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 1,
+      "einheit": "Pkg",
+      "mindest": 0,
+      "barcode": "20896775",
+      "barcodes": [],
+      "preis": 1.55,
+      "packMenge": 25,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/000/002/089/6775/front_fr.3.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 11,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 1.55,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl",
+          "betrag": 1.55
+        }
+      ],
+      "quittungAliase": [
+        "Halbfettquark"
+      ],
+      "letzteEingangHeute": "11:36",
+      "ablaufdatum": ""
+    },
+    {
+      "id": 373,
+      "name": "BIO Randen",
+      "marke": "",
+      "kat": "Gemüse & Früchte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Lidl",
+      "menge": 0.522,
+      "einheit": "kg",
+      "mindest": 0,
+      "barcode": "2884007005224",
+      "barcodes": [],
+      "preis": 3.95,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797417646598_1000076350.jpg?t=1797417663578",
+      "fotoPath": "1797417646598_1000076350.jpg",
+      "packungen": [
+        {
+          "id": 14,
+          "menge": 0.522,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 3.95,
+          "menge": 0.522,
+          "einheit": "kg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl",
+          "betrag": 2.06
+        }
+      ],
+      "quittungAliase": [],
+      "letzteEingangHeute": "11:37",
+      "ablaufdatum": ""
     }
   ],
   "lagerorte": [
@@ -16838,9 +17239,6 @@
       "ausgeblendet": true
     },
     "221": {
-      "ausgeblendet": true
-    },
-    "332": {
       "ausgeblendet": true
     }
   },
@@ -37188,7 +37586,189 @@
       "aktion": false,
       "datum": "2026-12-16",
       "zeit": 1797416909078
+    },
+    {
+      "t": "ein",
+      "aid": 304,
+      "name": "Viola Espresso",
+      "lager": "Schlof",
+      "kat": "Getränke",
+      "menge": 4,
+      "einheit": "Stk",
+      "preis": 4.46,
+      "aktion": true,
+      "datum": "2026-12-16",
+      "zeit": 1797417139204
+    },
+    {
+      "t": "ein",
+      "aid": 33,
+      "name": "Dattelcherrytomaten",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 1.69,
+      "aktion": true,
+      "datum": "2026-12-16",
+      "zeit": 1797417139204
+    },
+    {
+      "t": "ein",
+      "aid": 332,
+      "name": "Langkorn- & Wildreis",
+      "lager": "Vorratsschrank",
+      "kat": "Konserven & Trockenware",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 3.69,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417139204
+    },
+    {
+      "t": "ein",
+      "aid": 37,
+      "name": "Halbrahm",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 2.75,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417139204
+    },
+    {
+      "t": "ein",
+      "aid": 38,
+      "name": "Vollrahm",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 3.39,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417139205
+    },
+    {
+      "t": "ein",
+      "aid": 222,
+      "name": "Mozzarella Stange",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 2.99,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417139205
+    },
+    {
+      "t": "ein",
+      "aid": 368,
+      "name": "Goldessa Feine Kräuter Frischkäse",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 1.49,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417270354
+    },
+    {
+      "t": "ein",
+      "aid": 369,
+      "name": "Spekulatius",
+      "lager": "Kühlschrank oben",
+      "kat": "Süsswaren",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 3.99,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417312846
+    },
+    {
+      "t": "ein",
+      "aid": 370,
+      "name": "Halbfettquark",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 2.99,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417336659
+    },
+    {
+      "t": "ein",
+      "aid": 371,
+      "name": "Schaloten",
+      "lager": "Küche",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 1.89,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417379658
+    },
+    {
+      "t": "ein",
+      "aid": 372,
+      "name": "Schnittlauch",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 1.55,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417412212
+    },
+    {
+      "t": "ein",
+      "aid": 65,
+      "name": "Salametti Milano",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 9.9,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417412543
+    },
+    {
+      "t": "ein",
+      "aid": 223,
+      "name": "Pouletbrust Minutenschnitzel",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 6.99,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417412543
+    },
+    {
+      "t": "ein",
+      "aid": 373,
+      "name": "BIO Randen",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 0.522,
+      "einheit": "kg",
+      "preis": 3.95,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797417442051
     }
   ],
-  "aktualisiert": "2026-12-16T10:28:51.482Z"
+  "aktualisiert": "2026-12-16T10:41:08.084Z"
 }
