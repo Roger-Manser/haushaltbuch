@@ -871,7 +871,24 @@
         "generic_name": ""
       },
       "addedAt": 1797417284219
+    },
+    "4056489673538": {
+      "barcode": "4056489673538",
+      "name": "Halbfettquark",
+      "marke": "Milbona",
+      "kategorien": "Halbfettquark",
+      "description": "Halbfettquark",
+      "image": "https://images.openfoodfacts.org/images/products/405/648/967/3538/front_en.27.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Halbfettquark",
+        "brands": "Milbona",
+        "categories": "Halbfettquark",
+        "quantity": "250g",
+        "generic_name": ""
+      },
+      "addedAt": 1797417324490
     }
   },
-  "lastUpdated": 1797417284224
+  "lastUpdated": 1797417324492
 }
