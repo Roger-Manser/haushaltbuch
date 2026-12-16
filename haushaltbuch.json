@@ -9567,7 +9567,7 @@
         {
           "datum": "2026-12-16",
           "preis": 6.99,
-          "betrag": 13.98,
+          "betrag": 6.99,
           "menge": 1,
           "einheit": "Stk",
           "typ": "ein",
@@ -16985,7 +16985,7 @@
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 1,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "4056489673538",
@@ -16997,7 +16997,14 @@
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/405/648/967/3538/front_en.27.400.jpg",
       "fotoPath": "",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 1,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-12-16",
@@ -17066,7 +17073,7 @@
       "kat": "Gemüse & Früchte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 0,
+      "menge": 1,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "20896775",
@@ -17078,7 +17085,14 @@
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/000/002/089/6775/front_fr.3.400.jpg",
       "fotoPath": "",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-12-16",
@@ -17179,6 +17193,224 @@
           "ablaufdatum": ""
         }
       ]
+    },
+    {
+      "id": 375,
+      "name": "Bio Kresse",
+      "marke": "",
+      "kat": "Gemüse & Früchte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7610632984550",
+      "barcodes": [],
+      "preis": 2.95,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797419708915_1000076364.jpg?t=1797419714656",
+      "fotoPath": "1797419708915_1000076364.jpg",
+      "packungen": [
+        {
+          "id": 3,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 2.95,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros",
+          "betrag": 2.95
+        }
+      ],
+      "quittungAliase": [],
+      "letzteEingangHeute": "12:10",
+      "ablaufdatum": ""
+    },
+    {
+      "id": 376,
+      "name": "Meerrettich",
+      "marke": "Migros",
+      "kat": "Gewürze & Saucen",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7613312419465",
+      "barcodes": [],
+      "preis": 1.85,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/761/331/241/9465/front_de.3.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 4,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 1.85,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros",
+          "betrag": 1.85
+        }
+      ],
+      "quittungAliase": [
+        "MClass Meerrett. Sauce"
+      ],
+      "letzteEingangHeute": "12:11"
+    },
+    {
+      "id": 377,
+      "name": "Pumpernickel Brot",
+      "marke": "Migros Bio",
+      "kat": "Backwaren & Brot",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7623186728662",
+      "barcodes": [],
+      "preis": 2.1,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/762/318/672/8662/front_fr.8.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 5,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 2.1,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros",
+          "betrag": 2.1
+        }
+      ],
+      "quittungAliase": [
+        "Bio Pumpernickel"
+      ],
+      "letzteEingangHeute": "12:12"
+    },
+    {
+      "id": 378,
+      "name": "Raclette Kartoffeln",
+      "marke": "Migros",
+      "kat": "Gemüse & Früchte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Migros",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7613269562979",
+      "barcodes": [],
+      "preis": 2.72,
+      "packMenge": 0,
+      "packEinheit": "",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt (Open Food Facts)",
+      "foto": "https://images.openfoodfacts.org/images/products/761/326/956/2979/front_fr.19.400.jpg",
+      "fotoPath": "",
+      "packungen": [
+        {
+          "id": 6,
+          "menge": 1,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 2.72,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": true,
+          "kaufort": "Migros",
+          "betrag": 2.72
+        }
+      ],
+      "quittungAliase": [
+        "Sélec Kartoffeln Racl."
+      ],
+      "letzteEingangHeute": "12:12"
+    },
+    {
+      "id": 379,
+      "name": "Bio Meerrettich",
+      "marke": "",
+      "kat": "Gemüse & Früchte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Migros",
+      "menge": 0.14,
+      "einheit": "kg",
+      "mindest": 0,
+      "barcode": "2160617003356",
+      "barcodes": [],
+      "preis": 23.93,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-16",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797419692427_1000076361.jpg?t=1797419698485",
+      "fotoPath": "1797419692427_1000076361.jpg",
+      "packungen": [
+        {
+          "id": 7,
+          "menge": 0.14,
+          "kaufdatum": "2026-12-16",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-16",
+          "preis": 23.93,
+          "menge": 0.14,
+          "einheit": "kg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros",
+          "betrag": 3.35
+        }
+      ],
+      "quittungAliase": [],
+      "letzteEingangHeute": "12:12",
+      "ablaufdatum": ""
     }
   ],
   "lagerorte": [
@@ -38131,7 +38363,98 @@
       "k": "Gemüse & Früchte",
       "aktion": false,
       "kaufort": "Lidl"
+    },
+    {
+      "t": "ein",
+      "aid": 370,
+      "name": "Halbfettquark",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 1.55,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797419241866
+    },
+    {
+      "t": "ein",
+      "aid": 372,
+      "name": "Schnittlauch",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0.99,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797419283702
+    },
+    {
+      "t": "ein",
+      "aid": 375,
+      "name": "Bio Kresse",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 2.95,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797419454432
+    },
+    {
+      "t": "ein",
+      "aid": 376,
+      "name": "Meerrettich",
+      "lager": "Kühlschrank oben",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 1.85,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797419496494
+    },
+    {
+      "t": "ein",
+      "aid": 377,
+      "name": "Pumpernickel Brot",
+      "lager": "Kühlschrank oben",
+      "kat": "Backwaren & Brot",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 2.1,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797419526161
+    },
+    {
+      "t": "ein",
+      "aid": 378,
+      "name": "Raclette Kartoffeln",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 2.72,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797419544086
+    },
+    {
+      "t": "ein",
+      "aid": 379,
+      "name": "Bio Meerrettich",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 0.14,
+      "einheit": "kg",
+      "preis": 23.93,
+      "aktion": false,
+      "datum": "2026-12-16",
+      "zeit": 1797419571699
     }
   ],
-  "aktualisiert": "2026-12-16T11:05:53.453Z"
+  "aktualisiert": "2026-12-16T11:15:31.600Z"
 }
