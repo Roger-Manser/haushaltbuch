@@ -17507,6 +17507,7 @@
       "ausgeblendet": true
     }
   },
+  "grundzutaten": null,
   "log": [
     {
       "t": "ein",
@@ -38511,5 +38512,5 @@
       "kaufort": "Migros"
     }
   ],
-  "aktualisiert": "2026-12-16T11:21:13.293Z"
+  "aktualisiert": "2026-12-16T11:25:56.807Z"
 }
