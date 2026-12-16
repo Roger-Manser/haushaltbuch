@@ -291,6 +291,10 @@
       "barcodes": [],
       "alias": [
         "Cremo Kaffeerahmport. UH"
+      ],
+      "quittungAliase": [
+        "frische Eigelbe",
+        "frische Eiweisse"
       ]
     },
     {
@@ -982,6 +986,12 @@
           "kaufdatum": "2026-08-29",
           "ablaufdatum": ""
         }
+      ],
+      "quittungAliase": [
+        "Gemüsebouillon, heiss",
+        "Fleischbouillon",
+        "Fleischbouillon, heiss",
+        "Gemüsebouillon"
       ]
     },
     {
@@ -3256,6 +3266,11 @@
       ],
       "alias": [
         "Grana Padano-Käse DOP 16"
+      ],
+      "quittungAliase": [
+        "Parmesan, gerieben",
+        "geriebener Parmesan",
+        "Parmesan oder Sbrinz, gerieben"
       ]
     },
     {
@@ -4142,7 +4157,10 @@
           "ablaufdatum": "2021-07-12"
         }
       ],
-      "ablaufIgnoriert": true
+      "ablaufIgnoriert": true,
+      "quittungAliase": [
+        "gekochter, ausgekühlter Risotto, z. B. Safranrisotto"
+      ]
     },
     {
       "id": 79,
@@ -4478,6 +4496,9 @@
           "kaufdatum": "2026-07-06",
           "ablaufdatum": "2028-02-29"
         }
+      ],
+      "quittungAliase": [
+        "Chilipulver, scharf"
       ]
     },
     {
@@ -4539,7 +4560,10 @@
           "ablaufdatum": "2026-08-31"
         }
       ],
-      "keinMHD": true
+      "keinMHD": true,
+      "quittungAliase": [
+        "Paprikapulver"
+      ]
     },
     {
       "id": 90,
@@ -4984,7 +5008,10 @@
           "ablaufdatum": "2023-05-31"
         }
       ],
-      "ablaufIgnoriert": true
+      "ablaufIgnoriert": true,
+      "quittungAliase": [
+        "Honig"
+      ]
     },
     {
       "id": 104,
@@ -9580,7 +9607,8 @@
       ],
       "quittungAliase": [
         "Hähnchenbr. Schnitzel dü",
-        "Hähnchenbrustschnitzel"
+        "Hähnchenbrustschnitzel",
+        "Hühnchenfilet"
       ],
       "alias": [
         "Hähnchenbr. Schnitzel dü",
@@ -10835,7 +10863,10 @@
         }
       ],
       "letzteEingangHeute": "09:51",
-      "barcodes": []
+      "barcodes": [],
+      "quittungAliase": [
+        "Hörnli"
+      ]
     },
     {
       "id": 247,
@@ -14292,7 +14323,9 @@
           "kaufort": "Breitenmoser"
         }
       ],
-      "quittungAliase": [],
+      "quittungAliase": [
+        "Rindshackfleisch"
+      ],
       "letzteEingangHeute": "10:40",
       "ablaufdatum": "",
       "preisProKg": 17.95
@@ -15492,7 +15525,8 @@
         }
       ],
       "quittungAliase": [
-        "CP Bratspeck geschnitten"
+        "CP Bratspeck geschnitten",
+        "Specktranchen, halbiert"
       ],
       "letzteEingangHeute": "12:21",
       "ablaufdatum": "",
@@ -15780,7 +15814,9 @@
           "betrag": 14.95
         }
       ],
-      "quittungAliase": [],
+      "quittungAliase": [
+        "Kaffeelikör (z.B. Tia Maria)"
+      ],
       "letzteEingangHeute": "12:30",
       "ablaufdatum": ""
     },
@@ -17063,7 +17099,8 @@
         }
       ],
       "quittungAliase": [
-        "Terra Natura Schalotten"
+        "Terra Natura Schalotten",
+        "Schalotten, in Scheiben"
       ],
       "letzteEingangHeute": "11:36"
     },
@@ -17575,6 +17612,9 @@
           "kaufdatum": "2026-12-16",
           "ablaufdatum": ""
         }
+      ],
+      "quittungAliase": [
+        "Oreganoblättchen"
       ]
     },
     {
@@ -17698,6 +17738,10 @@
           "kaufdatum": "2026-12-16",
           "ablaufdatum": ""
         }
+      ],
+      "quittungAliase": [
+        "Thymianblättchen",
+        "Thymianblättchen, fein geschnitten"
       ]
     },
     {
@@ -39107,5 +39151,5 @@
       "zeit": 1797422108113
     }
   ],
-  "aktualisiert": "2026-12-16T11:55:12.159Z"
+  "aktualisiert": "2026-12-16T12:02:35.331Z"
 }
