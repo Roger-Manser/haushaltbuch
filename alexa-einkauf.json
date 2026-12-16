@@ -55,6 +55,12 @@
    "menge": "1",
    "einheit": "Stk",
    "zeit": 1797410810781
+  },
+  {
+   "id": "mxpvzs6zkh8m3v",
+   "typ": "remove",
+   "text": "Letzter eintrag",
+   "zeit": 1797410819195
   }
  ]
 }
