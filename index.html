@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.77 — Online-Produktinfo: Beschreibung deutsch-zuerst + Sprach-Hinweis -->
+<!-- HAUSHALTBUCH v23.79 — Verlauf-Eintrag bearbeiten: Gesamtbetrag und Bestand werden mitgeführt -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.77"/>
+<meta name="app-version" content="23.79"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.77";
+const APP_VERSION="23.79";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,8 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.79',d:'16.12.2026',items:['🐛 Verlauf-Eintrag bearbeiten: Gesamtbetrag wird neu berechnet (Summen/Gruppen-Total stimmen wieder)','🐛 Mengenänderung im Verlauf passt auch die zugehörige Packung / den Bestand an']},
+  {v:'23.78',d:'16.12.2026',items:['🧾 Quittungsscan: KI liest den Endbetrag; am Ende des Einkaufs Abgleich «Quittungstotal vs. gebuchte Summe» mit Warndialog (Differenz + Positionslisten)']},
   {v:'23.77',d:'16.12.2026',items:['🇨🇭 Online-Produktinfo (Open Food Facts): Beschreibung nimmt zuerst die deutsche Version','🏷️ Hinweis-Badge (z.B. FR), wenn es nur eine fremdsprachige Bezeichnung gibt']},
   {v:'23.76',d:'16.12.2026',items:['✅ Neuer Knopf «Ausbuchen» in der Lager-Sortierleiste: zeigt nur Artikel mit Bestand >0, neuestes Einkaufsdatum zuerst, alle Filter zurückgesetzt']},
   {v:'23.75',d:'16.12.2026',items:['🐛 Laden-Modus: Liste bleibt beim Abhaken an derselben Stelle (kein Springen mehr)']},
@@ -3147,7 +3149,21 @@ function doEditPreisHistorie(artikelId,idx){
   } else if(!aktion&&p>0){
     a.preis=p;
   }
-  a.preisHistorie[idx]={...h,preis:p,datum,menge,aktion};
+  const neuEintrag={...h,preis:p,datum,menge,aktion};
+  // v23.79: gespeicherten Gesamtbetrag mitführen (sonst rechnen Summen weiter mit dem alten Betrag)
+  if(h.betrag!==undefined&&h.betrag!==null){
+    neuEintrag.betrag=istGewicht?Math.round(p*100)/100:Math.round(p*menge*100)/100;
+  }
+  // v23.79: zugehörige Packung mitführen, wenn die Menge geändert wurde (Bestand stimmt sonst nicht mehr)
+  if((h.typ||'ein')==='ein'&&Math.abs((h.menge||0)-menge)>0.0005&&a.packungen&&a.packungen.length){
+    const pk=a.packungen.find(x=>x.kaufdatum===h.datum&&Math.abs((x.menge||0)-(h.menge||0))<0.001);
+    if(pk){
+      pk.menge=menge;
+      a.packungen=a.packungen.filter(x=>x.menge>0);
+      a.menge=a.packungen.reduce((sm,x)=>sm+(x.menge||0),0); // kaufdatum bewusst nicht anfassen
+    }
+  }
+  a.preisHistorie[idx]=neuEintrag;
   if(idx===a.preisHistorie.length-1&&!aktion&&!istGewicht)a.preis=p;
   // v23.46: kaufdatum des Artikels aktualisieren wenn der neueste Eintrag geändert wurde → Gruppen-Header in Übersicht stimmt
   if(idx===a.preisHistorie.length-1&&datum!==h.datum){
@@ -9535,6 +9551,9 @@ function saveBarcodeState(){
       artikel:barcodeEinkaufState.artikel,
       erkannteArtikel:barcodeEinkaufState.erkannteArtikel,
       geschaeft:barcodeEinkaufState.geschaeft,
+      quittungTotal:barcodeEinkaufState.quittungTotal||0,
+      quittungStart:barcodeEinkaufState.quittungStart||0,
+      quittungPositionen:barcodeEinkaufState.quittungPositionen||[],
       reviewIdx:barcodeEinkaufState.reviewIdx,
       matchingIdx:barcodeEinkaufState.matchingIdx||0,
       unmatchedArticles:barcodeEinkaufState.unmatchedArticles||[],
@@ -9556,6 +9575,9 @@ function loadBarcodeState(){
       barcodeEinkaufState.artikel=data.artikel||[];
       barcodeEinkaufState.erkannteArtikel=data.erkannteArtikel||[];
       barcodeEinkaufState.geschaeft=data.geschaeft||'';
+      barcodeEinkaufState.quittungTotal=data.quittungTotal||0;
+      barcodeEinkaufState.quittungStart=data.quittungStart||0;
+      barcodeEinkaufState.quittungPositionen=data.quittungPositionen||[];
       barcodeEinkaufState.reviewIdx=data.reviewIdx||0;
       barcodeEinkaufState.matchingIdx=data.matchingIdx||0;
       barcodeEinkaufState.unmatchedArticles=data.unmatchedArticles||[];
@@ -10283,6 +10305,49 @@ function umEnsureGeschaeft(name){
   S.ge.push(n);
   saveL();
   return true;
+}
+
+// v23.78: Quittungstotal vs. tatsächlich gebuchte Eingänge dieses Einkaufs
+function umQuittungPruefung(){
+  const st=barcodeEinkaufState||{};
+  const total=Number(st.quittungTotal)||0;
+  const start=Number(st.quittungStart)||0;
+  if(!(total>0)||!start)return null;
+  const gebucht=[];let summe=0,ausgenommen=0;
+  (S.log||[]).forEach(l=>{
+    if(l.t!=='ein'||(l.zeit||0)<start-2000)return;
+    const e=String(l.einheit||'').toLowerCase();
+    if(e==='g'||e==='ml'){ausgenommen++;return;} // Preis-Semantik bei g/ml uneinheitlich → nicht verrechnet
+    const betrag=Math.round((Number(l.menge)||0)*(Number(l.preis)||0)*100)/100;
+    summe+=betrag;
+    gebucht.push({name:l.name||'?',menge:l.menge,einheit:l.einheit||'',preis:Number(l.preis)||0,betrag});
+  });
+  summe=Math.round(summe*100)/100;
+  return {total,summe,diff:Math.round((summe-total)*100)/100,gebucht,ausgenommen,quittung:st.quittungPositionen||[]};
+}
+function umZeigePruefung(r){
+  if(Math.abs(r.diff)<0.05&&!r.ausgenommen){toast('✅ Quittung stimmt: CHF '+r.total.toFixed(2));return;}
+  if(Math.abs(r.diff)<0.05){toast('✅ Quittung stimmt: CHF '+r.total.toFixed(2)+' (ohne '+r.ausgenommen+' Gewichtsartikel)');return;}
+  const alt=document.getElementById('quittung-pruef-dlg');if(alt)alt.remove();
+  const farbe=r.diff>0?'var(--dg)':'var(--wn)';
+  const zeilen=r.gebucht.map(g=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px"><span style="min-width:0">'+esc(g.name)+' <span style="color:var(--t3)">'+esc(String(g.menge))+(g.einheit?' '+esc(g.einheit):'')+' × '+g.preis.toFixed(2)+'</span></span><b>'+g.betrag.toFixed(2)+'</b></div>').join('');
+  const qz=r.quittung.map(q=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px"><span style="min-width:0">'+esc(q.name)+(q.menge&&q.menge!==1?' <span style="color:var(--t3)">×'+esc(String(q.menge))+'</span>':'')+'</span><b>'+q.netto.toFixed(2)+'</b></div>').join('');
+  const dlg=document.createElement('div');dlg.id='quittung-pruef-dlg';
+  dlg.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9800;display:flex;align-items:center;justify-content:center;padding:12px';
+  dlg.innerHTML='<div style="background:var(--sf);border-radius:var(--r);width:100%;max-width:440px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden">'+
+    '<div style="padding:16px 16px 10px"><div style="font-weight:700;font-size:16px;margin-bottom:8px">⚠️ Quittung vs. Buchung</div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px"><span>Quittungstotal</span><b>CHF '+r.total.toFixed(2)+'</b></div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px"><span>Gebucht</span><b>CHF '+r.summe.toFixed(2)+'</b></div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:'+farbe+';padding-top:6px;border-top:1px solid var(--bd)"><span>Differenz</span><span>'+(r.diff>0?'+':'')+r.diff.toFixed(2)+'</span></div>'+
+    (r.ausgenommen?'<div style="font-size:11px;color:var(--t3);margin-top:6px">'+r.ausgenommen+' Gewichtsartikel (g/ml) sind nicht eingerechnet.</div>':'')+
+    '</div>'+
+    '<div style="flex:1;overflow-y:auto;padding:0 16px 8px">'+
+      '<div style="font-size:12px;font-weight:700;color:var(--t2);margin:8px 0 2px">GEBUCHT</div>'+zeilen+
+      (qz?'<div style="font-size:12px;font-weight:700;color:var(--t2);margin:14px 0 2px">QUITTUNG (laut KI)</div>'+qz:'')+
+    '</div>'+
+    '<button onclick="document.getElementById(\'quittung-pruef-dlg\').remove()" style="padding:14px;background:var(--ac);color:#fff;border:none;font-size:15px;font-weight:600;cursor:pointer">OK, ich prüfe die Preise</button>'+
+  '</div>';
+  document.body.appendChild(dlg);
 }
 
 // v22.178: Menge/Preis aus der Quittungsposition (Preis nach Rabatt = bezahlt)
@@ -11946,6 +12011,7 @@ async function handleQuittungFile(e) {
       '{\n' +
       '  "geschaeft": "Name des Geschäfts/Händlers (z.B. Migros, Coop, Lidl) oder leer",\n' +
       '  "datum": "YYYY-MM-DD oder leer wenn nicht erkennbar",\n' +
+      '  "total": 0.00,\n' +
       '  "artikel": [\n' +
       '    {"name":"Artikel-Name","menge":1,"preis_brutto":10.50,"rabatt":0,"preis_netto":10.50,"einheit":"Stk"}\n' +
       '  ]\n' +
@@ -11960,6 +12026,7 @@ async function handleQuittungFile(e) {
       '- einheit: Stk/kg/g/l/ml etc.\n' +
       '- WICHTIG: Extrahiere AUCH Barcode-Nummern falls sichtbar (13-stellig EAN, oder 4-20 Ziffern intern)\n' +
       '- geschaeft: Händlername aus dem Quittungskopf (nur die Kette, ohne Filiale/Adresse)\n' +
+      '- total: Endbetrag der Quittung in CHF nach allen Rabatten (z.B. «Total», «Dein Lidl Preis», «zu zahlen»), als Zahl; 0 wenn nicht lesbar\n' +
       '- Nur echte Produkte, keine Steuern/Gesamtsumme als Artikel';
 
     const fetchStart = Date.now();
@@ -12049,6 +12116,15 @@ async function handleQuittungFile(e) {
       .map(a => a.name + ' ' + a.menge + ' ' + (a.barcode || '') + ' ' + (a.preis_brutto || a.preis_netto || 0))
       .join('\n')
       .toUpperCase();
+
+    // v23.78: Quittungstotal + Positionen merken für den Abgleich am Ende des Einkaufs
+    barcodeEinkaufState.quittungTotal = Number(String(parsed.total ?? 0).replace(',', '.')) || 0;
+    barcodeEinkaufState.quittungStart = Date.now();
+    barcodeEinkaufState.quittungPositionen = (parsed.artikel || []).map(a => ({
+      name: a.name || '', menge: a.menge || 1,
+      netto: Number(a.preis_netto ?? a.preis_brutto ?? 0) || 0
+    }));
+    console.log('[Quittung] Total laut Quittung:', barcodeEinkaufState.quittungTotal);
 
     console.log('[Quittung] Quittungs-Text gespeichert, Länge:', barcodeEinkaufState.quittungText.length);
     toast('✅ Quittung analysiert!');
@@ -12587,8 +12663,10 @@ function generateNewArticleId(){
 function finishBarcodeEinkauf(){
   const cnt=barcodeEinkaufState.artikel.length;
   toast('✓ '+cnt+' Artikel erfasst — Filter "zuletzt erfasst" verwenden zum Überprüfen');
+  const pruef=umQuittungPruefung(); // v23.78: vor dem Zurücksetzen auswerten
   barcodeEinkaufState={geschaeft:'',artikel:[],idx:0};
   goScreen('s-lager');
+  if(pruef)umZeigePruefung(pruef);
 }
 
 // v22.174: doppelte artikelByCode()-Definition (nur a.bc) entfernt – siehe zentrale Version oben
