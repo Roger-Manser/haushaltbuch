@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.76 — Lager: Ein-Tap-Ansicht «Ausbuchen» (Bestand >0, neuestes Einkaufsdatum zuerst) -->
+<!-- HAUSHALTBUCH v23.77 — Online-Produktinfo: Beschreibung deutsch-zuerst + Sprach-Hinweis -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.76"/>
+<meta name="app-version" content="23.77"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.76";
+const APP_VERSION="23.77";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.77',d:'16.12.2026',items:['🇨🇭 Online-Produktinfo (Open Food Facts): Beschreibung nimmt zuerst die deutsche Version','🏷️ Hinweis-Badge (z.B. FR), wenn es nur eine fremdsprachige Bezeichnung gibt']},
   {v:'23.76',d:'16.12.2026',items:['✅ Neuer Knopf «Ausbuchen» in der Lager-Sortierleiste: zeigt nur Artikel mit Bestand >0, neuestes Einkaufsdatum zuerst, alle Filter zurückgesetzt']},
   {v:'23.75',d:'16.12.2026',items:['🐛 Laden-Modus: Liste bleibt beim Abhaken an derselben Stelle (kein Springen mehr)']},
   {v:'23.74',d:'16.12.2026',items:['🏪 Quittungsscan: unbekanntes Geschäft wird automatisch zur Geschäftsliste hinzugefügt und dem Einkauf zugewiesen']},
@@ -2345,6 +2346,22 @@ function offName(p){
   const anderer=Object.keys(p).find(k=>/^product_name_[a-z]{2}$/.test(k)&&p[k]);
   if(anderer)return p[anderer];
   return p.generic_name_de||p.generic_name||'';
+}
+// v23.77: Beschreibung ebenfalls deutsch-zuerst (vorher immer das Hauptfeld, bei CH-Produkten oft Französisch)
+function offBeschreibung(p){
+  if(!p)return '';
+  if(p.generic_name_de)return p.generic_name_de;
+  if(p.product_name_de)return p.product_name_de;
+  if(p.generic_name)return p.generic_name;
+  return p.product_name||'';
+}
+// Sprache des gewählten Namens ('de' / 'fr' / …) — damit erkennbar ist, ob eine deutsche Version existiert
+function offNameSprache(p){
+  if(!p)return '';
+  if(p.product_name_de)return 'de';
+  if(p.product_name)return (p.lang||p.lc||'').toLowerCase()||'?';
+  const k=Object.keys(p).find(x=>/^product_name_[a-z]{2}$/.test(x)&&p[x]);
+  return k?k.slice(-2):'';
 }
 function offBild(p){
   return (p&&(p.image_front_url||p.image_url||p.image_front_small_url||(p.selected_images&&p.selected_images.front&&p.selected_images.front.display&&Object.values(p.selected_images.front.display)[0])))||'';
@@ -10992,7 +11009,8 @@ async function compareWithScannedBarcodes(){
               (onlineInfo?
                 '<div style="background:rgba(0,0,0,0.2);border-radius:var(--rs);padding:10px;margin-top:8px">'+
                   (onlineInfo.image?'<img src="'+onlineInfo.image+'" style="width:100%;max-height:150px;object-fit:contain;border-radius:var(--rs);margin-bottom:8px">':'')+
-                  '<div style="font-weight:600;font-size:13px;color:#fff;margin-bottom:4px">'+esc(onlineInfo.name||'Unbekannt')+'</div>'+
+                  '<div style="font-weight:600;font-size:13px;color:#fff;margin-bottom:4px">'+esc(onlineInfo.name||'Unbekannt')+
+                    (onlineInfo.nameSprache&&onlineInfo.nameSprache!=='de'?' <span style="font-size:10px;font-weight:600;background:var(--wn);color:#000;border-radius:6px;padding:1px 5px;vertical-align:middle" title="Keine deutsche Version in der Datenbank">'+esc(String(onlineInfo.nameSprache).toUpperCase())+'</span>':'')+'</div>'+
                   (onlineInfo.description?'<div style="font-size:12px;color:var(--t2)">'+esc(onlineInfo.description).substring(0,100)+'...</div>':'')+
                 '</div>':
                 '<div style="font-size:12px;color:var(--t2);margin-top:8px">⚠️ Keine Produktinfo online gefunden</div>')+
@@ -11162,10 +11180,11 @@ async function searchOpenFoodFacts(barcode){
       name: offName(prod) || 'Unbekannt',
       marke: prod.brands ? String(prod.brands).split(',')[0].trim() : '',
       kategorien: prod.categories || '',
-      description: prod.product_name || '',
+      description: offBeschreibung(prod),
       image: offBild(prod),
       source: such.quelle,
-      offData: { product_name: prod.product_name || '', brands: prod.brands || '', categories: prod.categories || '', quantity: prod.quantity || '', generic_name: prod.generic_name || '' }
+      nameSprache: offNameSprache(prod),
+      offData: { product_name: prod.product_name || '', product_name_de: prod.product_name_de || '', brands: prod.brands || '', categories: prod.categories || '', quantity: prod.quantity || '', generic_name: prod.generic_name_de || prod.generic_name || '' }
     };
     barcodeEinkaufState.apiCache[barcode] = result;
     addToBarcodeCacheIfNotExists(barcode, result);
