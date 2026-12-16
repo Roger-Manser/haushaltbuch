@@ -1,5 +1,16 @@
 {
   "barcodes": {
+    "20194987": {
+      "barcode": "20194987",
+      "name": "Knoblauch",
+      "marke": "Lidl",
+      "kategorien": "",
+      "description": "",
+      "image": "https://images.openfoodfacts.org/images/products/000/002/019/4987/front_en.25.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {},
+      "addedAt": 1797418445057
+    },
     "20199135": {
       "barcode": "20199135",
       "name": "Unbekannt",
@@ -936,5 +947,5 @@
       "scannedOnly": true
     }
   },
-  "lastUpdated": 1797417673450
+  "lastUpdated": 1797418445058
 }
