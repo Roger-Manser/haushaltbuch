@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.79 — Verlauf-Eintrag bearbeiten: Gesamtbetrag und Bestand werden mitgeführt -->
+<!-- HAUSHALTBUCH v23.81 — Barcode-Cache räumt sich automatisch auf (max. 300) -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.79"/>
+<meta name="app-version" content="23.81"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.79";
+const APP_VERSION="23.81";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,8 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.81',d:'16.12.2026',items:['🧹 Barcode-Cache räumt sich beim Start automatisch auf: max. 300 Einträge, bekannte Lager-Barcodes und alte nur-gescannte Einträge (>30 Tage) werden entfernt','🔕 Kein Laden des Barcode-Caches von GitHub mehr']},
+  {v:'23.80',d:'16.12.2026',items:['🔕 Barcode-Cache wird nicht mehr zu GitHub synchronisiert (keine «GitHub-Sync läuft… (74 Barcodes)»-Meldung mehr)']},
   {v:'23.79',d:'16.12.2026',items:['🐛 Verlauf-Eintrag bearbeiten: Gesamtbetrag wird neu berechnet (Summen/Gruppen-Total stimmen wieder)','🐛 Mengenänderung im Verlauf passt auch die zugehörige Packung / den Bestand an']},
   {v:'23.78',d:'16.12.2026',items:['🧾 Quittungsscan: KI liest den Endbetrag; am Ende des Einkaufs Abgleich «Quittungstotal vs. gebuchte Summe» mit Warndialog (Differenz + Positionslisten)']},
   {v:'23.77',d:'16.12.2026',items:['🇨🇭 Online-Produktinfo (Open Food Facts): Beschreibung nimmt zuerst die deutsche Version','🏷️ Hinweis-Badge (z.B. FR), wenn es nur eine fremdsprachige Bezeichnung gibt']},
@@ -1107,7 +1109,32 @@ function loadBarcodeCacheL(){
 function saveBarcodeCacheL(){
   try{localStorage.setItem('hb_barcode_cache',JSON.stringify(barcodeCache));console.log('[BarcodeCache] ✅ Gespeichert in localStorage:',Object.keys(barcodeCache.barcodes).length,'Barcodes');}catch(e){console.error('[BarcodeCache] ❌ localStorage FEHLER:',e.message);}
 }
+// v23.81: Barcode-Cache automatisch klein halten (localStorage ist begrenzt)
+//  1) nur gescannte, nie gesuchte Einträge nach 30 Tagen löschen
+//  2) Einträge löschen, deren Barcode schon zu einem Lager-Artikel gehört (Infos stehen dort)
+//  3) maximal 300 Einträge behalten (neueste zuerst)
+const BARCODE_CACHE_MAX=300, BARCODE_SCANONLY_TAGE=30;
+function pruneBarcodeCache(){
+  try{
+    const bc=barcodeCache&&barcodeCache.barcodes;if(!bc)return;
+    const vorher=Object.keys(bc).length;if(!vorher)return;
+    const grenze=Date.now()-BARCODE_SCANONLY_TAGE*86400000;
+    for(const code of Object.keys(bc)){
+      const e=bc[code]||{};
+      if(e.scannedOnly&&(e.addedAt||0)<grenze){delete bc[code];continue;}
+      if(S&&Array.isArray(S.a)&&artikelByCode(code)){delete bc[code];}
+    }
+    const rest=Object.keys(bc);
+    if(rest.length>BARCODE_CACHE_MAX){
+      rest.sort((x,y)=>((bc[y]&&bc[y].addedAt)||0)-((bc[x]&&bc[x].addedAt)||0));
+      rest.slice(BARCODE_CACHE_MAX).forEach(c=>delete bc[c]);
+    }
+    const nachher=Object.keys(bc).length;
+    if(nachher<vorher){saveBarcodeCacheL();console.log('[BarcodeCache] Aufgeräumt: '+vorher+' → '+nachher+' Barcodes');}
+  }catch(e){console.log('[BarcodeCache] Aufräumen fehlgeschlagen:',e.message);}
+}
 async function loadBarcodeCacheFromGH(){
+  return; // v23.81: kein GitHub-Abgleich des Barcode-Caches mehr (würde gelöschte Einträge zurückholen)
   if(!gh.tok||!gh.own||!gh.repo)return;
   try{
     const ghFile=await ghGet('barcode-cache.json');
@@ -1130,6 +1157,8 @@ async function loadBarcodeCacheFromGH(){
   }catch(e){console.log('[BarcodeCache] Fehler beim Laden von GitHub:',e.message);}
 }
 async function syncBarcodeCacheToGH(){
+  // v23.80: Barcode-Cache wird nicht mehr zu GitHub synchronisiert (nicht mehr notwendig) — bleibt lokal
+  return;
   if(!gh.tok||!gh.own||!gh.repo){
     console.log('[BarcodeCache] GitHub nicht konfiguriert (tok,own,repo)');
     return;
@@ -1321,7 +1350,8 @@ function loadL(){
   try{const c=localStorage.getItem('hb_ai_cache');if(c)aiMatchCache=JSON.parse(c);}catch(e){}
   // Nach dem Laden: prüfen ob Daten auf GitHub neuer sind (nur laden wenn GH neuer)
   if(gh.tok&&gh.own&&gh.repo){setTimeout(()=>checkDataVersionOnStartup().catch(e=>console.error('Data version check fehlgeschlagen:',e)),500);}
-  // Barcode-Cache von GitHub laden (separate, sichere Datei)
+  // v23.81: Barcode-Cache lokal aufräumen (statt von GitHub zu laden)
+  setTimeout(pruneBarcodeCache,800);
   if(gh.tok&&gh.own&&gh.repo){setTimeout(()=>loadBarcodeCacheFromGH().catch(e=>console.log('[BarcodeCache] Startup-Fehler:',e.message)),100);}
   if(gh.tok&&gh.own&&gh.repo){setTimeout(()=>{diagLog('START alexaEingangAnwenden läuft (1.5s nach Start)');alexaEingangAnwenden().catch(e=>console.log('[Alexa] Startup:',e.message));},1500);}
   // v23.41: Versions-Check beim Start — wenn gecachte Version veraltet, Hard-Reload
