@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.73 — Packungsauswahl beim Ausbuchen: Übersicht bleibt sichtbar -->
+<!-- HAUSHALTBUCH v23.74 — Quittung: unbekannte Geschäfte werden automatisch ergänzt -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.73"/>
+<meta name="app-version" content="23.74"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.73";
+const APP_VERSION="23.74";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.74',d:'16.12.2026',items:['🏪 Quittungsscan: unbekanntes Geschäft wird automatisch zur Geschäftsliste hinzugefügt und dem Einkauf zugewiesen']},
   {v:'23.73',d:'16.12.2026',items:['🐛 Ausbuchen/Einbuchen per Packungsauswahl (Einkaufsdatum): Übersicht bleibt sichtbar statt Sprung in Detailansicht']},
   {v:'23.72',d:'06.12.2026',items:['🐛 Toast bricht jetzt um statt abgeschnitten zu werden','✂️ Auto-Sync Toast-Texte gekürzt']},
   {v:'23.71',d:'06.12.2026',items:['🔄 Sync-Button rotiert während Synchronisierung (Auto-Sync + manuell)','🔵 sdot-Punkt zeigt Sync-Status auch beim Auto-Sync beim Start']},
@@ -10233,6 +10234,17 @@ function umMatchGeschaeft(name){
   return hit || raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
 }
 
+// v23.74: Geschäft in S.ge ergänzen, falls unbekannt. Gibt true zurück wenn neu angelegt.
+function umEnsureGeschaeft(name){
+  const n = String(name || '').trim();
+  if (!n) return false;
+  if (!Array.isArray(S.ge)) S.ge = [...GD];
+  if (S.ge.some(g => g.toLowerCase() === n.toLowerCase())) return false;
+  S.ge.push(n);
+  saveL();
+  return true;
+}
+
 // v22.178: Menge/Preis aus der Quittungsposition (Preis nach Rabatt = bezahlt)
 function umQuittungsWerte(ka, einheitZiel){
   let menge = Number(String(ka.menge ?? 1).replace(',', '.'));
@@ -10760,6 +10772,7 @@ function createAndBookUnmatchedArticle(kiArtikel, barcode, onlineInfo, form) {
   const einzelpreis = qw.einzelpreis;
   const kaufort = (form.kaufort !== undefined ? form.kaufort : barcodeEinkaufState.geschaeft) || '';
   if (kaufort && !barcodeEinkaufState.geschaeft) barcodeEinkaufState.geschaeft = kaufort; // für nächste Artikel vorschlagen
+  if (kaufort) umEnsureGeschaeft(kaufort);
   const datum = todayISO();
 
   const newId = S.nid++;
@@ -12002,7 +12015,9 @@ async function handleQuittungFile(e) {
     if (!barcodeEinkaufState.geschaeft && parsed.geschaeft) {
       barcodeEinkaufState.geschaeft = umMatchGeschaeft(parsed.geschaeft);
       console.log('[Quittung] Geschäft erkannt: ' + parsed.geschaeft + ' → ' + barcodeEinkaufState.geschaeft);
-      if (barcodeEinkaufState.geschaeft) toast('🏪 Geschäft: ' + barcodeEinkaufState.geschaeft);
+      // v23.74: Unbekanntes Geschäft automatisch in die Geschäftsliste aufnehmen
+      const neuGe = umEnsureGeschaeft(barcodeEinkaufState.geschaeft);
+      if (barcodeEinkaufState.geschaeft) toast(neuGe ? '🏪 Neues Geschäft: ' + barcodeEinkaufState.geschaeft : '🏪 Geschäft: ' + barcodeEinkaufState.geschaeft);
     }
     // v23.26: Einkaufsdatum von Quittung übernehmen
     if (parsed.datum && /^\d{4}-\d{2}-\d{2}$/.test(parsed.datum)) {
