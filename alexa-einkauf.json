@@ -61,6 +61,14 @@
    "typ": "remove",
    "text": "Letzter eintrag",
    "zeit": 1797410819195
+  },
+  {
+   "id": "mxpvzycor5be5v",
+   "typ": "add",
+   "text": "Pulle viele",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797410827176
   }
  ]
 }
