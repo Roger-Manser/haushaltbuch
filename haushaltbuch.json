@@ -38098,7 +38098,40 @@
       "aktion": false,
       "datum": "2026-12-16",
       "zeit": 1797418488691
+    },
+    {
+      "aid": 223,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 6.99,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 359,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 2.99,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Backwaren & Brot",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 374,
+      "d": "2026-12-16",
+      "m": 1,
+      "p": 0.99,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Lidl"
     }
   ],
-  "aktualisiert": "2026-12-16T11:03:18.985Z"
+  "aktualisiert": "2026-12-16T11:05:53.453Z"
 }
