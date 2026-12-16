@@ -9322,7 +9322,7 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "",
@@ -9337,7 +9337,7 @@
       "packungen": [
         {
           "id": 13,
-          "menge": 2,
+          "menge": 1,
           "kaufdatum": "2026-12-16",
           "ablaufdatum": ""
         }
@@ -9577,7 +9577,7 @@
           "datum": "2026-12-16",
           "preis": 6.99,
           "betrag": 13.98,
-          "menge": 2,
+          "menge": 1,
           "einheit": "Stk",
           "typ": "ein",
           "aktion": false,
@@ -37774,7 +37774,7 @@
       "name": "Pouletbrust Minutenschnitzel",
       "lager": "Kühlschrank oben",
       "kat": "Fleisch & Fisch",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Stk",
       "preis": 6.99,
       "aktion": false,
@@ -38118,5 +38118,5 @@
       "zeit": 1797418488691
     }
   ],
-  "aktualisiert": "2026-12-16T10:55:55.767Z"
+  "aktualisiert": "2026-12-16T11:00:09.590Z"
 }
