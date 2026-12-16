@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.82 — Rezepte: Grundzutaten (Salz, Pfeffer, …) gelten immer als vorhanden, Liste bearbeitbar -->
+<!-- HAUSHALTBUCH v23.85 — Rezepte: fehlende Zutat in Liste und Detail einem Lager-Artikel zuordnen -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.82"/>
+<meta name="app-version" content="23.85"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.82";
+const APP_VERSION="23.85";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,9 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.85',d:'16.12.2026',items:['🔗 Rezepte: fehlende Zutat antippen (Liste: «… fehlt 🔗», Detail: «🔗 zuordnen») und einem Lager-Artikel zuordnen','∞ Im Zuordnungs-Dialog: «Immer vorhanden» für Zutaten, die man immer daheim hat','📋 Detailansicht zeigt jetzt pro Zutat ✓ / ✗ / ∞','🔎 Zuordnungs-Dialog schlägt Artikel mit ähnlichem Namen zuerst vor']},
+  {v:'23.84',d:'16.12.2026',items:['🥚 Rezepte: Eigelb/Eiweiss ↔ Eier, Milch ↔ Vollmilch, Rahm ↔ Halbrahm/Vollrahm, Frühstückspeck ↔ Bratspeck','➖ «Risottoreis» findet «Risotto-Reis» (Bindestriche egal)','🍳 Zubereitungswörter (gerieben, steif geschlagen, gewürfelt …) werden beim Vergleich ignoriert']},
+  {v:'23.83',d:'16.12.2026',items:['🧄 Rezepte: bessere Zutaten-Erkennung — «Knoblauchzehe» findet «Knoblauch», «Jungspinat» findet «Spinat», Einzahl/Mehrzahl und Zusätze wie Bio/frisch/roh werden ignoriert']},
   {v:'23.82',d:'16.12.2026',items:['∞ Rezepte: Grundzutaten (Salz, Salzwasser, Pfeffer, Wasser, Öl, Zucker, Mehl, Essig) zählen überall als vorhanden — auch in Prozentanzeige, «fehlt»-Tags und Einkaufsliste','✏️ Liste der immer vorhandenen Zutaten ist in den Rezepten bearbeitbar und wird über GitHub synchronisiert','🎯 Treffsichereres Erkennen: «Meersalz», «Olivenöl» ja — «Pfefferminze», «Wassermelone» nein']},
   {v:'23.81',d:'16.12.2026',items:['🧹 Barcode-Cache räumt sich beim Start automatisch auf: max. 300 Einträge, bekannte Lager-Barcodes und alte nur-gescannte Einträge (>30 Tage) werden entfernt','🔕 Kein Laden des Barcode-Caches von GitHub mehr']},
   {v:'23.80',d:'16.12.2026',items:['🔕 Barcode-Cache wird nicht mehr zu GitHub synchronisiert (keine «GitHub-Sync läuft… (74 Barcodes)»-Meldung mehr)']},
@@ -6318,6 +6321,35 @@ function confirmPreviewBooking(){
 const GRUNDZUTATEN_STD=['wasser','salzwasser','salz','pfeffer','öl','zucker','mehl','essig'];
 // v23.82: Liste ist in den Rezepten bearbeitbar (S.grund), sonst Standard
 function grundListe(){return (Array.isArray(S.grund)&&S.grund.length?S.grund:GRUNDZUTATEN_STD).map(x=>String(x).toLowerCase().trim()).filter(Boolean);}
+// v23.83: Zutat ↔ Lagerartikel auch bei Einzahl/Mehrzahl, Zusätzen und Qualitätswörtern erkennen
+// («Knoblauchzehe» ↔ «Knoblauch», «Jungspinat» ↔ «Spinat», «Bio-Zitrone» ↔ «Zitrone»); «Knoblauchpulver» ≠ «Knoblauch»
+const ZUTAT_QUALI=['bio','frisch','frische','frischer','frisches','jung','junge','junger','roh','rohe','rohes','geschält','geschälte','geschälter','gehackt','gehackte','gehackter','getrocknet','getrocknete','gemahlen','gemahlene','gross','grosse','kleine','kleiner','kleines','reif','reife','reifer','reifes','gerieben','geriebene','geriebener','geriebenes','steif','geschlagen','geschlagene','geschlagener','geschlagenes','flüssig','flüssige','geschmolzen','geschmolzene','weich','weiche','kalt','kalte','warm','warme','fein','feine','gewürfelt','gewürfelte','geschnitten','geschnittene','gehobelt','gehobelte','zerlassen','zerlassene','siedend','siedende','ganz','ganze'];
+const ZUTAT_ENDUNGEN=['','e','en','n','s','er','zehe','zehen','knolle','knollen','stück','stücke'];
+// Gleichbedeutende Wörter → ein Leitwort (nur bewusst gewählte, ohne Verwechslungsgefahr)
+const ZUTAT_SYNONYME=(()=>{
+  const gruppen={
+    eier:['ei','eier','eigelb','eiweiss','eiweiß','eiklar','eidotter','vollei'],
+    milch:['milch','vollmilch','halbfettmilch','magermilch','drinkmilch','frischmilch','uhtmilch'],
+    rahm:['rahm','halbrahm','vollrahm','schlagrahm','schlagsahne','sahne','vollsahne'],
+    speck:['speck','bratspeck','frühstückspeck','fruehstueckspeck','bacon','rohspeck','speckwürfel','speckwürfeli']
+  };
+  const m={};Object.entries(gruppen).forEach(([k,ws])=>ws.forEach(w=>m[w]=k));return m;
+})();
+function zutatWoerter(t){
+  return String(t||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[,;\/]/g,' ').split(/\s+/)
+    .map(w=>w.replace(/^bio-/,'').replace(/-/g,'').replace(/^jung(?=[a-zäöü]{4,})/,'')).filter(w=>w&&!ZUTAT_QUALI.includes(w))
+    .map(w=>ZUTAT_SYNONYME[w]||w);
+}
+function zutatFuzzyLager(zutat,names){
+  const zw=zutatWoerter(zutat).filter(w=>w.length>=4);
+  if(!zw.length)return false;
+  return names.some(n=>zutatWoerter(n).filter(w=>w.length>=4).some(nw=>zw.some(w=>{
+    if(w===nw)return true;
+    if(w.startsWith(nw)&&ZUTAT_ENDUNGEN.includes(w.slice(nw.length)))return true;
+    if(nw.startsWith(w)&&ZUTAT_ENDUNGEN.includes(nw.slice(w.length)))return true;
+    return false;
+  })));
+}
 // Wortbasiert: «Meersalz», «Olivenöl», «Puderzucker» zählen; «Pfefferminze», «Wassermelone», «Salzkartoffeln» nicht
 function istGrundzutat(z){
   const w=String(z||'').toLowerCase().trim();if(!w)return false;
@@ -6369,7 +6401,7 @@ function checkZutatenVorhanden(zutaten){
     if(levenMatches.length>0)return true;
     // 4. Fuzzy Fallback (nur exakte Wort-Matches am Anfang)
     const words=z.split(/[\s,\-]+/).filter(w=>w.length>3);
-    return words.some(w=>names.some(n=>n===w||n.startsWith(w)));
+    return words.some(w=>names.some(n=>n===w||n.startsWith(w)))||zutatFuzzyLager(zutat,names);
   });
   return result;
 }
@@ -6426,7 +6458,7 @@ function renderRezepte(){
       if(levenMatches.length>0)return true;
       // 4. Fuzzy Fallback (nur exakte Wort-Matches am Anfang)
       const words=zutat.toLowerCase().split(/[\s,\-]+/).filter(w=>w.length>3);
-      return words.some(w=>names.some(n=>n===w||n.startsWith(w)));
+      return words.some(w=>names.some(n=>n===w||n.startsWith(w)))||zutatFuzzyLager(zutat,names);
     });
     // Welche vorhandenen Zutaten laufen bald ab?
     const ablaufZutaten=[];
@@ -6476,7 +6508,7 @@ function rzImgUrl(img){
 function rcCard(r){
   const f=r.pct===100;
   const miss=r.zt.filter(z=>!r.have.some(h=>h.toLowerCase()===z.toLowerCase()));
-  const tags=[...r.have.map(z=>'<span class="zt ok">'+esc(z)+'</span>'),...miss.map(z=>'<span class="zt ms">'+esc(z)+' fehlt</span>')].join('');
+  const tags=[...r.have.map(z=>'<span class="zt ok">'+esc(z)+'</span>'),...miss.map(z=>'<span class="zt ms" data-z="'+esc(z)+'" onclick="event.stopPropagation();showZutatZuordnung(this.dataset.z,\'rezept\')" title="Einem Lager-Artikel zuordnen" style="cursor:pointer">'+esc(z)+' fehlt 🔗</span>')].join('');
   const missObjs=miss.map(z=>{
     const ing=(r.ings||[]).find(i=>(i.n||'')===z);
     return{n:z,q:ing?(ing.q||''):'',u:ing?(ing.u||''):''};
@@ -6510,6 +6542,7 @@ function goBackFromRezeptDetail(){
 function showRezeptDetail(el,fromArtikelId){
   let r;
   const idx=parseInt(el.dataset.idx);
+  window._rzDetailIdx=idx;
   if(idx!==undefined&&S.rz[idx]){
     r=S.rz[idx];
   }else{
@@ -6540,13 +6573,13 @@ function showRezeptDetail(el,fromArtikelId){
     if(levenMatches.length>0)return true;
     // 4. Fuzzy Fallback (nur exakte Wort-Matches am Anfang)
     const words=zutat.toLowerCase().split(/[\s,\-]+/).filter(w=>w.length>3);
-    return words.some(w=>names.some(n=>n===w||n.startsWith(w)));
+    return words.some(w=>names.some(n=>n===w||n.startsWith(w)))||zutatFuzzyLager(zutat,names);
   });
   
   const ztHtml=zt.map(z=>{
     const grund=istGrundzutat(z);
     const ok=grund||have.includes(z);
-    const label=grund?'<span style="font-size:11px;color:var(--t3)">immer da</span>':(ok?'<span style="font-size:11px;color:var(--ok)">vorhanden</span>':'<span style="font-size:11px;color:var(--dg)">fehlt</span>');
+    const label=grund?'<span style="font-size:11px;color:var(--t3)">immer da</span>':(ok?'<span style="font-size:11px;color:var(--ok)">vorhanden</span>':'<span style="font-size:11px;color:var(--dg)">fehlt</span> <button data-z="'+esc(z)+'" onclick="showZutatZuordnung(this.dataset.z,\'rezept\')" style="margin-left:6px;padding:3px 8px;background:var(--ac);color:#fff;border:none;border-radius:6px;font-size:11px;cursor:pointer">🔗 zuordnen</button>');
     return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)">'+
       '<span style="font-size:16px">'+(grund?'∞':ok?'✓':'✗')+'</span>'+
       '<span style="flex:1;font-size:14px;color:'+(ok?'var(--tx)':'var(--t2)')+'">'+esc(z)+'</span>'+
@@ -6556,10 +6589,18 @@ function showRezeptDetail(el,fromArtikelId){
 
   // Original ings mit Mengenangaben falls vorhanden
   const ingsHtml=(r.ings||[]).length?
-    (r.ings||[]).map(i=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)">'+
-      '<span style="font-size:14px">'+esc(i.n||'')+'</span>'+
-      '<span style="font-size:14px;color:var(--t2);white-space:nowrap;margin-left:8px">'+esc((i.q||'')+' '+(i.u||'')).trim()+'</span>'+
-    '</div>').join(''):ztHtml;
+    (r.ings||[]).map(i=>{
+      const n=i.n||'';
+      const grund=istGrundzutat(n);
+      const ok=grund||have.includes(n);
+      const zuBtn=ok?'':'<button data-z="'+esc(n)+'" onclick="showZutatZuordnung(this.dataset.z,\'rezept\')" style="margin-left:8px;padding:3px 8px;background:var(--ac);color:#fff;border:none;border-radius:6px;font-size:11px;cursor:pointer;white-space:nowrap">🔗 zuordnen</button>';
+      return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)">'+
+        '<span style="font-size:14px;width:16px;text-align:center;color:'+(grund?'var(--t3)':ok?'var(--ok)':'var(--dg)')+'">'+(grund?'∞':ok?'✓':'✗')+'</span>'+
+        '<span style="font-size:14px;flex:1;min-width:0">'+esc(n)+'</span>'+
+        '<span style="font-size:14px;color:var(--t2);white-space:nowrap">'+esc((i.q||'')+' '+(i.u||'')).trim()+'</span>'+
+        zuBtn+
+      '</div>';
+    }).join(''):ztHtml;
 
   const missCount=zt.length-have.length;
   const missZt=zt.filter(z=>!have.includes(z)).map(z=>{
@@ -6611,11 +6652,13 @@ function showZutatZuordnung(zutat,context){
     '<div id="zuordnung-liste" style="display:flex;flex-direction:column;gap:8px"></div>'+
     '<div style="display:flex;gap:8px;margin-top:16px">'+
       '<button onclick="document.getElementById(\'zuordnung-dlg\').remove()" style="flex:1;padding:12px;border:1px solid var(--bd);background:var(--bg);border-radius:var(--rs);cursor:pointer;color:var(--t2)">Abbrechen</button>'+
+      '<button onclick="zutatAlsGrundzutat(document.getElementById(\'zuordnung-dlg\').dataset.zutat)" style="flex:1;padding:12px;border:1px solid var(--bd);background:var(--bg);border-radius:var(--rs);cursor:pointer;color:var(--t2)">∞ Immer vorhanden</button>'+
     '</div>'+
   '</div>';
   
   dlg.innerHTML=h;
   dlg.dataset.zutat=zutat;
+  dlg.dataset.context=context||'';
   // Wrap innerhtml in max-width container
   const wrapper=document.createElement('div');
   wrapper.style.cssText='width:100%;max-width:420px;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;border-radius:var(--r);background:var(--sf);margin:auto';
@@ -6637,12 +6680,17 @@ function filterZuordnungArtikel(){
   const liste=document.getElementById('zuordnung-liste');
   if(!liste)return;
   
-  const alle=S.a.filter(a=>a.menge>0);
-  const gefiltert=q?alle.filter(a=>a.name.toLowerCase().includes(q)):alle;
+  const alle=S.a.filter(a=>a.menge>0).sort((x,y)=>x.name.localeCompare(y.name,'de'));
+  let gefiltert=q?alle.filter(a=>a.name.toLowerCase().includes(q)):alle;
+  if(!q){ // v23.85: Artikel mit ähnlichem Namen zuerst vorschlagen
+    const zw=zutatWoerter(zutat).filter(w=>w.length>=3);
+    const aehnlich=a=>zutatWoerter(a.name).some(nw=>zw.some(w=>nw.includes(w)||w.includes(nw)&&nw.length>=3));
+    gefiltert=[...gefiltert.filter(aehnlich),...gefiltert.filter(a=>!aehnlich(a))];
+  }
   
   let h='';
   gefiltert.forEach(a=>{
-    h+='<button onclick="bestaetigenZutatZuordnung(\''+esc(zutat)+'\','+a.id+')" style="padding:12px;text-align:left;border:1px solid var(--bd);background:var(--bg);border-radius:var(--rs);cursor:pointer;color:var(--tx);transition:0.2s">'+
+    h+='<button onclick="bestaetigenZutatZuordnung(document.getElementById(\'zuordnung-dlg\').dataset.zutat,'+a.id+')" style="padding:12px;text-align:left;border:1px solid var(--bd);background:var(--bg);border-radius:var(--rs);cursor:pointer;color:var(--tx);transition:0.2s">'+
       esc(a.name)+' <span style="font-size:11px;color:var(--t3);margin-left:6px">'+a.menge+' '+esc(a.einheit||'Stk')+'</span>'+
     '</button>';
   });
@@ -6654,21 +6702,42 @@ function filterZuordnungArtikel(){
   liste.innerHTML=h;
 }
 
+function rezeptAnsichtAktualisieren(){
+  // v23.85: nach Zuordnung in Liste oder Detail bleiben und neu zeichnen
+  renderRezepte();
+  if(cur==='s-rezept-detail'&&window._rzDetailIdx!==undefined&&S.rz[window._rzDetailIdx]){
+    showRezeptDetail({dataset:{idx:window._rzDetailIdx}},rezeptDetailOrigin.artikelId||null);
+  }
+}
+function zutatAlsGrundzutat(zutat){
+  if(!zutat)return;
+  const liste=grundListe();
+  if(!liste.includes(zutat.toLowerCase()))liste.push(zutat.toLowerCase());
+  S.grund=liste;saveL();
+  const d=document.getElementById('zuordnung-dlg');if(d)d.remove();
+  toast('∞ «'+zutat+'» gilt jetzt immer als vorhanden');
+  rezeptAnsichtAktualisieren();
+}
 function bestaetigenZutatZuordnung(zutat,artikelId,context){
   artikelId=parseInt(artikelId);
   const a=S.a.find(x=>x.id===artikelId);
   if(!a)return;
+  const dlgEl=document.getElementById('zuordnung-dlg');
+  if(context===undefined)context=dlgEl?dlgEl.dataset.context:'';
   
   // Alias speichern (nutzen wir quittungAliase auch für Rezept-Zutaten)
+  if(typeof a.quittungAliase==='string')a.quittungAliase=a.quittungAliase.split('\n').map(x=>x.trim()).filter(Boolean);
   if(!a.quittungAliase)a.quittungAliase=[];
   if(!a.quittungAliase.includes(zutat)){
     a.quittungAliase.push(zutat);
-    saveL();doSync();
+    saveL();
+    if(context!=='rezept')doSync();
   }
   
-  document.getElementById('zuordnung-dlg').remove();
-  toast('✓ Alias gespeichert: «'+esc(zutat)+'» → «'+esc(a.name)+'»');
+  if(dlgEl)dlgEl.remove();
+  toast('✓ «'+zutat+'» → «'+a.name+'» zugeordnet');
   
+  if(context==='rezept'){rezeptAnsichtAktualisieren();return;}
   // Zurück zur Rezept-Übersicht
   setTimeout(()=>{
     const dlgCook=document.getElementById('cook-dlg');
