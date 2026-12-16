@@ -993,7 +993,25 @@
         "generic_name": ""
       },
       "addedAt": 1797419510563
+    },
+    "7613269562979": {
+      "barcode": "7613269562979",
+      "name": "Raclette Kartoffeln",
+      "marke": "Migros",
+      "kategorien": "Pommes de terre",
+      "description": "Raclette Kartoffeln",
+      "image": "https://images.openfoodfacts.org/images/products/761/326/956/2979/front_fr.19.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Pomme de terre à chair ferme",
+        "product_name_de": "Raclette Kartoffeln",
+        "brands": "Migros",
+        "categories": "Pommes de terre",
+        "quantity": "",
+        "generic_name": ""
+      },
+      "addedAt": 1797419534081
     }
   },
-  "lastUpdated": 1797419510565
+  "lastUpdated": 1797419534082
 }
