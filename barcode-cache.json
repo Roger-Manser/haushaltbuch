@@ -957,7 +957,25 @@
       "offData": {},
       "addedAt": 1797419454435,
       "scannedOnly": true
+    },
+    "7613312419465": {
+      "barcode": "7613312419465",
+      "name": "Meerrettich",
+      "marke": "Migros",
+      "kategorien": "",
+      "description": "Meerrettich",
+      "image": "https://images.openfoodfacts.org/images/products/761/331/241/9465/front_de.3.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Meerrettich",
+        "product_name_de": "Meerrettich",
+        "brands": "Migros",
+        "categories": "",
+        "quantity": "1pcs",
+        "generic_name": ""
+      },
+      "addedAt": 1797419482562
     }
   },
-  "lastUpdated": 1797419454437
+  "lastUpdated": 1797419482564
 }
