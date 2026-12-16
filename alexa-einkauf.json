@@ -39,6 +39,14 @@
    "menge": "1",
    "einheit": "Stk",
    "zeit": 1797410796740
+  },
+  {
+   "id": "mxpvzggxe9vm9o",
+   "typ": "add",
+   "text": "Mozzarella",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797410804001
   }
  ]
 }
