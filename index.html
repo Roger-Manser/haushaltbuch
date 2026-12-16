@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.81 — Barcode-Cache räumt sich automatisch auf (max. 300) -->
+<!-- HAUSHALTBUCH v23.82 — Rezepte: Grundzutaten (Salz, Pfeffer, …) gelten immer als vorhanden, Liste bearbeitbar -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.81"/>
+<meta name="app-version" content="23.82"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.81";
+const APP_VERSION="23.82";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.82',d:'16.12.2026',items:['∞ Rezepte: Grundzutaten (Salz, Salzwasser, Pfeffer, Wasser, Öl, Zucker, Mehl, Essig) zählen überall als vorhanden — auch in Prozentanzeige, «fehlt»-Tags und Einkaufsliste','✏️ Liste der immer vorhandenen Zutaten ist in den Rezepten bearbeitbar und wird über GitHub synchronisiert','🎯 Treffsichereres Erkennen: «Meersalz», «Olivenöl» ja — «Pfefferminze», «Wassermelone» nein']},
   {v:'23.81',d:'16.12.2026',items:['🧹 Barcode-Cache räumt sich beim Start automatisch auf: max. 300 Einträge, bekannte Lager-Barcodes und alte nur-gescannte Einträge (>30 Tage) werden entfernt','🔕 Kein Laden des Barcode-Caches von GitHub mehr']},
   {v:'23.80',d:'16.12.2026',items:['🔕 Barcode-Cache wird nicht mehr zu GitHub synchronisiert (keine «GitHub-Sync läuft… (74 Barcodes)»-Meldung mehr)']},
   {v:'23.79',d:'16.12.2026',items:['🐛 Verlauf-Eintrag bearbeiten: Gesamtbetrag wird neu berechnet (Summen/Gruppen-Total stimmen wieder)','🐛 Mengenänderung im Verlauf passt auch die zugehörige Packung / den Bestand an']},
@@ -1895,7 +1896,7 @@ async function doSync(){
       }
     });
     
-    const exp={artikel:S.a.map(a=>({...a})),lagerorte:S.lo,kategorien:S.ka,einheiten:S.ei,geschaefte:S.ge||[],geschaefteOhneRundung:S.geOhneRundung||[...GE_OHNE_RUNDUNG],einkauf:S.ek,einkaufOverrides:S.eko||{},log:S.log||[],aktualisiert:new Date().toISOString()};
+    const exp={artikel:S.a.map(a=>({...a})),lagerorte:S.lo,kategorien:S.ka,einheiten:S.ei,geschaefte:S.ge||[],geschaefteOhneRundung:S.geOhneRundung||[...GE_OHNE_RUNDUNG],einkauf:S.ek,einkaufOverrides:S.eko||{},grundzutaten:S.grund||null,log:S.log||[],aktualisiert:new Date().toISOString()};
     
     // DEBUG: Logge Artikel mit packungen=[] (ausgebucht)
     const ausgebucht=exp.artikel.filter(a=>a.packungen&&a.packungen.length===0);
@@ -2047,7 +2048,7 @@ async function loadFromGH(){
         toast('⚠️ '+lokalNurLokal.length+' lokale Artikel in GitHub gefunden und beibehalten');
       }
       
-      S.a=ghArtikel;S.ge=d.geschaefte||[...GD];S.geOhneRundung=d.geschaefteOhneRundung||S.geOhneRundung||[...GE_OHNE_RUNDUNG];S.lo=d.lagerorte||[...LD];S.ka=d.kategorien||[...KD];S.ei=d.einheiten||[...ED];S.ek=d.einkauf||[];S.eko=d.einkaufOverrides||{};S.log=d.log||[];
+      S.a=ghArtikel;S.ge=d.geschaefte||[...GD];S.geOhneRundung=d.geschaefteOhneRundung||S.geOhneRundung||[...GE_OHNE_RUNDUNG];S.lo=d.lagerorte||[...LD];S.ka=d.kategorien||[...KD];S.ei=d.einheiten||[...ED];S.ek=d.einkauf||[];S.eko=d.einkaufOverrides||{};S.grund=d.grundzutaten||S.grund||null;S.log=d.log||[];
       // Foto-URLs mit Cache-Buster aktualisieren (raw.githubusercontent.com cached)
       const ts=Date.now();
       S.a.forEach(a=>{
@@ -6314,10 +6315,40 @@ function confirmPreviewBooking(){
 
 
 // Grundzutaten: immer als vorhanden gewertet (Selbstverständlichkeiten, nicht im Lager getrackt)
-const GRUNDZUTATEN=['wasser','salz','pfeffer','öl','olivenöl','rapsöl','sonnenblumenöl','pflanzenöl','zucker','mehl','essig'];
+const GRUNDZUTATEN_STD=['wasser','salzwasser','salz','pfeffer','öl','zucker','mehl','essig'];
+// v23.82: Liste ist in den Rezepten bearbeitbar (S.grund), sonst Standard
+function grundListe(){return (Array.isArray(S.grund)&&S.grund.length?S.grund:GRUNDZUTATEN_STD).map(x=>String(x).toLowerCase().trim()).filter(Boolean);}
+// Wortbasiert: «Meersalz», «Olivenöl», «Puderzucker» zählen; «Pfefferminze», «Wassermelone», «Salzkartoffeln» nicht
 function istGrundzutat(z){
-  const w=z.toLowerCase().trim();
-  return GRUNDZUTATEN.some(g=>w===g||w.includes(g)||g.includes(w)&&w.length>=3);
+  const w=String(z||'').toLowerCase().trim();if(!w)return false;
+  const liste=grundListe();
+  const woerter=w.split(/[\s,;\/\-\(\)]+/).filter(Boolean);
+  return liste.some(g=>w===g||woerter.some(wd=>wd===g||(g.length>=2&&wd.endsWith(g))));
+}
+function openGrundzutatenDialog(){
+  const alt=document.getElementById('grund-dlg');if(alt)alt.remove();
+  const dlg=document.createElement('div');dlg.id='grund-dlg';
+  dlg.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9500;display:flex;align-items:center;justify-content:center;padding:12px';
+  dlg.innerHTML='<div style="background:var(--sf);border-radius:var(--r);width:100%;max-width:420px;padding:16px">'+
+    '<div style="font-weight:700;font-size:16px;margin-bottom:4px">∞ Immer vorhandene Zutaten</div>'+
+    '<div style="font-size:12px;color:var(--t2);margin-bottom:10px">Diese Zutaten gelten in Rezepten immer als vorhanden und kommen nie auf die Einkaufsliste. Ein Eintrag pro Zeile oder mit Komma getrennt. Zusammensetzungen wie «Meersalz» oder «Olivenöl» werden automatisch erkannt.</div>'+
+    '<textarea id="grund-ta" rows="8" style="width:100%;padding:10px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bg);color:var(--tx);font-size:15px;box-sizing:border-box">'+esc(grundListe().join('\n'))+'</textarea>'+
+    '<div style="display:flex;gap:8px;margin-top:12px">'+
+      '<button onclick="document.getElementById(\'grund-dlg\').remove()" style="flex:1;padding:12px;border:1px solid var(--bd);background:var(--bg);border-radius:var(--rs);font-size:14px;cursor:pointer;color:var(--t2)">Abbrechen</button>'+
+      '<button onclick="speichereGrundzutaten()" style="flex:2;padding:12px;background:var(--ac);color:#fff;border:none;border-radius:var(--rs);font-size:15px;font-weight:600;cursor:pointer">Speichern</button>'+
+    '</div>'+
+    '<button onclick="document.getElementById(\'grund-ta\').value=GRUNDZUTATEN_STD.join(\'\\n\')" style="width:100%;margin-top:8px;padding:8px;background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer">Auf Standard zurücksetzen</button>'+
+  '</div>';
+  document.body.appendChild(dlg);
+}
+function speichereGrundzutaten(){
+  const ta=document.getElementById('grund-ta');if(!ta)return;
+  const liste=[...new Set(ta.value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean))];
+  S.grund=liste.length?liste:null;
+  saveL();
+  document.getElementById('grund-dlg').remove();
+  renderRezepte();
+  toast('✓ '+(liste.length||GRUNDZUTATEN_STD.length)+' Grundzutaten gespeichert');
 }
 
 function checkZutatenVorhanden(zutaten){
@@ -6384,6 +6415,7 @@ function renderRezepte(){
     r._rezeptIdx=r._originalIdx;
     // Besseres Matching: Levenshtein + Alias (wie im Koch-Dialog)
     const have=r.zt.filter(zutat=>{
+      if(istGrundzutat(zutat))return true; // v23.82: Grundzutaten gelten immer als vorhanden
       // 1. Exaktes Match
       if(names.some(n=>n===zutat.toLowerCase()))return true;
       // 2. Alias-Match
@@ -6425,6 +6457,7 @@ function renderRezepte(){
     h='<div style="text-align:center;padding:32px 16px;color:var(--t3);font-size:14px">Kein Rezept gefunden für «'+esc(q)+'»</div>';
   }else{
     if(!src.length)h='<div class="empty">'+I.pkg+'<p>Keine Rezepte</p><small>GitHub synchronisieren um rezepte.json zu laden</small></div>';
+    else h+='<button onclick="openGrundzutatenDialog()" style="display:block;margin:0 0 10px auto;padding:6px 12px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;font-size:12px;color:var(--t2);cursor:pointer">∞ Immer vorhanden ('+grundListe().length+') bearbeiten</button>';
     if(dringend.length)h+='<div class="sh" style="color:var(--wn)">⏰ Bald ablaufende Zutaten verwerten ('+dringend.length+')</div>'+dringend.map(rcCard).join('');
     if(full.length)h+='<div class="sh">Vollständig kochbar ('+full.length+')</div>'+full.map(rcCard).join('');
     if(part.length)h+='<div class="sh">Fast kochbar</div>'+part.map(rcCard).join('');
@@ -6496,6 +6529,7 @@ function showRezeptDetail(el,fromArtikelId){
   
   // EXAKTE Kopie der Übersicht-Matching-Logik
   const have=zt.filter(zutat=>{
+    if(istGrundzutat(zutat))return true; // v23.82: Grundzutaten gelten immer als vorhanden
     // 1. Exaktes Match
     if(names.some(n=>n===zutat.toLowerCase()))return true;
     // 2. Alias-Match
