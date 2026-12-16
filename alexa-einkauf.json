@@ -7,6 +7,14 @@
    "menge": "1",
    "einheit": "Stk",
    "zeit": 1797410716301
+  },
+  {
+   "id": "mxpvxsrh53vm42",
+   "typ": "add",
+   "text": "Haltbar 2Stck.",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797410726621
   }
  ]
 }
