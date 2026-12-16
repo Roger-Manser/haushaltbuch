@@ -975,7 +975,25 @@
         "generic_name": ""
       },
       "addedAt": 1797419482562
+    },
+    "7623186728662": {
+      "barcode": "7623186728662",
+      "name": "Pumpernickel Brot",
+      "marke": "Migros Bio",
+      "kategorien": "Pumpernickel, fr:Pain complet de seigle",
+      "description": "Pumpernickel Brot",
+      "image": "https://images.openfoodfacts.org/images/products/762/318/672/8662/front_fr.8.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Pumpernickel Brot",
+        "product_name_de": "Pumpernickel Brot",
+        "brands": "Migros Bio",
+        "categories": "Pumpernickel, fr:Pain complet de seigle",
+        "quantity": "270g",
+        "generic_name": ""
+      },
+      "addedAt": 1797419510563
     }
   },
-  "lastUpdated": 1797419482564
+  "lastUpdated": 1797419510565
 }
