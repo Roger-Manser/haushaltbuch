@@ -9330,7 +9330,7 @@
       "packMenge": 330,
       "packEinheit": "g",
       "kaufdatum": "2026-12-16",
-      "ablaufdatum": "2026-09-23",
+      "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782542205864_off.jpg?t=1797416690497",
       "fotoPath": "1782542205864_off.jpg",
@@ -9562,15 +9562,6 @@
           "einheit": "Stk",
           "typ": "ein",
           "aktion": true,
-          "kaufort": "Lidl"
-        },
-        {
-          "datum": "2026-12-16",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
           "kaufort": "Lidl"
         },
         {
@@ -17169,15 +17160,6 @@
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797418445815_off.jpg?t=1797418488690",
       "fotoPath": "1797418445815_off.jpg",
       "preisHistorie": [
-        {
-          "datum": "2026-12-16",
-          "preis": 0.99,
-          "menge": 1,
-          "einheit": "Pkg",
-          "typ": "ein",
-          "aktion": false,
-          "kaufort": "Lidl"
-        },
         {
           "datum": "2026-12-16",
           "preis": 0.99,
@@ -38118,5 +38100,5 @@
       "zeit": 1797418488691
     }
   ],
-  "aktualisiert": "2026-12-16T11:00:09.590Z"
+  "aktualisiert": "2026-12-16T11:03:18.985Z"
 }
