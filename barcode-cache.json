@@ -854,7 +854,24 @@
       "offData": {},
       "addedAt": 1797002472048,
       "scannedOnly": true
+    },
+    "5425026053536": {
+      "barcode": "5425026053536",
+      "name": "Speculoos au chocolat au lait",
+      "marke": "Crumbel",
+      "kategorien": "en:Koek, en:Koekjes met chocolade, en:chocolade, en:snoep",
+      "description": "Speculoos au chocolat au lait",
+      "image": "https://images.openfoodfacts.org/images/products/542/502/605/3536/front_fr.3.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Speculoos au chocolat au lait",
+        "brands": "Crumbel",
+        "categories": "en:Koek, en:Koekjes met chocolade, en:chocolade, en:snoep",
+        "quantity": "240 g",
+        "generic_name": ""
+      },
+      "addedAt": 1797417284219
     }
   },
-  "lastUpdated": 1797417255621
+  "lastUpdated": 1797417284224
 }
