@@ -1011,7 +1011,19 @@
         "generic_name": ""
       },
       "addedAt": 1797419534081
+    },
+    "2160617003356": {
+      "barcode": "2160617003356",
+      "name": "",
+      "marke": "",
+      "kategorien": "",
+      "description": "",
+      "image": "",
+      "source": "Gescannt (noch nicht gesucht)",
+      "offData": {},
+      "addedAt": 1797419571701,
+      "scannedOnly": true
     }
   },
-  "lastUpdated": 1797419534082
+  "lastUpdated": 1797419571702
 }
