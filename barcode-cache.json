@@ -97,6 +97,23 @@
       },
       "addedAt": 1792328689621
     },
+    "20562724": {
+      "barcode": "20562724",
+      "name": "Echalions",
+      "marke": "Côté Marché",
+      "kategorien": "Échalotes, en:groceries",
+      "description": "Echalions",
+      "image": "https://images.openfoodfacts.org/images/products/000/002/056/2724/front_fr.10.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Echalions",
+        "brands": "Côté Marché",
+        "categories": "Échalotes, en:groceries",
+        "quantity": "500 g",
+        "generic_name": ""
+      },
+      "addedAt": 1797417351494
+    },
     "20614096": {
       "barcode": "20614096",
       "name": "Maasdam Moelleux",
@@ -890,5 +907,5 @@
       "addedAt": 1797417324490
     }
   },
-  "lastUpdated": 1797417324492
+  "lastUpdated": 1797417351495
 }
