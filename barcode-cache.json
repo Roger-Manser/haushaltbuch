@@ -63,6 +63,23 @@
       },
       "addedAt": 1796460577266
     },
+    "20364335": {
+      "barcode": "20364335",
+      "name": "Goldessa Feine Kräuter",
+      "marke": "Milbona",
+      "kategorien": "Крема сирене",
+      "description": "Крема сирене със зелени подправки XXL",
+      "image": "https://images.openfoodfacts.org/images/products/000/002/036/4335/front_bg.23.400.jpg",
+      "source": "Open Food Facts",
+      "offData": {
+        "product_name": "Крема сирене със зелени подправки XXL",
+        "brands": "Milbona, Goldessa",
+        "categories": "Крема сирене",
+        "quantity": "300 g",
+        "generic_name": ""
+      },
+      "addedAt": 1797417255619
+    },
     "20470142": {
       "barcode": "20470142",
       "name": "Spaghetti di Gragnano IGP",
@@ -839,5 +856,5 @@
       "scannedOnly": true
     }
   },
-  "lastUpdated": 1797416936261
+  "lastUpdated": 1797417255621
 }
