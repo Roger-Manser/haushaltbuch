@@ -8009,7 +8009,7 @@
     },
     {
       "id": 196,
-      "name": "Raclette",
+      "name": "Raclette Gewürz",
       "marke": "McCormick",
       "kat": "Gewürze & Saucen",
       "lager": "Küche",
@@ -8019,16 +8019,41 @@
       "mindest": 0,
       "barcode": "7610071277503",
       "barcodes": [],
-      "preis": 0,
+      "preis": 11.1,
       "packMenge": 43,
       "packEinheit": "g",
-      "kaufdatum": "2026-07-19",
+      "kaufdatum": "2026-12-11",
       "ablaufdatum": "",
       "notiz": "Pro 100g/ml: 349 kcal, Fett 13g, KH 33g, Eiweiss 13g",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1784465887288_off.jpg?t=1796467476768",
       "fotoPath": "1784465887288_off.jpg",
-      "preisHistorie": [],
-      "packungen": []
+      "preisHistorie": [
+        {
+          "datum": "2026-12-11",
+          "preis": 7.35,
+          "betrag": 7.35,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Berg-käserei gais ag"
+        },
+        {
+          "datum": "2026-12-11",
+          "preis": 11.1,
+          "betrag": 11.1,
+          "menge": 0,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Berg-käserei gais ag"
+        }
+      ],
+      "packungen": [],
+      "alias": [
+        "Raclette Käse mild",
+        "Raclettekäse aromatisiert"
+      ]
     },
     {
       "id": 197,
@@ -15231,16 +15256,16 @@
       "marke": "Maestade",
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
-      "kaufort": "Lidl",
-      "menge": 1,
+      "kaufort": "Denner",
+      "menge": 3,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "4056489077954",
       "barcodes": [],
-      "preis": 3.29,
+      "preis": 3.5,
       "packMenge": 200,
       "packEinheit": "g",
-      "kaufdatum": "2026-11-14",
+      "kaufdatum": "2026-12-11",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/405/648/907/7954/front_fr.3.400.jpg",
       "fotoPath": "",
@@ -15249,6 +15274,12 @@
           "id": 15,
           "menge": 1,
           "kaufdatum": "2026-11-14",
+          "ablaufdatum": ""
+        },
+        {
+          "id": 8,
+          "menge": 2,
+          "kaufdatum": "2026-12-11",
           "ablaufdatum": ""
         }
       ],
@@ -15262,13 +15293,26 @@
           "aktion": false,
           "kaufort": "Lidl",
           "betrag": 3.29
+        },
+        {
+          "datum": "2026-12-11",
+          "preis": 3.5,
+          "betrag": 7,
+          "menge": 2,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Denner"
         }
       ],
       "quittungAliase": [
         "CP Bratspeck geschnitten"
       ],
       "letzteEingangHeute": "12:21",
-      "ablaufdatum": ""
+      "ablaufdatum": "",
+      "alias": [
+        "Kräuterschwei Bratspeck 120g"
+      ]
     },
     {
       "id": 341,
@@ -16489,6 +16533,137 @@
           "ablaufdatum": ""
         }
       ]
+    },
+    {
+      "id": 365,
+      "name": "Senne-Mutschli",
+      "marke": "",
+      "kat": "Milchprodukte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Berg-Käserei Gais AG",
+      "menge": 280,
+      "einheit": "g",
+      "mindest": 0,
+      "barcode": "",
+      "barcodes": [],
+      "preis": 19,
+      "packMenge": 1,
+      "packEinheit": "kg",
+      "kaufdatum": "2026-12-11",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797001990540_1000076052.jpg?t=1797002051687",
+      "fotoPath": "1797001990540_1000076052.jpg",
+      "preisHistorie": [],
+      "letzteEingangHeute": "16:14",
+      "packungen": [
+        {
+          "id": 6,
+          "menge": 280,
+          "kaufdatum": "2026-12-11",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisProKg": 19
+    },
+    {
+      "id": 366,
+      "name": "Raclette Käse",
+      "marke": "",
+      "kat": "Milchprodukte",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Berg-Käserei Gais AG",
+      "menge": 1.234,
+      "einheit": "g",
+      "mindest": 0,
+      "barcode": "",
+      "barcodes": [],
+      "preis": 15.8,
+      "packMenge": 1,
+      "packEinheit": "kg",
+      "kaufdatum": "2026-12-11",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "",
+      "fotoPath": "",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-11",
+          "preis": 13.8,
+          "menge": 0.532,
+          "einheit": "g",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Berg-Käserei Gais AG"
+        },
+        {
+          "datum": "2026-12-11",
+          "preis": 15.8,
+          "menge": 0.702,
+          "einheit": "g",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Berg-Käserei Gais AG"
+        }
+      ],
+      "letzteEingangHeute": "16:17",
+      "packungen": [
+        {
+          "id": 4,
+          "menge": 0.532,
+          "kaufdatum": "2026-12-11",
+          "ablaufdatum": ""
+        },
+        {
+          "id": 5,
+          "menge": 0.702,
+          "kaufdatum": "2026-12-11",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 367,
+      "name": "Lindt Li Tafel Pistazie Schokolade",
+      "marke": "",
+      "kat": "Süsswaren",
+      "lager": "Kühlschrank oben",
+      "kaufort": "Denner",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "8003340801391",
+      "barcodes": [],
+      "preis": 3.95,
+      "packMenge": 100,
+      "packEinheit": "g",
+      "kaufdatum": "2026-12-11",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1797002494431_17970024795795264286127866841508.jpg?t=1797002547399",
+      "fotoPath": "1797002494431_17970024795795264286127866841508.jpg",
+      "packungen": [
+        {
+          "id": 7,
+          "menge": 1,
+          "kaufdatum": "2026-12-11",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-11",
+          "preis": 3.95,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Denner",
+          "betrag": 3.95
+        }
+      ],
+      "quittungAliase": [],
+      "letzteEingangHeute": "16:21",
+      "ablaufdatum": ""
     }
   ],
   "lagerorte": [
@@ -16556,7 +16731,8 @@
     "Getränkemarkt Zil",
     "Breitenmoser",
     "Wellauer",
-    "Schäfli Steinegg"
+    "Schäfli Steinegg",
+    "Berg-Käserei Gais AG"
   ],
   "geschaefteOhneRundung": [
     "Lidl",
@@ -16575,27 +16751,6 @@
       "text": "Kalbsschulter",
       "menge": "1",
       "einheit": "kg",
-      "checked": false
-    },
-    {
-      "id": 1796492893649.3884,
-      "text": "Speck für Raclette",
-      "menge": "1",
-      "einheit": "Stk",
-      "checked": false
-    },
-    {
-      "id": 1796560098927.0361,
-      "text": "Käse für Raclette",
-      "menge": "1",
-      "einheit": "Stk",
-      "checked": false
-    },
-    {
-      "id": 1796659004458.2166,
-      "text": "Rote Zwiebeln",
-      "menge": "1",
-      "einheit": "Stk",
       "checked": false
     }
   ],
@@ -36150,7 +36305,140 @@
       "k": "Diverses",
       "aktion": false,
       "kaufort": "Galaxus"
+    },
+    {
+      "t": "ein",
+      "aid": 196,
+      "name": "Raclette",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 7.35,
+      "aktion": false,
+      "datum": "2026-12-11",
+      "zeit": 1797001678097
+    },
+    {
+      "t": "ein",
+      "aid": 196,
+      "name": "Raclette",
+      "lager": "Küche",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 11.1,
+      "aktion": false,
+      "datum": "2026-12-11",
+      "zeit": 1797001678097
+    },
+    {
+      "t": "ein",
+      "aid": 366,
+      "name": "Raclette Käse",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 0.532,
+      "einheit": "g",
+      "preis": 13.8,
+      "aktion": false,
+      "datum": "2026-12-11",
+      "zeit": 1797002264054
+    },
+    {
+      "t": "ein",
+      "aid": 366,
+      "name": "Raclette Käse",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 0.702,
+      "einheit": "g",
+      "preis": 15.8,
+      "aktion": false,
+      "datum": "2026-12-11",
+      "zeit": 1797002317881
+    },
+    {
+      "t": "ein",
+      "aid": 367,
+      "name": "Lindt Li Tafel Pistazie 100g",
+      "lager": "Kühlschrank oben",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 3.95,
+      "aktion": false,
+      "datum": "2026-12-11",
+      "zeit": 1797002472047
+    },
+    {
+      "t": "ein",
+      "aid": 340,
+      "name": "Bratspeck",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 2,
+      "einheit": "Pkg",
+      "preis": 3.5,
+      "aktion": false,
+      "datum": "2026-12-11",
+      "zeit": 1797002472374
+    },
+    {
+      "aid": 196,
+      "d": "2026-12-11",
+      "m": 1,
+      "p": 7.35,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Gewürze & Saucen",
+      "aktion": false,
+      "kaufort": "Berg-käserei gais ag"
+    },
+    {
+      "aid": 340,
+      "d": "2026-12-11",
+      "m": 2,
+      "p": 3.5,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Denner"
+    },
+    {
+      "aid": 366,
+      "d": "2026-12-11",
+      "m": 0.532,
+      "p": 13.8,
+      "t": "ein",
+      "e": "g",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Berg-Käserei Gais AG"
+    },
+    {
+      "aid": 366,
+      "d": "2026-12-11",
+      "m": 0.702,
+      "p": 15.8,
+      "t": "ein",
+      "e": "g",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Berg-Käserei Gais AG"
+    },
+    {
+      "aid": 367,
+      "d": "2026-12-11",
+      "m": 1,
+      "p": 3.95,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Süsswaren",
+      "aktion": false,
+      "kaufort": "Denner"
     }
   ],
-  "aktualisiert": "2026-12-11T15:06:35.614Z"
+  "aktualisiert": "2026-12-16T07:45:52.756Z"
 }
