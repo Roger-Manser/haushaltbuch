@@ -1,3 +1,12 @@
 {
- "befehle": []
+ "befehle": [
+  {
+   "id": "mxpvxkst6mkte0",
+   "typ": "add",
+   "text": "Wohnraum 2Stck.",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797410716301
+  }
+ ]
 }
