@@ -1,3 +1,12 @@
 {
- "befehle": []
+ "befehle": [
+  {
+   "id": "mxt9yr0b2vpeew",
+   "typ": "add",
+   "text": "Vodka",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797615684155
+  }
+ ]
 }
