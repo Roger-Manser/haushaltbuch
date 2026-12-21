@@ -15,6 +15,14 @@
    "menge": "1",
    "einheit": "Stk",
    "zeit": 1797758590321
+  },
+  {
+   "id": "mxwyi9vdhwcpcn",
+   "typ": "add",
+   "text": "Milch",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1797838304377
   }
  ]
 }
