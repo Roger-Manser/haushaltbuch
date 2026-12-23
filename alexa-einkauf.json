@@ -1,3 +1,12 @@
 {
- "befehle": []
+ "befehle": [
+  {
+   "id": "my0beidstud5zz",
+   "typ": "add",
+   "text": "Servietten",
+   "menge": "1",
+   "einheit": "Stk",
+   "zeit": 1798041362321
+  }
+ ]
 }
