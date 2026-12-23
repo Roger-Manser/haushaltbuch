@@ -2100,12 +2100,21 @@
         },
         {
           "datum": "2026-12-23",
-          "preis": 2.88,
-          "betrag": 5.76,
-          "menge": 2,
+          "preis": 0,
+          "betrag": 0,
+          "menge": 1,
           "einheit": "Stk",
           "typ": "ein",
           "aktion": true,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 3.39,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
           "kaufort": "Lidl"
         }
       ],
@@ -2124,7 +2133,13 @@
         },
         {
           "id": 4,
-          "menge": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-23",
+          "ablaufdatum": ""
+        },
+        {
+          "id": 19,
+          "menge": 1,
           "kaufdatum": "2026-12-23",
           "ablaufdatum": ""
         }
@@ -9431,8 +9446,8 @@
         },
         {
           "datum": "2026-12-23",
-          "preis": 2.99,
-          "betrag": 2.99,
+          "preis": 0,
+          "betrag": 0,
           "menge": 1,
           "einheit": "Stk",
           "typ": "ein",
@@ -9455,7 +9470,7 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "",
@@ -9468,12 +9483,6 @@
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782542205864_off.jpg?t=1797416690497",
       "fotoPath": "1782542205864_off.jpg",
       "packungen": [
-        {
-          "id": 13,
-          "menge": 1,
-          "kaufdatum": "2026-12-16",
-          "ablaufdatum": ""
-        },
         {
           "id": 1,
           "menge": 1,
@@ -9715,12 +9724,21 @@
         },
         {
           "datum": "2026-12-23",
-          "preis": 6.99,
-          "betrag": 6.99,
+          "preis": 0,
+          "betrag": 0,
           "menge": 1,
           "einheit": "Stk",
           "typ": "ein",
           "aktion": true,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
           "kaufort": "Lidl"
         }
       ],
@@ -10467,8 +10485,8 @@
         },
         {
           "datum": "2026-12-23",
-          "preis": 1.73,
-          "betrag": 1.73,
+          "preis": 0,
+          "betrag": 0,
           "menge": 1,
           "einheit": "Pkg",
           "typ": "ein",
@@ -14376,12 +14394,12 @@
         },
         {
           "datum": "2026-12-23",
-          "preis": 2.99,
-          "betrag": 2.99,
+          "preis": 0,
+          "betrag": 0,
           "menge": 1,
           "einheit": "Stk",
           "typ": "ein",
-          "aktion": false,
+          "aktion": true,
           "kaufort": "Lidl"
         }
       ],
@@ -18153,27 +18171,27 @@
     },
     {
       "id": 391,
-      "name": "Geschirrrspühl Tsbd",
+      "name": "Geschirrrspühl Tabs",
       "marke": "Finish",
       "kat": "Reinigung & Pflege",
       "lager": "Obergeschoss",
       "kaufort": "Lidl",
-      "menge": 2,
-      "einheit": "Stk",
+      "menge": 1,
+      "einheit": "Pkg",
       "mindest": 0,
       "barcode": "4251758437655",
       "barcodes": [],
-      "preis": 4.04,
-      "packMenge": 0,
-      "packEinheit": "",
+      "preis": 8.08,
+      "packMenge": 73,
+      "packEinheit": "Stk",
       "kaufdatum": "2026-12-23",
       "notiz": "Von Quittung erstellt",
-      "foto": "",
-      "fotoPath": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1798011477505_1000076769.webp?t=1798011593605",
+      "fotoPath": "1798011477505_1000076769.webp",
       "packungen": [
         {
           "id": 6,
-          "menge": 2,
+          "menge": 1,
           "kaufdatum": "2026-12-23",
           "ablaufdatum": ""
         }
@@ -18181,19 +18199,19 @@
       "preisHistorie": [
         {
           "datum": "2026-12-23",
-          "preis": 4.04,
-          "menge": 2,
-          "einheit": "Stk",
+          "preis": 8.08,
+          "menge": 1,
+          "einheit": "Pkg",
           "typ": "ein",
           "aktion": true,
-          "kaufort": "Lidl",
-          "betrag": 8.08
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
         "Finish Geschirrrsp.Allin1"
       ],
-      "letzteEingangHeute": "08:30"
+      "letzteEingangHeute": "08:30",
+      "ablaufdatum": ""
     },
     {
       "id": 392,
@@ -39698,7 +39716,7 @@
       "kat": "Fleisch & Fisch",
       "menge": 1,
       "einheit": "Stk",
-      "preis": 6.99,
+      "preis": 0,
       "aktion": true,
       "datum": "2026-12-23",
       "zeit": 1798010975421
@@ -39711,7 +39729,7 @@
       "kat": "Milchprodukte",
       "menge": 1,
       "einheit": "Stk",
-      "preis": 2.99,
+      "preis": 0,
       "aktion": true,
       "datum": "2026-12-23",
       "zeit": 1798010975421
@@ -39724,7 +39742,7 @@
       "kat": "Diverses",
       "menge": 1,
       "einheit": "Stk",
-      "preis": 2.99,
+      "preis": 0,
       "aktion": false,
       "datum": "2026-12-23",
       "zeit": 1798010975421
@@ -39735,9 +39753,9 @@
       "name": "Vollrahm",
       "lager": "Kühlschrank oben",
       "kat": "Milchprodukte",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Stk",
-      "preis": 2.88,
+      "preis": 0,
       "aktion": true,
       "datum": "2026-12-23",
       "zeit": 1798010975421
@@ -39754,19 +39772,6 @@
       "aktion": true,
       "datum": "2026-12-23",
       "zeit": 1798010975422
-    },
-    {
-      "t": "ein",
-      "aid": 391,
-      "name": "Geschirrrspühl Tsbd",
-      "lager": "Obergeschoss",
-      "kat": "Reinigung & Pflege",
-      "menge": 2,
-      "einheit": "Stk",
-      "preis": 4.04,
-      "aktion": false,
-      "datum": "2026-12-23",
-      "zeit": 1798011056033
     },
     {
       "t": "ein",
@@ -39854,7 +39859,7 @@
       "kat": "Gemüse & Früchte",
       "menge": 1,
       "einheit": "Pkg",
-      "preis": 1.73,
+      "preis": 0,
       "aktion": true,
       "datum": "2026-12-23",
       "zeit": 1798011111970
@@ -39936,7 +39941,33 @@
       "aktion": false,
       "datum": "2026-12-23",
       "zeit": 1798011251880
+    },
+    {
+      "t": "ein",
+      "aid": 38,
+      "name": "Vollrahm",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 3.39,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798011732189
+    },
+    {
+      "t": "aus",
+      "aid": 223,
+      "name": "Pouletbrust Minutenschnitzel",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798011811119
     }
   ],
-  "aktualisiert": "2026-12-23T07:34:18.548Z"
+  "aktualisiert": "2026-12-23T07:44:42.600Z"
 }
