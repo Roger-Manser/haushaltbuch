@@ -2158,20 +2158,27 @@
       "marke": "Big",
       "kat": "Diverses",
       "lager": "Küche",
-      "kaufort": "Migros",
-      "menge": 0,
+      "kaufort": "Denner",
+      "menge": 1,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "3086126790503",
-      "preis": 0,
-      "packMenge": 10,
+      "preis": 3.55,
+      "packMenge": 3,
       "packEinheit": "Stk",
-      "kaufdatum": "2026-06-27",
+      "kaufdatum": "2026-12-23",
       "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782557891926_1782557848003181302118987887147.jpg?t=1797416690497",
       "fotoPath": "1782557891926_1782557848003181302118987887147.jpg",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 1,
+          "menge": 1,
+          "kaufdatum": "2026-12-23",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-06-29",
@@ -2180,9 +2187,22 @@
           "einheit": "Stk",
           "typ": "aus",
           "aktion": false
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 3.55,
+          "betrag": 3.55,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Denner"
         }
       ],
-      "barcodes": []
+      "barcodes": [],
+      "alias": [
+        "Bic Feuerzeug Maxi J26"
+      ]
     },
     {
       "id": 40,
@@ -18344,6 +18364,94 @@
         "Vodka 37.5% Vol. 3-fach"
       ],
       "letzteEingangHeute": "08:33"
+    },
+    {
+      "id": 395,
+      "name": "Vuse Go Peppermint Ice avaporiser",
+      "marke": "Vuse",
+      "kat": "Suchtmittel",
+      "lager": "Obergeschoss",
+      "kaufort": "Denner",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7617800004249",
+      "barcodes": [],
+      "preis": 4.9,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-23",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1798012826564_17980128163903685588313529818799.jpg?t=1798012835319",
+      "fotoPath": "1798012826564_17980128163903685588313529818799.jpg",
+      "packungen": [
+        {
+          "id": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-23",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-23",
+          "preis": 4.9,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Denner",
+          "betrag": 4.9
+        }
+      ],
+      "quittungAliase": [
+        "Vuse Go Peppermint Ice"
+      ],
+      "letzteEingangHeute": "08:58",
+      "ablaufdatum": ""
+    },
+    {
+      "id": 396,
+      "name": "Vuse Pod Crisp Mint",
+      "marke": "Vuse",
+      "kat": "Suchtmittel",
+      "lager": "Obergeschoss",
+      "kaufort": "Denner",
+      "menge": 2,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "7612800212854",
+      "barcodes": [],
+      "preis": 5.9,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-23",
+      "notiz": "Von Quittung erstellt",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1798012847119_17980128403906686183135930868109.jpg?t=1798012854875",
+      "fotoPath": "1798012847119_17980128403906686183135930868109.jpg",
+      "packungen": [
+        {
+          "id": 3,
+          "menge": 2,
+          "kaufdatum": "2026-12-23",
+          "ablaufdatum": ""
+        }
+      ],
+      "preisHistorie": [
+        {
+          "datum": "2026-12-23",
+          "preis": 5.9,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Denner",
+          "betrag": 11.8
+        }
+      ],
+      "quittungAliase": [],
+      "letzteEingangHeute": "08:59",
+      "ablaufdatum": ""
     }
   ],
   "lagerorte": [
@@ -39967,7 +40075,46 @@
       "aktion": false,
       "datum": "2026-12-23",
       "zeit": 1798011811119
+    },
+    {
+      "t": "ein",
+      "aid": 39,
+      "name": "Big Feuerzeug",
+      "lager": "Küche",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 3.55,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798012669780
+    },
+    {
+      "t": "ein",
+      "aid": 395,
+      "name": "Vuse Go Peppermint Ice avaporiser",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 4.9,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798012725183
+    },
+    {
+      "t": "ein",
+      "aid": 396,
+      "name": "Vuse Pod Crisp Mint",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 5.9,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798012763582
     }
   ],
-  "aktualisiert": "2026-12-23T07:44:42.600Z"
+  "aktualisiert": "2026-12-23T08:01:34.924Z"
 }
