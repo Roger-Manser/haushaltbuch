@@ -2940,15 +2940,6 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
-        },
-        {
-          "datum": "2026-12-23",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
-          "kaufort": "Lidl"
         }
       ],
       "packungen": [
@@ -8744,7 +8735,7 @@
       "kat": "Süsswaren",
       "lager": "Vorratsschrank",
       "kaufort": "Spar",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "0028190006176",
@@ -8766,16 +8757,18 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Spar"
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Spar"
         }
       ],
-      "packungen": [
-        {
-          "id": 22,
-          "menge": 1,
-          "kaufdatum": "2026-08-13",
-          "ablaufdatum": ""
-        }
-      ]
+      "packungen": []
     },
     {
       "id": 212,
@@ -9514,15 +9507,6 @@
           "einheit": "Stk",
           "typ": "ein",
           "aktion": true,
-          "kaufort": "Lidl"
-        },
-        {
-          "datum": "2026-12-23",
-          "preis": 0,
-          "menge": 1,
-          "einheit": "Stk",
-          "typ": "aus",
-          "aktion": false,
           "kaufort": "Lidl"
         },
         {
@@ -11953,7 +11937,7 @@
       "kat": "Gewürze & Saucen",
       "lager": "Kühlschrank oben",
       "kaufort": "Coop",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Tube",
       "mindest": 0,
       "barcode": "8445290686015",
@@ -11975,16 +11959,18 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Tube",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Coop"
         }
       ],
-      "packungen": [
-        {
-          "id": 2,
-          "menge": 1,
-          "kaufdatum": "2026-08-21",
-          "ablaufdatum": "2027-06-08"
-        }
-      ]
+      "packungen": []
     },
     {
       "id": 264,
@@ -13236,7 +13222,7 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "20379780",
@@ -13258,17 +13244,19 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": ""
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "letzteEingangHeute": "16:13",
-      "packungen": [
-        {
-          "id": 6,
-          "menge": 1,
-          "kaufdatum": "2026-09-17",
-          "ablaufdatum": "2026-12-22"
-        }
-      ],
+      "packungen": [],
       "alias": [
         "Strolghino-Salami Stück"
       ]
@@ -13280,7 +13268,7 @@
       "kat": "Fleisch & Fisch",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Pkg",
       "mindest": 0,
       "barcode": "4056489455608",
@@ -13302,17 +13290,19 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": ""
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "letzteEingangHeute": "16:14",
-      "packungen": [
-        {
-          "id": 7,
-          "menge": 1,
-          "kaufdatum": "2026-09-17",
-          "ablaufdatum": "2026-11-13"
-        }
-      ]
+      "packungen": []
     },
     {
       "id": 291,
@@ -13962,7 +13952,7 @@
       "marke": "Emmi",
       "kat": "Milchprodukte",
       "lager": "Vorratsschrank",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Pkg",
       "mindest": 1,
       "barcode": "7613404535318",
@@ -13974,14 +13964,7 @@
       "fotoPath": "1794634800911_off.jpg",
       "packMenge": 1000,
       "packEinheit": "ml",
-      "packungen": [
-        {
-          "id": 2,
-          "menge": 1,
-          "kaufdatum": "2026-11-14",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "alias": [
         "Valflora Vollmilch 1l"
       ],
@@ -13994,6 +13977,15 @@
           "menge": 1,
           "einheit": "l",
           "typ": "ein",
+          "aktion": false,
+          "kaufort": "Migros"
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "aus",
           "aktion": false,
           "kaufort": "Migros"
         }
@@ -14556,7 +14548,7 @@
       "kat": "Gemüse & Früchte",
       "lager": "Kühlschrank oben",
       "kaufort": "Spar",
-      "menge": 1,
+      "menge": 0,
       "einheit": "kg",
       "mindest": 0,
       "barcode": "2200394004006",
@@ -14568,14 +14560,7 @@
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1792824341173_1000072646.jpg?t=1797416690497",
       "fotoPath": "1792824341173_1000072646.jpg",
-      "packungen": [
-        {
-          "id": 1,
-          "menge": 1,
-          "kaufdatum": "2026-10-24",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "preisHistorie": [
         {
           "datum": "2026-10-24",
@@ -14583,6 +14568,15 @@
           "menge": 0.73,
           "einheit": "kg",
           "typ": "ein",
+          "aktion": false,
+          "kaufort": "Spar"
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 5.5,
+          "menge": 1,
+          "einheit": "kg",
+          "typ": "aus",
           "aktion": false,
           "kaufort": "Spar"
         }
@@ -15410,7 +15404,7 @@
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "4056489098591",
@@ -15422,14 +15416,7 @@
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/405/648/909/8591/front_en.123.400.jpg",
       "fotoPath": "",
-      "packungen": [
-        {
-          "id": 7,
-          "menge": 1,
-          "kaufdatum": "2026-11-05",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "preisHistorie": [
         {
           "datum": "2026-11-05",
@@ -15456,6 +15443,15 @@
           "menge": 1,
           "einheit": "Stk",
           "typ": "ein",
+          "aktion": false,
+          "kaufort": "Lidl"
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
           "aktion": false,
           "kaufort": "Lidl"
         }
@@ -15989,7 +15985,7 @@
       "kat": "Milchprodukte",
       "lager": "Kühlschrank oben",
       "kaufort": "Lidl",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "4335619473966",
@@ -16001,14 +15997,7 @@
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1794655421697_1000073964.jpg?t=1797416690497",
       "fotoPath": "1794655421697_1000073964.jpg",
-      "packungen": [
-        {
-          "id": 19,
-          "menge": 1,
-          "kaufdatum": "2026-11-14",
-          "ablaufdatum": ""
-        }
-      ],
+      "packungen": [],
       "preisHistorie": [
         {
           "datum": "2026-11-14",
@@ -16019,6 +16008,15 @@
           "aktion": false,
           "kaufort": "Lidl",
           "betrag": 2.99
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Lidl"
         }
       ],
       "quittungAliase": [
@@ -18779,7 +18777,7 @@
       "kat": "Konserven & Trockenware",
       "lager": "Obergeschoss",
       "kaufort": "Topcc",
-      "menge": 1,
+      "menge": 0,
       "einheit": "Dose",
       "mindest": 0,
       "barcode": "",
@@ -18810,17 +18808,19 @@
           "typ": "ein",
           "aktion": false,
           "kaufort": "Topcc"
+        },
+        {
+          "datum": "2026-12-23",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Dose",
+          "typ": "aus",
+          "aktion": false,
+          "kaufort": "Topcc"
         }
       ],
       "letzteEingangHeute": "12:55",
-      "packungen": [
-        {
-          "id": 6,
-          "menge": 1,
-          "kaufdatum": "2026-12-17",
-          "ablaufdatum": ""
-        }
-      ]
+      "packungen": []
     }
   ],
   "lagerorte": [
@@ -18912,6 +18912,13 @@
       "menge": "1",
       "einheit": "Stk",
       "checked": false
+    },
+    {
+      "id": 1798027206104.6367,
+      "text": "Mayonnaise",
+      "menge": "2",
+      "einheit": "Stk",
+      "checked": false
     }
   ],
   "einkaufOverrides": {
@@ -18928,96 +18935,7 @@
     }
   },
   "grundzutaten": null,
-  "auslagen": [
-    {
-      "id": "aumy0265f81",
-      "datum": "2026-12-17",
-      "geschaeft": "Topcc",
-      "person": "Silvia Waldburger",
-      "name": "PRESIDENT CARRE GOURMET 200g (Art. 006081000)",
-      "betrag": 3.25,
-      "art": "ganz",
-      "bezahlt": false,
-      "q": 1798025803142
-    },
-    {
-      "id": "aumy0265f82",
-      "datum": "2026-12-17",
-      "geschaeft": "Topcc",
-      "person": "Silvia Waldburger",
-      "name": "KALBSHUFT FILET kg (Art. 096392000)",
-      "betrag": 21.51,
-      "art": "ganz",
-      "bezahlt": false,
-      "q": 1798025803142
-    },
-    {
-      "id": "aumy0265f84",
-      "datum": "2026-12-17",
-      "geschaeft": "Topcc",
-      "person": "Silvia Waldburger",
-      "name": "FAMILIA BODY BALANCE HEIDELB & PEKAN 600g (Art. 085051000)",
-      "betrag": 6.67,
-      "art": "halb",
-      "bezahlt": false,
-      "q": 1798025803142
-    },
-    {
-      "id": "aumy0265f85",
-      "datum": "2026-12-17",
-      "geschaeft": "Topcc",
-      "person": "Silvia Waldburger",
-      "name": "BARILLA SPAGHETTI NR. 5 500g (Art. 065321000)",
-      "betrag": 2.58,
-      "art": "ganz",
-      "bezahlt": false,
-      "q": 1798025803142
-    },
-    {
-      "id": "aumy0265f86",
-      "datum": "2026-12-17",
-      "geschaeft": "Topcc",
-      "person": "Silvia Waldburger",
-      "name": "HERO EIER RAVIOLI 430g (Art. 051660000)",
-      "betrag": 3.35,
-      "art": "ganz",
-      "bezahlt": false,
-      "q": 1798025803142
-    },
-    {
-      "id": "aumy0265f87",
-      "datum": "2026-12-17",
-      "geschaeft": "Topcc",
-      "person": "Silvia Waldburger",
-      "name": "HOLDERHOF OEPFELMUES 360g (Art. 082928000)",
-      "betrag": 1.8,
-      "art": "ganz",
-      "bezahlt": false,
-      "q": 1798025803142
-    },
-    {
-      "id": "aumy0265f88",
-      "datum": "2026-12-17",
-      "geschaeft": "Topcc",
-      "person": "Silvia Waldburger",
-      "name": "SAMBAL OELEK AVOPRI 750g (Art. 046174000)",
-      "betrag": 5.08,
-      "art": "ganz",
-      "bezahlt": false,
-      "q": 1798025803142
-    },
-    {
-      "id": "aumy0265f811",
-      "datum": "2026-12-17",
-      "geschaeft": "Topcc",
-      "person": "Silvia Waldburger",
-      "name": "TAFELSALZ JODHALTIG JURA-SEL 500g (Art. 015657000)",
-      "betrag": 0.86,
-      "art": "ganz",
-      "bezahlt": false,
-      "q": 1798025803142
-    }
-  ],
+  "auslagen": [],
   "log": [
     {
       "t": "ein",
@@ -40952,19 +40870,6 @@
     },
     {
       "t": "aus",
-      "aid": 53,
-      "name": "Mayonaise",
-      "lager": "Kühlschrank oben",
-      "kat": "Gewürze & Saucen",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-23",
-      "zeit": 1798025578344
-    },
-    {
-      "t": "aus",
       "aid": 222,
       "name": "Mozzarella Stange",
       "lager": "Kühlschrank oben",
@@ -40975,19 +40880,6 @@
       "aktion": false,
       "datum": "2026-12-23",
       "zeit": 1798025583470
-    },
-    {
-      "t": "aus",
-      "aid": 222,
-      "name": "Mozzarella Stange",
-      "lager": "Kühlschrank oben",
-      "kat": "Milchprodukte",
-      "menge": 1,
-      "einheit": "Stk",
-      "preis": 0,
-      "aktion": false,
-      "datum": "2026-12-23",
-      "zeit": 1798025584769
     },
     {
       "t": "aus",
@@ -41183,7 +41075,355 @@
       "aktion": false,
       "datum": "2026-12-23",
       "zeit": 1798026916518
+    },
+    {
+      "aid": 14,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 15,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 33,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 38,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 53,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Gewürze & Saucen",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 63,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Backwaren & Brot",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 135,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": false,
+      "kaufort": "Landi"
+    },
+    {
+      "aid": 222,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 261,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 268,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 269,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 291,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 340,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Denner"
+    },
+    {
+      "aid": 355,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 397,
+      "d": "2026-12-17",
+      "m": 2.204,
+      "p": 6.4,
+      "t": "ein",
+      "e": "kg",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Topcc"
+    },
+    {
+      "aid": 398,
+      "d": "2026-12-17",
+      "m": 1.932,
+      "p": 129.65,
+      "t": "ein",
+      "e": "kg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Topcc"
+    },
+    {
+      "aid": 399,
+      "d": "2026-12-17",
+      "m": 2,
+      "p": 6.85,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": "Topcc"
+    },
+    {
+      "aid": 400,
+      "d": "2026-12-17",
+      "m": 1,
+      "p": 11.03,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Gewürze & Saucen",
+      "aktion": false,
+      "kaufort": "Topcc"
+    },
+    {
+      "aid": 401,
+      "d": "2026-12-17",
+      "m": 1,
+      "p": 9.62,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Reinigung & Pflege",
+      "aktion": false,
+      "kaufort": "Topcc"
+    },
+    {
+      "aid": 402,
+      "d": "2026-12-17",
+      "m": 1,
+      "p": 12.83,
+      "t": "ein",
+      "e": "Dose",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": "Topcc"
+    },
+    {
+      "aid": 402,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 12.83,
+      "t": "ein",
+      "e": "Dose",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": "Topcc"
+    },
+    {
+      "t": "aus",
+      "aid": 402,
+      "name": "Ananas Scheiben",
+      "lager": "Obergeschoss",
+      "kat": "Konserven & Trockenware",
+      "menge": 1,
+      "einheit": "Dose",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027276421
+    },
+    {
+      "t": "aus",
+      "aid": 343,
+      "name": "Gruyère AOP mild Käse",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027357947
+    },
+    {
+      "t": "aus",
+      "aid": 1,
+      "name": "Vollmilch 3.5%",
+      "lager": "Vorratsschrank",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027371801
+    },
+    {
+      "t": "aus",
+      "aid": 333,
+      "name": "Mascarpone",
+      "lager": "Kühlschrank oben",
+      "kat": "Milchprodukte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027376260
+    },
+    {
+      "t": "aus",
+      "aid": 315,
+      "name": "SELLERIEKNOLLEN",
+      "lager": "Kühlschrank oben",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "kg",
+      "preis": 5.5,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027392375
+    },
+    {
+      "t": "aus",
+      "aid": 290,
+      "name": "mini cabanosa",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027406754
+    },
+    {
+      "t": "aus",
+      "aid": 289,
+      "name": "Strolghino Salami",
+      "lager": "Kühlschrank oben",
+      "kat": "Fleisch & Fisch",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027413370
+    },
+    {
+      "t": "aus",
+      "aid": 263,
+      "name": "Ketchup & mayo",
+      "lager": "Kühlschrank oben",
+      "kat": "Gewürze & Saucen",
+      "menge": 1,
+      "einheit": "Tube",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027435395
+    },
+    {
+      "t": "aus",
+      "aid": 211,
+      "name": "PopCorn",
+      "lager": "Vorratsschrank",
+      "kat": "Süsswaren",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-23",
+      "zeit": 1798027453099
     }
   ],
-  "aktualisiert": "2026-12-23T11:59:10.276Z"
+  "aktualisiert": "2026-12-23T12:04:47.843Z"
 }
