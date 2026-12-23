@@ -1,28 +1,3 @@
 {
- "befehle": [
-  {
-   "id": "mxt9yr0b2vpeew",
-   "typ": "add",
-   "text": "Vodka",
-   "menge": "1",
-   "einheit": "Stk",
-   "zeit": 1797615684155
-  },
-  {
-   "id": "mxvn1q40y5mksk",
-   "typ": "add",
-   "text": "Feuerzeug",
-   "menge": "1",
-   "einheit": "Stk",
-   "zeit": 1797758590321
-  },
-  {
-   "id": "mxwyi9vdhwcpcn",
-   "typ": "add",
-   "text": "Milch",
-   "menge": "1",
-   "einheit": "Stk",
-   "zeit": 1797838304377
-  }
- ]
+ "befehle": []
 }
