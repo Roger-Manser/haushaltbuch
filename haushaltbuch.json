@@ -41423,7 +41423,106 @@
       "aktion": false,
       "datum": "2026-12-23",
       "zeit": 1798027453099
+    },
+    {
+      "aid": 211,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Süsswaren",
+      "aktion": false,
+      "kaufort": "Spar"
+    },
+    {
+      "aid": 263,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Tube",
+      "k": "Gewürze & Saucen",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 289,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 290,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Fleisch & Fisch",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 1,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Pkg",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Migros"
+    },
+    {
+      "aid": 315,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 5.5,
+      "t": "aus",
+      "e": "kg",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Spar"
+    },
+    {
+      "aid": 333,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 343,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Milchprodukte",
+      "aktion": false,
+      "kaufort": "Lidl"
+    },
+    {
+      "aid": 402,
+      "d": "2026-12-23",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Dose",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": "Topcc"
     }
   ],
-  "aktualisiert": "2026-12-23T12:04:47.843Z"
+  "aktualisiert": "2026-12-23T14:25:28.809Z"
 }
