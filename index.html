@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.86 — «Für andere»: Quittungspositionen abtrennen/teilen, Auslagen-Liste -->
+<!-- HAUSHALTBUCH v23.87 — Sortierung nach Bestand: bei Gleichstand neuestes Kaufdatum zuerst -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.86"/>
+<meta name="app-version" content="23.87"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.86";
+const APP_VERSION="23.87";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.87',d:'23.12.2026',items:['✅ Sortierung «Nach Bestand»: bei gleichem Bestand zuerst der Artikel mit dem neuesten Einkaufsdatum']},
   {v:'23.86',d:'23.12.2026',items:['👤 NEU: «Für andere» – nach dem Quittungsscan pro Position: Meins / Für andere / ½ Teilen','✅ «Für andere» wird nicht ins Lager gebucht, «½ Teilen» normal gebucht (Hälfte auf Auslagen-Liste)','📋 Einstellungen → Auslagen: offene Beträge pro Person, bezahlt abhaken, manuell erfassen','✅ Quittungs-Abgleich rechnet Positionen für andere mit, Auslagen werden mit GitHub synchronisiert']},
   {v:'23.85',d:'16.12.2026',items:['🔗 Rezepte: fehlende Zutat antippen (Liste: «… fehlt 🔗», Detail: «🔗 zuordnen») und einem Lager-Artikel zuordnen','∞ Im Zuordnungs-Dialog: «Immer vorhanden» für Zutaten, die man immer daheim hat','📋 Detailansicht zeigt jetzt pro Zutat ✓ / ✗ / ∞','🔎 Zuordnungs-Dialog schlägt Artikel mit ähnlichem Namen zuerst vor']},
   {v:'23.84',d:'16.12.2026',items:['🥚 Rezepte: Eigelb/Eiweiss ↔ Eier, Milch ↔ Vollmilch, Rahm ↔ Halbrahm/Vollrahm, Frühstückspeck ↔ Bratspeck','➖ «Risottoreis» findet «Risotto-Reis» (Bindestriche egal)','🍳 Zubereitungswörter (gerieben, steif geschlagen, gewürfelt …) werden beim Vergleich ignoriert']},
@@ -2738,7 +2739,7 @@ function renderLager(){
       if(e==='g'||e==='ml')return m/1000;
       return m;
     };
-    fil=[...fil].sort((a,b)=>(sortDirBestand?bestNorm(b)-bestNorm(a):bestNorm(a)-bestNorm(b))||a.name.localeCompare(b.name,'de'));
+    fil=[...fil].sort((a,b)=>(sortDirBestand?bestNorm(b)-bestNorm(a):bestNorm(a)-bestNorm(b))||String(b.kaufdatum||'').localeCompare(String(a.kaufdatum||''))||a.name.localeCompare(b.name,'de'));
   }
 
   // Gruppierung für sortMode='neu': nach Datum + Einkaufsort
