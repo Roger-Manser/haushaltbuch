@@ -14089,7 +14089,7 @@
       "kat": "Suchtmittel",
       "lager": "Küche",
       "kaufort": "Volg",
-      "menge": 0,
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "7623900204786",
@@ -14097,11 +14097,18 @@
       "preis": 9,
       "packMenge": 0,
       "packEinheit": "dl",
-      "kaufdatum": "2026-12-20",
+      "kaufdatum": "2026-12-24",
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1792329302121_1000072419.png?t=1797416690497",
       "fotoPath": "1792329302121_1000072419.png",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 1,
+          "menge": 2,
+          "kaufdatum": "2026-12-24",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-10-18",
@@ -14181,6 +14188,15 @@
           "menge": 1,
           "einheit": "Stk",
           "typ": "aus",
+          "aktion": false,
+          "kaufort": "Volg"
+        },
+        {
+          "datum": "2026-12-24",
+          "preis": 9,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
           "aktion": false,
           "kaufort": "Volg"
         }
@@ -18926,9 +18942,21 @@
       "menge": "1",
       "einheit": "Stk",
       "checked": false
+    },
+    {
+      "id": 1798043959389,
+      "text": "Servietten",
+      "menge": "1",
+      "einheit": "Stk",
+      "checked": false,
+      "quelle": "alexa",
+      "alexaId": "my0beidstud5zz"
     }
   ],
   "einkaufOverrides": {
+    "1": {
+      "ausgeblendet": true
+    },
     "3": {
       "ausgeblendet": true,
       "ausgeblendetMenge": 0,
@@ -41529,7 +41557,20 @@
       "k": "Konserven & Trockenware",
       "aktion": false,
       "kaufort": "Topcc"
+    },
+    {
+      "t": "ein",
+      "aid": 306,
+      "name": "Chesterfield Original Box",
+      "lager": "Küche",
+      "kat": "Suchtmittel",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 9,
+      "aktion": false,
+      "datum": "2026-12-24",
+      "zeit": 1798116555832
     }
   ],
-  "aktualisiert": "2026-12-23T14:25:48.452Z"
+  "aktualisiert": "2026-12-24T12:49:39.082Z"
 }
