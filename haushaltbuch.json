@@ -708,22 +708,22 @@
       "marke": "Mutti",
       "kat": "Gemüse & Früchte",
       "lager": "Schlof",
-      "menge": 3,
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 1,
-      "barcode": "8005110630408",
+      "barcode": "8005110002083",
       "preis": 2.35,
       "packMenge": 400,
       "packEinheit": "g",
       "kaufdatum": "2026-11-26",
-      "ablaufdatum": "2028-10-01",
+      "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1782210233689_off.jpg?t=1797416690497",
       "fotoPath": "1782210233689_off.jpg",
       "packungen": [
         {
           "id": 7,
-          "menge": 3,
+          "menge": 2,
           "kaufdatum": "2026-11-27",
           "ablaufdatum": ""
         }
@@ -764,12 +764,30 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-11-26",
+          "preis": 2.35,
+          "menge": 3,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-12-24",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false
         }
       ],
       "alias": [
         "Mutti Passata di Toskana"
       ],
-      "kaufort": "Coop"
+      "kaufort": "Coop",
+      "barcodes": []
     },
     {
       "id": 15,
@@ -777,7 +795,7 @@
       "marke": "Barilla",
       "kat": "Konserven & Trockenware",
       "lager": "Schlof",
-      "menge": 2,
+      "menge": 1,
       "einheit": "Stk",
       "mindest": 1,
       "barcode": "8076809585194",
@@ -881,12 +899,20 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-12-24",
+          "preis": 0,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "aus",
+          "aktion": false
         }
       ],
       "packungen": [
         {
           "id": 4,
-          "menge": 2,
+          "menge": 1,
           "kaufdatum": "2026-11-27",
           "ablaufdatum": ""
         }
@@ -18837,6 +18863,88 @@
       ],
       "letzteEingangHeute": "12:55",
       "packungen": []
+    },
+    {
+      "id": 403,
+      "name": "Bratpfanne 28 cm",
+      "marke": "IKEA 365+",
+      "kat": "Diverses",
+      "lager": "Küche",
+      "kaufort": "Ikea",
+      "menge": 1,
+      "einheit": "Stk",
+      "mindest": 0,
+      "barcode": "",
+      "barcodes": [],
+      "preis": 14.95,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-24",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1798116744037_17981167279503406631776973699371.jpg?t=1798116790430",
+      "fotoPath": "1798116744037_17981167279503406631776973699371.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-24",
+          "preis": 14.95,
+          "menge": 1,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Ikea"
+        }
+      ],
+      "letzteEingangHeute": "13:53",
+      "packungen": [
+        {
+          "id": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-24",
+          "ablaufdatum": ""
+        }
+      ]
+    },
+    {
+      "id": 404,
+      "name": "Fantastisk Papierservietten rot",
+      "marke": "IKEA",
+      "kat": "Reinigung & Pflege",
+      "lager": "Obergeschoss",
+      "kaufort": "Ikea",
+      "menge": 1,
+      "einheit": "Pkg",
+      "mindest": 0,
+      "barcode": "",
+      "barcodes": [],
+      "preis": 1.5,
+      "packMenge": 0,
+      "packEinheit": "dl",
+      "kaufdatum": "2026-12-24",
+      "ablaufdatum": "",
+      "notiz": "",
+      "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1798116810670_17981168018827846237387960767572.jpg?t=1798116851767",
+      "fotoPath": "1798116810670_17981168018827846237387960767572.jpg",
+      "preisHistorie": [
+        {
+          "datum": "2026-12-24",
+          "preis": 1.5,
+          "menge": 1,
+          "einheit": "Pkg",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Ikea"
+        }
+      ],
+      "letzteEingangHeute": "13:54",
+      "packungen": [
+        {
+          "id": 4,
+          "menge": 1,
+          "kaufdatum": "2026-12-24",
+          "ablaufdatum": ""
+        }
+      ]
     }
   ],
   "lagerorte": [
@@ -18906,7 +19014,8 @@
     "Wellauer",
     "Schäfli Steinegg",
     "Berg-Käserei Gais AG",
-    "Topcc"
+    "Topcc",
+    "Ikea"
   ],
   "geschaefteOhneRundung": [
     "Lidl",
@@ -41570,7 +41679,125 @@
       "aktion": false,
       "datum": "2026-12-24",
       "zeit": 1798116555832
+    },
+    {
+      "t": "ein",
+      "aid": 403,
+      "name": "Bratpfanne 28 cm",
+      "lager": "Küche",
+      "kat": "Diverses",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 14.95,
+      "aktion": false,
+      "datum": "2026-12-24",
+      "zeit": 1798116790432
+    },
+    {
+      "t": "ein",
+      "aid": 404,
+      "name": "Fantastisk Papierservietten rot",
+      "lager": "Obergeschoss",
+      "kat": "Reinigung & Pflege",
+      "menge": 1,
+      "einheit": "Pkg",
+      "preis": 1.5,
+      "aktion": false,
+      "datum": "2026-12-24",
+      "zeit": 1798116881513
+    },
+    {
+      "t": "aus",
+      "aid": 14,
+      "name": "Passata 400g Mutti",
+      "lager": "Schlof",
+      "kat": "Gemüse & Früchte",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-24",
+      "zeit": 1798125911885
+    },
+    {
+      "t": "aus",
+      "aid": 15,
+      "name": "Barilla Al Bronzo Spaghetti Al Bronzo 500g",
+      "lager": "Schlof",
+      "kat": "Konserven & Trockenware",
+      "menge": 1,
+      "einheit": "Stk",
+      "preis": 0,
+      "aktion": false,
+      "datum": "2026-12-24",
+      "zeit": 1798125924121
+    },
+    {
+      "aid": 14,
+      "d": "2026-11-26",
+      "m": 3,
+      "p": 2.35,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": "Coop"
+    },
+    {
+      "aid": 14,
+      "d": "2026-12-24",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Gemüse & Früchte",
+      "aktion": false,
+      "kaufort": ""
+    },
+    {
+      "aid": 15,
+      "d": "2026-12-24",
+      "m": 1,
+      "p": 0,
+      "t": "aus",
+      "e": "Stk",
+      "k": "Konserven & Trockenware",
+      "aktion": false,
+      "kaufort": ""
+    },
+    {
+      "aid": 306,
+      "d": "2026-12-24",
+      "m": 2,
+      "p": 9,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Suchtmittel",
+      "aktion": false,
+      "kaufort": "Volg"
+    },
+    {
+      "aid": 403,
+      "d": "2026-12-24",
+      "m": 1,
+      "p": 14.95,
+      "t": "ein",
+      "e": "Stk",
+      "k": "Diverses",
+      "aktion": false,
+      "kaufort": "Ikea"
+    },
+    {
+      "aid": 404,
+      "d": "2026-12-24",
+      "m": 1,
+      "p": 1.5,
+      "t": "ein",
+      "e": "Pkg",
+      "k": "Reinigung & Pflege",
+      "aktion": false,
+      "kaufort": "Ikea"
     }
   ],
-  "aktualisiert": "2026-12-24T12:49:39.082Z"
+  "aktualisiert": "2026-12-24T15:25:58.952Z"
 }
