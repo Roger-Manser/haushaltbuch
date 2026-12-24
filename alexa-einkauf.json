@@ -1,12 +1,3 @@
 {
- "befehle": [
-  {
-   "id": "my1puahzux275o",
-   "typ": "add",
-   "text": "Basada",
-   "menge": "1",
-   "einheit": "Stk",
-   "zeit": 1798126079399
-  }
- ]
+ "befehle": []
 }
