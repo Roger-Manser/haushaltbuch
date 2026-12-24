@@ -19060,6 +19060,15 @@
       "checked": false,
       "quelle": "alexa",
       "alexaId": "my0beidstud5zz"
+    },
+    {
+      "id": 1798126086799,
+      "text": "Basada",
+      "menge": "1",
+      "einheit": "Stk",
+      "checked": false,
+      "quelle": "alexa",
+      "alexaId": "my1puahzux275o"
     }
   ],
   "einkaufOverrides": {
@@ -41799,5 +41808,5 @@
       "kaufort": "Ikea"
     }
   ],
-  "aktualisiert": "2026-12-24T15:27:38.965Z"
+  "aktualisiert": "2026-12-24T15:28:06.065Z"
 }
