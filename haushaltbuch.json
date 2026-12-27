@@ -4021,10 +4021,10 @@
       "barcode": "7610071221063",
       "barcodes": [],
       "preis": 4.95,
-      "packMenge": 0,
-      "packEinheit": "dl",
+      "packMenge": 38,
+      "packEinheit": "g",
       "kaufdatum": "2026-11-26",
-      "ablaufdatum": "2029-04-08",
+      "ablaufdatum": "",
       "notiz": "",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1783260709238_off.jpg?t=1797416690497",
       "fotoPath": "1783260709238_off.jpg",
@@ -4079,6 +4079,15 @@
           "einheit": "Stk",
           "typ": "ein",
           "aktion": true,
+          "kaufort": "Coop"
+        },
+        {
+          "datum": "2026-11-26",
+          "preis": 4.95,
+          "menge": 5,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
           "kaufort": "Coop"
         }
       ],
@@ -19069,6 +19078,15 @@
       "checked": false,
       "quelle": "alexa",
       "alexaId": "my1puahzux275o"
+    },
+    {
+      "id": 1798368225692,
+      "text": "Deodorant",
+      "menge": "1",
+      "einheit": "Stk",
+      "checked": false,
+      "quelle": "alexa",
+      "alexaId": "my5cg0r3g89eh1"
     }
   ],
   "einkaufOverrides": {
@@ -41808,5 +41826,5 @@
       "kaufort": "Ikea"
     }
   ],
-  "aktualisiert": "2026-12-24T15:28:06.065Z"
+  "aktualisiert": "2026-12-27T10:45:36.068Z"
 }
