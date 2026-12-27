@@ -1,4 +1,4 @@
-<!-- HAUSHALTBUCH v23.87 — Sortierung nach Bestand: bei Gleichstand neuestes Kaufdatum zuerst -->
+<!-- HAUSHALTBUCH v23.88 — Quittung mit anderem Datum: nachfragen, welches Datum geloggt wird -->
 <!DOCTYPE html>
 <html lang="de-CH">
 <head>
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Haushaltbuch"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="theme-color" content="#2563EB"/>
-<meta name="app-version" content="23.87"/>
+<meta name="app-version" content="23.88"/>
 <!-- CACHE BUST v2340 -->
 <link rel="manifest" href="manifest.json?v=2340"/>
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png"/>
@@ -573,7 +573,7 @@ globe:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" style="width:17p
 xc:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="width:15px;height:15px;stroke:currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
 };
 const LMAP={Kuehlschrank:I.snow,Gefrierschrank:I.freeze,Vorratsschrank:I.archive,Keller:I.house,Kueche:I.soup};
-const APP_VERSION="23.87";
+const APP_VERSION="23.88";
 
 // Globaler Error Handler für diagnostische Zwecke
 window.addEventListener('error', (event) => {
@@ -586,6 +586,7 @@ window.addEventListener('unhandledrejection', (event) => {
 
 /* ── Versionshistorie ─────────────────────────────────────────────── */
 const VERSION_HISTORY=[
+  {v:'23.88',d:'27.12.2026',items:['📅 Quittung mit anderem Datum als heute: App fragt, ob Quittungsdatum oder heutiges Datum gespeichert wird','✅ Gewähltes Datum gilt für Packung, Kaufdatum, Preisverlauf und Verlauf (Log) aller Positionen dieses Einkaufs']},
   {v:'23.87',d:'23.12.2026',items:['✅ Sortierung «Nach Bestand»: bei gleichem Bestand zuerst der Artikel mit dem neuesten Einkaufsdatum']},
   {v:'23.86',d:'23.12.2026',items:['👤 NEU: «Für andere» – nach dem Quittungsscan pro Position: Meins / Für andere / ½ Teilen','✅ «Für andere» wird nicht ins Lager gebucht, «½ Teilen» normal gebucht (Hälfte auf Auslagen-Liste)','📋 Einstellungen → Auslagen: offene Beträge pro Person, bezahlt abhaken, manuell erfassen','✅ Quittungs-Abgleich rechnet Positionen für andere mit, Auslagen werden mit GitHub synchronisiert']},
   {v:'23.85',d:'16.12.2026',items:['🔗 Rezepte: fehlende Zutat antippen (Liste: «… fehlt 🔗», Detail: «🔗 zuordnen») und einem Lager-Artikel zuordnen','∞ Im Zuordnungs-Dialog: «Immer vorhanden» für Zutaten, die man immer daheim hat','📋 Detailansicht zeigt jetzt pro Zutat ✓ / ✗ / ∞','🔎 Zuordnungs-Dialog schlägt Artikel mit ähnlichem Namen zuerst vor']},
@@ -1440,16 +1441,17 @@ function saveL(){
   dirty=true;localStorage.setItem('hb_dirty','1');sdot('dt');
 }
 function saveGH(){try{localStorage.setItem('hbgh',JSON.stringify(gh));}catch(e){};}
-function addLogEntry(type,artikelId,name,lager,kat,menge,einheit,preis,aktion,skipHistorie){
+function addLogEntry(type,artikelId,name,lager,kat,menge,einheit,preis,aktion,skipHistorie,datumOverride){
   if(!S.log)S.log=[];
-  S.log.push({t:type,aid:artikelId,name,lager,kat,menge,einheit,preis:preis||0,aktion:aktion||false,datum:todayISO(),zeit:Date.now()});
+  const _d=datumOverride||todayISO(); // v23.88: Quittungsdatum statt Scan-Datum
+  S.log.push({t:type,aid:artikelId,name,lager,kat,menge,einheit,preis:preis||0,aktion:aktion||false,datum:_d,zeit:Date.now()});
   if(S.log.length>2000)S.log=S.log.slice(-2000);
   // preisHistorie nur schreiben wenn nicht schon manuell gemacht (skipHistorie=true)
   if(!skipHistorie){
     const a=S.a.find(x=>x.id===artikelId);
     if(a){
       if(!a.preisHistorie)a.preisHistorie=[];
-      a.preisHistorie.push({datum:todayISO(),preis:preis||0,menge,einheit:einheit||'Stk',typ:type,aktion:aktion||false,kaufort:a.kaufort||''});
+      a.preisHistorie.push({datum:_d,preis:preis||0,menge,einheit:einheit||'Stk',typ:type,aktion:aktion||false,kaufort:a.kaufort||''});
       if(type==='ein'&&menge>0){
         const now=new Date();
         a.letzteEingangHeute=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
@@ -10443,6 +10445,9 @@ function umEnsureGeschaeft(name){
   return true;
 }
 
+// v23.88: Buchungsdatum = Quittungsdatum (falls erkannt/gewählt), sonst heute
+function umBuchDatum(){return (barcodeEinkaufState&&barcodeEinkaufState.quittungDatum)||todayISO();}
+
 // v23.86: «Für andere» – Positionen einer Quittung abtrennen / 50:50 teilen
 function auslagePersonen(){
   const set=[];(S.auslagen||[]).forEach(x=>{if(x.person&&!set.includes(x.person))set.push(x.person);});
@@ -10613,7 +10618,7 @@ function umBucheQuittungsPosition(ka){
     return false;
   }
   const { menge, einzelpreis } = umQuittungsWerte(ka, a.einheit);
-  const datum = todayISO();
+  const datum = umBuchDatum();
   const kaufort = barcodeEinkaufState.geschaeft || '';
   ensurePackungen(a);
   a.packungen.push({ id: newPackId(), menge, kaufdatum: datum, ablaufdatum: '' });
@@ -10624,7 +10629,7 @@ function umBucheQuittungsPosition(ka){
   const istAktion = Number(ka.rabatt) > 0; // v23.6: Rabatt auf Quittung = Aktion
   a.preisHistorie.push({ datum, preis: einzelpreis, betrag: umQuittungsWerte(ka, a.einheit).total, menge, einheit: a.einheit || 'Stk', typ: 'ein', aktion: istAktion, kaufort });
   if (einzelpreis > 0 && !istAktion) a.preis = einzelpreis; // Aktionspreis wird nicht Standardpreis
-  addLogEntry('ein', a.id, a.name, a.lager, a.kat, menge, a.einheit || 'Stk', einzelpreis, istAktion, true);
+  addLogEntry('ein', a.id, a.name, a.lager, a.kat, menge, a.einheit || 'Stk', einzelpreis, istAktion, true, datum);
   ka.gebucht = true;
   ka.warehouseArticle = a;
   console.log('[Buchung] ' + a.name + ' +' + menge + ' @ CHF ' + einzelpreis + ' (' + kaufort + ')');
@@ -11118,7 +11123,7 @@ function createAndBookUnmatchedArticle(kiArtikel, barcode, onlineInfo, form) {
   const kaufort = (form.kaufort !== undefined ? form.kaufort : barcodeEinkaufState.geschaeft) || '';
   if (kaufort && !barcodeEinkaufState.geschaeft) barcodeEinkaufState.geschaeft = kaufort; // für nächste Artikel vorschlagen
   if (kaufort) umEnsureGeschaeft(kaufort);
-  const datum = todayISO();
+  const datum = umBuchDatum();
 
   const newId = S.nid++;
   const newArticle = {
@@ -11149,7 +11154,7 @@ function createAndBookUnmatchedArticle(kiArtikel, barcode, onlineInfo, form) {
 
   S.a.push(newArticle);
   if (menge > 0) {
-    addLogEntry('ein', newId, newArticle.name, newArticle.lager, newArticle.kat, menge, einheit, einzelpreis, false);
+    addLogEntry('ein', newId, newArticle.name, newArticle.lager, newArticle.kat, menge, einheit, einzelpreis, false, false, datum);
     const ph = newArticle.preisHistorie[newArticle.preisHistorie.length - 1];
     if (ph) { ph.betrag = qw.total; ph.kaufort = kaufort; ph.aktion = Number(kiArtikel.rabatt) > 0; }
   }
@@ -12381,7 +12386,12 @@ async function handleQuittungFile(e) {
     if (parsed.datum && /^\d{4}-\d{2}-\d{2}$/.test(parsed.datum)) {
       barcodeEinkaufState.quittungDatum = parsed.datum;
       console.log('[Quittung] Datum erkannt: ' + parsed.datum);
-      toast('📅 Datum: ' + fmtDateCH(parsed.datum));
+      // v23.88: Abweichendes Datum → nachfragen, welches geloggt werden soll
+      if (parsed.datum !== todayISO() && !opt.quittungPreview) {
+        const nimmQ = await confirmDialog('Die Quittung ist vom ' + fmtDateCH(parsed.datum) + ', heute ist der ' + fmtDateCH(todayISO()) + '.\n\nWelches Datum soll für den Einkauf gespeichert werden?', '📅 ' + fmtDateCH(parsed.datum) + ' (Quittung)', '📅 ' + fmtDateCH(todayISO()) + ' (heute)');
+        if (!nimmQ) barcodeEinkaufState.quittungDatum = todayISO();
+      }
+      toast('📅 Datum: ' + fmtDateCH(barcodeEinkaufState.quittungDatum));
     } else {
       barcodeEinkaufState.quittungDatum = '';
     }
@@ -13423,7 +13433,7 @@ function autoConfirmQuittungArtikel(idx){
   }
 
   saveL();
-  addLogEntry('ein',existing.id,existing.name,existing.lager,existing.kat,menge,einheit,preis,false,true);
+  addLogEntry('ein',existing.id,existing.name,existing.lager,existing.kat,menge,einheit,preis,false,true,datum);
 
   // Markiere als erledigt
   quittungItems[idx]._done=true;
@@ -13594,7 +13604,7 @@ function confirmQuittungArtikel(idx,hasExisting,existingId){
         if(preis>0)a.preis=preis;
         console.log('    kaufort NACHHER:', a.kaufort);
         console.log('    artikel.preis NACHHER:', a.preis);
-        addLogEntry('ein',a.id,a.name,a.lager,a.kat,menge,einheit,preis,false,true);
+        addLogEntry('ein',a.id,a.name,a.lager,a.kat,menge,einheit,preis,false,true,datum);
       }
     }else{
       // Neuen Artikel anlegen
@@ -13609,7 +13619,7 @@ function confirmQuittungArtikel(idx,hasExisting,existingId){
       const newArt={id:newId,name,marke:'',kat,lager,kaufort,menge,einheit,mindest:0,barcode:'',preis,packMenge:0,packEinheit:'',kaufdatum:datum,ablaufdatum,notiz:'',foto:'',fotoPath:'',packungen:[{id:newPackId(),menge,kaufdatum:datum,ablaufdatum:ablaufdatum||''}],preisHistorie:[{datum,preis,menge,einheit:einheit||'Stk',typ:'ein',aktion:false,kaufort:kaufort||''}]};
       console.log('    ✓ Neuer Artikel:', newArt);
       S.a.push(newArt);
-      addLogEntry('ein',newId,name,lager,kat,menge,einheit,preis,false);
+      addLogEntry('ein',newId,name,lager,kat,menge,einheit,preis,false,false,datum);
     }
     saveL();
     toast('✓ '+esc(name)+' gebucht');
