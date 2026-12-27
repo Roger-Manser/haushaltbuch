@@ -17042,20 +17042,33 @@
       "marke": "",
       "kat": "Suchtmittel",
       "lager": "Obergeschoss",
-      "kaufort": "Galaxus",
-      "menge": 0,
+      "kaufort": "Denner",
+      "menge": 2,
       "einheit": "Stk",
       "mindest": 0,
       "barcode": "7623900409464",
       "barcodes": [],
-      "preis": 14,
+      "preis": 13.85,
       "packMenge": 0,
       "packEinheit": "dl",
-      "kaufdatum": "2026-11-17",
+      "kaufdatum": "2026-12-24",
       "notiz": "Von Quittung erstellt",
       "foto": "https://raw.githubusercontent.com/roger-manser/haushaltbuch/main/bilder/1796462031145_17964620250582077465824792484223.jpg?t=1797416690497",
       "fotoPath": "1796462031145_17964620250582077465824792484223.jpg",
-      "packungen": [],
+      "packungen": [
+        {
+          "id": 1,
+          "menge": 1,
+          "kaufdatum": "2026-12-27",
+          "ablaufdatum": ""
+        },
+        {
+          "id": 2,
+          "menge": 1,
+          "kaufdatum": "2026-12-27",
+          "ablaufdatum": ""
+        }
+      ],
       "preisHistorie": [
         {
           "datum": "2026-11-07",
@@ -17094,6 +17107,16 @@
           "typ": "aus",
           "aktion": false,
           "kaufort": "Galaxus"
+        },
+        {
+          "datum": "2026-12-24",
+          "preis": 13.85,
+          "betrag": 27.7,
+          "menge": 2,
+          "einheit": "Stk",
+          "typ": "ein",
+          "aktion": false,
+          "kaufort": "Denner"
         }
       ],
       "quittungAliase": [
@@ -17102,7 +17125,8 @@
       "letzteEingangHeute": "10:12",
       "ablaufdatum": "",
       "alias": [
-        "Chesterfield Original 70g"
+        "Chesterfield Original 70g",
+        "Chesterfield Original MYO 70g"
       ]
     },
     {
@@ -18736,19 +18760,19 @@
     },
     {
       "id": 400,
-      "name": "Foodservice Curry Madras Scharf Forte",
+      "name": "Foodservice Curry Madras mild",
       "marke": "McCormick",
       "kat": "Gewürze & Saucen",
       "lager": "Kühlschrank oben",
       "kaufort": "Topcc",
       "menge": 1,
-      "einheit": "Stk",
+      "einheit": "Dose",
       "mindest": 0,
       "barcode": "7610071891068",
       "barcodes": [],
       "preis": 11.03,
-      "packMenge": 0,
-      "packEinheit": "",
+      "packMenge": 460,
+      "packEinheit": "g",
       "kaufdatum": "2026-12-17",
       "notiz": "Von Quittung erstellt (Open Food Facts)",
       "foto": "https://images.openfoodfacts.org/images/products/761/007/189/1068/front_fr.5.400.jpg",
@@ -18776,7 +18800,8 @@
       "quittungAliase": [
         "MC CORMICK CURRY MADRAS 460g (Art. 016423000)"
       ],
-      "letzteEingangHeute": "12:40"
+      "letzteEingangHeute": "12:40",
+      "ablaufdatum": ""
     },
     {
       "id": 401,
@@ -41824,7 +41849,20 @@
       "k": "Reinigung & Pflege",
       "aktion": false,
       "kaufort": "Ikea"
+    },
+    {
+      "t": "ein",
+      "aid": 362,
+      "name": "Chesterfield Original 70g Tabak",
+      "lager": "Obergeschoss",
+      "kat": "Suchtmittel",
+      "menge": 2,
+      "einheit": "Stk",
+      "preis": 13.85,
+      "aktion": false,
+      "datum": "2026-12-24",
+      "zeit": 1798371246053
     }
   ],
-  "aktualisiert": "2026-12-27T10:45:36.068Z"
+  "aktualisiert": "2026-12-27T11:46:08.332Z"
 }
