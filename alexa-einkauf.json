@@ -1,12 +1,3 @@
 {
- "befehle": [
-  {
-   "id": "my5cg0r3g89eh1",
-   "typ": "add",
-   "text": "Deodorant",
-   "menge": "1",
-   "einheit": "Stk",
-   "zeit": 1798345443280
-  }
- ]
+ "befehle": []
 }
